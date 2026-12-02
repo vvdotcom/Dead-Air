@@ -1,0 +1,2308 @@
+{
+  "$schema": "../../../packages/horror-kit/schemas/game.schema.json",
+  "title": "NIGHT STRINGER",
+  "year": 1996,
+  "dateStamp": {
+    "format": "MMM.DD YYYY / h:mm AM",
+    "start": "OCT.31 1996",
+    "glitchYear": "1979",
+    "glitchFromStatic": 30,
+    "glitchPercent": 10
+  },
+  "resolution": {
+    "width": 1280,
+    "height": 720,
+    "pixelArt": true
+  },
+  "display": {
+    "scaleMode": "integer",
+    "note": "integer: whole-number scaling in device pixels (1x with bars on 1080p). fill: the largest fractional fit (1.5x on 1080p). F9 toggles in the Sandbox; the menus (row 9a) will own the saved setting. Human picks the default after seeing both."
+  },
+  "theme": "vhs-1996",
+  "nights": 3,
+  "areaOrder": "player-choice",
+  "nightScaling": {
+    "1": 1,
+    "2": 1.25,
+    "3": 1.5
+  },
+  "clock": {
+    "start": "23:00",
+    "end": "06:00",
+    "gameSecondsPerRealSecond": 4,
+    "priceDropFrom": "04:00",
+    "priceDropPerHour": 0.25
+  },
+  "start": {
+    "cash": 180,
+    "gasGallons": 9.4,
+    "batteryPacks": 1,
+    "cassettes": 2,
+    "cassetteMinutes": 30,
+    "nerve": 10,
+    "static": 0,
+    "conscience": 3
+  },
+  "rent": {
+    "amount": 1400,
+    "dueAtDawnOfNight": 3
+  },
+  "signal": {
+    "bars": {
+      "highway": 3,
+      "vanWithRoofAntenna": 2,
+      "vanWithout": 0,
+      "areaDefault": 0
+    },
+    "neededFor": {
+      "sellByPhone": 1,
+      "call911": 1,
+      "pageJune": 1
+    },
+    "noServiceSound": "no_service_tone",
+    "highwayDetour": {
+      "minutes": 20,
+      "miles": 10
+    },
+    "spotWalkSeconds": 20,
+    "note": "Areas are dead zones except their signal spots (areas.json). Without signal you must drive to the highway to sell, which costs clock time."
+  },
+  "meters": {
+    "nerve": {
+      "min": 0,
+      "max": 10,
+      "scope": "night",
+      "atMin": "drop-camera-run-to-van"
+    },
+    "battery": {
+      "min": 0,
+      "max": 100,
+      "scope": "pack",
+      "drainPerSecond": {
+        "recording": 0.5,
+        "light": 0.3,
+        "shot": 1.2
+      },
+      "atMin": "dark"
+    },
+    "tape": {
+      "unit": "minutes",
+      "scope": "cassette",
+      "samplesPerSecond": 10,
+      "atMin": "cannot-record"
+    },
+    "gas": {
+      "unit": "gallons",
+      "scope": "run",
+      "drivePerMile": 0.08,
+      "idlePer10Min": 0.1,
+      "atMin": "stranded"
+    },
+    "static": {
+      "min": 0,
+      "max": 100,
+      "scope": "run",
+      "atMax": "ending:static",
+      "thresholds": [
+        {
+          "at": 30,
+          "effect": "extra-frame-on-tapes; date stamp sometimes reads 1979"
+        },
+        {
+          "at": 60,
+          "effect": "eyes-in-back-window"
+        },
+        {
+          "at": 80,
+          "effect": "recorder-starts-itself"
+        },
+        {
+          "at": 100,
+          "effect": "tape-of-the-van"
+        }
+      ],
+      "exposurePerEntityMinute": 1,
+      "exposureToStatic": 2
+    },
+    "conscience": {
+      "min": 0,
+      "max": 5,
+      "scope": "run"
+    },
+    "power": {
+      "min": 0,
+      "max": 100,
+      "scope": "area",
+      "atMin": "dark",
+      "note": "Spec farmhouse-v2, DRAFT (accepted in review 2026-11-10): house power; park sets it to the area power.start."
+    }
+  },
+  "noise": {
+    "walk": 1,
+    "run": 3,
+    "recordPerSecond": 2,
+    "talk": 2,
+    "decayPerSecond": 1.5,
+    "max": 10
+  },
+  "confrontation": {
+    "escape": {
+      "static": 5
+    },
+    "banishDefault": {
+      "static": -20
+    }
+  },
+  "van": {
+    "idleChargePer10Min": 10,
+    "tankGallons": 15,
+    "gasStation": {
+      "note": "DRAFT (spec night-loop): the pump at the Hwy 9 gas station sells at the shop's fuel price; a stop takes 5 game minutes.",
+      "shop": "fuelPerGallon",
+      "minutes": 5
+    },
+    "spotlightGasPer10Min": 0.05,
+    "sprite": {
+      "sheet": "van-variants",
+      "byArea": {
+        "vance-farmhouse": "van-night-a",
+        "reyes-maze": "van-night-b-frost",
+        "pine-hollow": "van-night-c-dust"
+      },
+      "inside": "van-inside",
+      "withRoofAntenna": "van-roof-antenna",
+      "withMast": "van-mast"
+    },
+    "sfx": {
+      "start": "engine_start",
+      "cough": "engine_cough"
+    },
+    "stations": {
+      "dash": {
+        "background": "bg_van_dash.png",
+        "hotspots": {
+          "pager": [
+            140,
+            70,
+            60,
+            34
+          ],
+          "mirror": [
+            564,
+            88,
+            152,
+            40
+          ],
+          "coffee": [
+            1006,
+            328,
+            42,
+            48
+          ],
+          "fuel": [
+            306,
+            448,
+            88,
+            88
+          ],
+          "scanner": [
+            620,
+            420,
+            260,
+            62
+          ],
+          "cb": [
+            620,
+            504,
+            260,
+            60
+          ],
+          "cbMic": [
+            870,
+            520,
+            44,
+            84
+          ],
+          "cellphone": [
+            626,
+            566,
+            92,
+            154
+          ],
+          "atlas": [
+            980,
+            584,
+            220,
+            122
+          ],
+          "flashlight": [
+            1100,
+            516,
+            132,
+            30
+          ]
+        },
+        "note": "The rear-view mirror rect shows the back window (the eyes at high Static)."
+      },
+      "back": {
+        "background": "bg_van_back.png",
+        "grid": {
+          "x": 360,
+          "y": 190,
+          "cell": 72,
+          "columns": 6,
+          "rows": 4
+        },
+        "hotspots": {
+          "backWindow": [
+            930,
+            110,
+            300,
+            150
+          ],
+          "curtainRod": [
+            912,
+            88,
+            336,
+            12
+          ],
+          "charger": [
+            60,
+            140,
+            200,
+            160
+          ]
+        }
+      },
+      "editBay": {
+        "parts": [
+          "crt_monitor",
+          "vcr_player",
+          "vcr_recorder",
+          "cassette_vhs",
+          "jog_wheel"
+        ],
+        "ambience": "amb_edit_bay",
+        "note": "Layout as in concept/09_edit_bay.png. Part sizes and the CRT screen rect are in assets/ui/parts/parts.json."
+      },
+      "roof": {
+        "note": "No screen of its own: the spotlight toggles from the dash; the van sprite shows the rack light."
+      }
+    }
+  },
+  "dawn": {
+    "background": "bg_motel.png",
+    "tvScreen": [
+      106,
+      100,
+      608,
+      422
+    ],
+    "ambience": "amb_motel_dawn",
+    "music": "mus_dawn_sting",
+    "phone": {
+      "rect": [
+        840,
+        372,
+        90,
+        48
+      ],
+      "sfx": "motel_phone_ring"
+    }
+  },
+  "music": {
+    "title": "mus_title_loop",
+    "dawn": "mus_dawn_sting",
+    "ending": "mus_ending_sting",
+    "deadAir": "tape_stop"
+  },
+  "save": {
+    "storage": "local-only",
+    "slots": [
+      "auto",
+      "slot-1",
+      "slot-2",
+      "slot-3"
+    ],
+    "stateVersion": 2,
+    "autosave": [
+      "dusk-start"
+    ],
+    "manualSave": {
+      "note": "Spec save-load (the human, 11 Nov 2026): tapes are recorded and played at home only: the motel, on the Dusk screen, at the tape shelf (TAPES). Anywhere else the pause frame says HOME ONLY.",
+      "where": "dusk",
+      "station": "tapeShelf",
+      "action": "Record a tape"
+    },
+    "maxBytes": 262144,
+    "importMaxBytes": 1048576,
+    "exportExtension": ".deadair",
+    "thumbnail": {
+      "width": 160,
+      "height": 90
+    },
+    "desktopFolder": "<userData>/saves",
+    "webKeyPrefix": "deadair:save:",
+    "screen": {
+      "background": "bg_tape_shelf.png",
+      "slots": {
+        "auto": {
+          "tape": [
+            80,
+            120,
+            300,
+            168
+          ],
+          "label": [
+            122,
+            128,
+            216,
+            60
+          ],
+          "shelf": [
+            56,
+            288,
+            348,
+            16
+          ]
+        },
+        "slot-1": {
+          "tape": [
+            420,
+            120,
+            300,
+            168
+          ],
+          "label": [
+            462,
+            128,
+            216,
+            60
+          ],
+          "shelf": [
+            396,
+            288,
+            348,
+            16
+          ]
+        },
+        "slot-2": {
+          "tape": [
+            80,
+            358,
+            300,
+            168
+          ],
+          "label": [
+            122,
+            366,
+            216,
+            60
+          ],
+          "shelf": [
+            56,
+            526,
+            348,
+            16
+          ]
+        },
+        "slot-3": {
+          "tape": [
+            420,
+            358,
+            300,
+            168
+          ],
+          "label": [
+            462,
+            366,
+            216,
+            60
+          ],
+          "shelf": [
+            396,
+            526,
+            348,
+            16
+          ]
+        }
+      },
+      "thumbnailScreen": [
+        868,
+        192,
+        304,
+        208
+      ],
+      "labelColor": "D2",
+      "autoLabelColor": "T2",
+      "damagedColor": "R1"
+    },
+    "settingsDefaults": {
+      "volume": {
+        "master": 0.8,
+        "music": 0.7,
+        "ambience": 0.8,
+        "sfx": 0.9
+      },
+      "subtitles": true,
+      "reduceFlashing": false,
+      "screenShake": true,
+      "pauseWhenUnfocused": true,
+      "fullscreen": false,
+      "performanceMode": "auto"
+    },
+    "sfx": {
+      "saved": "camcorder_beep",
+      "loaded": "vhs_insert",
+      "damaged": "tape_stop"
+    }
+  },
+  "platforms": {
+    "web": {
+      "build": "pnpm build:web",
+      "output": "games/dead-air/dist"
+    },
+    "desktop": {
+      "shell": "electron",
+      "productName": "NIGHT STRINGER",
+      "icon": "icon/icon.png",
+      "targets": {
+        "windows": [
+          "nsis",
+          "portable"
+        ],
+        "mac": [
+          "dmg"
+        ],
+        "linux": [
+          "AppImage"
+        ]
+      }
+    }
+  },
+  "performance": {
+    "targetFps": 60,
+    "minFps": 30,
+    "maxTextureMB": 96,
+    "maxTabMB": 400,
+    "maxElectronMB": 500,
+    "maxAreaLoadSeconds": 3,
+    "maxTextureSide": 4096,
+    "maxVoices": 12,
+    "streamAudioLongerThanSeconds": 10,
+    "renderResolution": [
+      1280,
+      720
+    ],
+    "maxFullscreenPasses": 2,
+    "maxFirstDownloadMB": 10
+  },
+  "boot": {
+    "background": "K",
+    "loadingBar": {
+      "rect": [
+        480,
+        354,
+        320,
+        12
+      ],
+      "border": "C1",
+      "track": "K",
+      "fill": "C1"
+    },
+    "backgrounds": [
+      "bg_highway.png",
+      "bg_tower_lobby.png",
+      "bg_tower_lot.png"
+    ],
+    "sheets": [
+      "player",
+      "van",
+      "fx-static",
+      "fx-tracking"
+    ],
+    "fonts": [
+      "deadair-3x5",
+      "deadair-5x7"
+    ],
+    "firstScene": "area"
+  },
+  "player": {
+    "note": "figure: the visible box from the feet [left, top, width, height], measured on idle frame 0 of the redrawn player.png (x 37-92, y 42-159 of 120x160; farmhouse-v2). lens: the camcorder's front from the feet in the sheet's facing, measured on record frame 12 of the redrawn sheet (front x 90, body rows 47-64, the middle row 55). DRAFT: runPxPerSecond, walkRecordBackFacing (frames 27-34 face left).",
+    "sheet": "player",
+    "facing": "right",
+    "walkPxPerSecond": 120,
+    "runPxPerSecond": 240,
+    "figure": [
+      -23,
+      -118,
+      56,
+      118
+    ],
+    "lens": [
+      30,
+      -105
+    ],
+    "walkRecordBackFacing": "left",
+    "anims": {
+      "idle": "player-idle",
+      "walk": "player-walk",
+      "turn": "player-turn",
+      "record": "player-record",
+      "walkRecord": "player-walk-record",
+      "walkRecordBack": "player-walk-record-back"
+    }
+  },
+  "explore": {
+    "note": "Spec exploration. DRAFT (accepted in review 2026-11-10): reachPx, viewfinder, cameraLight, prompt, caption, carried, labels. start: the slice's run (rows 8-9 own Dusk and the drive). Spec farmhouse-v2, DRAFT (accepted in review 2026-11-10): labels breaker, whichFuse, noPower, lightsDie.",
+    "start": {
+      "seed": 1,
+      "call": "vance-farmhouse",
+      "parking": "near",
+      "buy": [
+        {
+          "key": "salt",
+          "qty": 1
+        },
+        {
+          "key": "flare",
+          "qty": 1
+        }
+      ],
+      "buyNote": "DRAFT (standoff D22, review Q11): the slice buys standoff items at dusk prices before it parks; no ride-along."
+    },
+    "reachPx": 24,
+    "viewfinder": {
+      "width": 320,
+      "height": 180,
+      "arm": 12,
+      "thickness": 1,
+      "frame": {
+        "width": 220,
+        "height": 140
+      },
+      "note": "The human (10 Nov 2026): the corners kept changing size at the walls and their use was unclear. Now a fixed frame (DRAFT 220x140, fits the 162 px rooms), drawn only while REC is lit, red (framed) while an entity is in shot. width/height stay what is filmed.",
+      "colours": {
+        "rec": "C1",
+        "idle": "T2",
+        "framed": "R2"
+      }
+    },
+    "cameraLight": {
+      "ramp": "LIGHT",
+      "strip": 2,
+      "halfAngleDeg": 12,
+      "length": 320,
+      "heldFraction": 0.5
+    },
+    "prompt": {
+      "font": "label",
+      "scale": 2,
+      "gap": 8,
+      "colour": "C1",
+      "outline": "K"
+    },
+    "caption": {
+      "font": "text",
+      "scale": 2,
+      "seconds": 3,
+      "colour": "C1",
+      "outline": "K"
+    },
+    "inspect": {
+      "scale": 2,
+      "backdrop": "K",
+      "hideOsd": [
+        "viewLabel",
+        "battery"
+      ]
+    },
+    "carried": {
+      "at": [
+        60,
+        600
+      ],
+      "cell": 28,
+      "gap": 8,
+      "showSeconds": 3,
+      "font": "label",
+      "scale": 2,
+      "colour": "C1"
+    },
+    "hide": {
+      "noisePerSecond": 1,
+      "nervePerSecond": 0.05,
+      "note": "DRAFT (spec farmhouse-v2 Q9, accepted in review 2026-11-10): Noise lost per second on top of its decay, Nerve lost per second while hidden."
+    },
+    "labels": {
+      "take": "TAKE",
+      "look": "LOOK",
+      "use": "USE",
+      "up": "UP",
+      "down": "DOWN",
+      "door": "OPEN",
+      "van": "TO THE LAB",
+      "lab": "THE SHELF",
+      "inVan": "IN THE LAB - TAB: GO BACK  I: BAG  ENTER: END THE NIGHT",
+      "elevator": "ELEVATOR",
+      "panel": "PANEL",
+      "nightOver": "6:00 - NIGHT OVER",
+      "cantUse": "NOTHING HAPPENS",
+      "breaker": "BREAKER",
+      "whichFuse": "1 2 3 - WHICH FUSE",
+      "noPower": "NO POWER",
+      "lightsDie": "THE LIGHTS DIE",
+      "enter": "GO IN",
+      "outside": "GO OUTSIDE",
+      "back": "GO BACK",
+      "locked": "LOCKED",
+      "unlock": "UNLOCK",
+      "hide": "HIDE",
+      "search": "SEARCH",
+      "searchMinutes": "{v} MIN",
+      "searchNoise": "NOISE +{v}",
+      "searchNerve": "NERVE -{v}"
+    }
+  },
+  "standoff": {
+    "note": "Spec standoff: the Standoff screen. Labels are concept/07_standoff.png's words; DRAFT (accepted in review 2026-11-10): wantUnknown, back, noRule, reveal, skip, static, patience, ifFilming, the four outcomes. {n} is a signed number, {last} the want's reach label, {intent} an intent id. layoutNote: DRAFT positions measured on concept 07 (task 7).",
+    "layoutNote": "Measured on concept/07_standoff.png: brackets x 84-669 y 14-485 (arm 19, 1 px), REC dot centre 104,33; panel divider x 800-801; text rows 16, 40, 62, 92/110/124, 151 (hold cells 18x12 every 26 from 877), 178 (reach boxes 88x18 every 96 from 876), 205, intent box 816,226 448x96 with a 16 px header, log 336 + 18/line, meters 440/464 (bars from 884 and 1084); card row header 514, slots 300,510 22x22 every 30, cards 148x166 every 157 from 20,544 with a 26x24 key tab. DRAFT.",
+    "fonts": {
+      "small": "label",
+      "big": "text",
+      "scale": 2,
+      "intentScale": 3
+    },
+    "colours": {
+      "background": "D2",
+      "panel": "D1",
+      "box": "D2",
+      "intentBox": "K",
+      "card": "D3",
+      "divider": "D4",
+      "line": "C1",
+      "dim": "D5",
+      "empty": "D4",
+      "danger": "R2",
+      "dangerText": "R3"
+    },
+    "picture": {
+      "rect": [
+        0,
+        0,
+        800,
+        500
+      ],
+      "brackets": {
+        "rect": [
+          84,
+          14,
+          586,
+          472
+        ],
+        "arm": 19,
+        "thickness": 1
+      },
+      "rec": {
+        "dot": [
+          104,
+          33
+        ],
+        "dotRadius": 5,
+        "text": [
+          115,
+          28
+        ]
+      },
+      "exposure": [
+        636,
+        28
+      ]
+    },
+    "panel": {
+      "rect": [
+        800,
+        0,
+        480,
+        500
+      ],
+      "divider": 2,
+      "left": 816,
+      "right": 1263,
+      "title": 16,
+      "name": 40,
+      "where": 62,
+      "wants": {
+        "box": [
+          816,
+          86,
+          448,
+          52
+        ],
+        "label": [
+          824,
+          92
+        ],
+        "text": [
+          824,
+          110
+        ],
+        "width": 430,
+        "lineSpacing": 4
+      },
+      "hold": {
+        "y": 151,
+        "cells": 877,
+        "cell": [
+          18,
+          12
+        ],
+        "step": 26
+      },
+      "reach": {
+        "y": 178,
+        "boxes": 876,
+        "box": [
+          88,
+          18
+        ],
+        "step": 96,
+        "hint": 205
+      },
+      "intent": {
+        "box": [
+          816,
+          226,
+          448,
+          96
+        ],
+        "header": 16,
+        "name": [
+          824,
+          250
+        ],
+        "line": [
+          900,
+          252
+        ],
+        "effect": [
+          900,
+          268
+        ],
+        "nameGap": 16,
+        "then": [
+          824,
+          300
+        ]
+      },
+      "log": {
+        "label": 336,
+        "first": 356,
+        "step": 18,
+        "lines": 4
+      },
+      "meters": {
+        "rows": [
+          440,
+          464
+        ],
+        "labels": [
+          816,
+          1036
+        ],
+        "bars": [
+          884,
+          1084
+        ],
+        "cells": [
+          20,
+          15
+        ],
+        "cell": [
+          4,
+          10
+        ],
+        "step": 6
+      }
+    },
+    "cards": {
+      "row": [
+        0,
+        500,
+        1280,
+        220
+      ],
+      "header": 514,
+      "perRound": 178,
+      "slots": {
+        "at": [
+          300,
+          510
+        ],
+        "size": 22,
+        "step": 30
+      },
+      "first": [
+        20,
+        544
+      ],
+      "size": [
+        148,
+        166
+      ],
+      "step": 157,
+      "tab": [
+        26,
+        24
+      ],
+      "label": 38,
+      "cost": 60,
+      "rule": 80,
+      "effect": 92,
+      "effectStep": 18,
+      "state": 144,
+      "pad": 8
+    },
+    "outcome": {
+      "box": [
+        240,
+        216,
+        320,
+        72
+      ],
+      "at": [
+        400,
+        232
+      ],
+      "back": [
+        400,
+        262
+      ]
+    },
+    "labels": {
+      "title": "STANDOFF",
+      "round": "ROUND {n}",
+      "lesser": "LESSER",
+      "wants": "WANTS",
+      "wantUnknown": "???",
+      "hold": "HOLD",
+      "holdHint": "0 = THEY LEAVE",
+      "reach": "REACH",
+      "reachHint": "AT THE {last} THEY GET WHAT THEY WANT",
+      "next": "THEIR NEXT MOVE",
+      "then": "THEN: {intent}",
+      "log": "LOG",
+      "you": "YOU",
+      "actions": "YOUR ACTIONS",
+      "perRound": "{n} PER ROUND",
+      "endRound": "ENTER - END ROUND",
+      "back": "ENTER - BACK",
+      "played": "PLAYED",
+      "noEffect": "NO EFFECT",
+      "noRule": "NO RULE YET",
+      "cost": {
+        "tapeMinutes": "{n} TAPE MIN",
+        "battery": "{n}% BATT",
+        "nerve": "{n} NERVE",
+        "item": "ITEM X{n}",
+        "patience": "PATIENCE {left}/{max}",
+        "free": "FREE",
+        "oncePerNight": "ONCE / NIGHT"
+      },
+      "effect": {
+        "hold": "HOLD {n}",
+        "reach": "REACH {n}",
+        "exposure": "EXPOSURE {n}",
+        "static": "STATIC {n}",
+        "nerve": "NERVE {n}",
+        "patience": "PATIENCE {n}",
+        "ifShy": "{effect} IF SHY",
+        "answer": "ANSWER IT",
+        "right": "RIGHT: HOLD {n}",
+        "caught": "CAUGHT: REACH {n}",
+        "reveal": "LEARN THE WANT",
+        "twice": "THEY ACT TWICE",
+        "skip": "SKIP THEIR MOVE",
+        "ends": "ENDS IT",
+        "follow": "THEY FOLLOW YOU",
+        "nextStart": "NEXT: REACH {n}",
+        "ifUnanswered": "IF YOU DON'T ANSWER: {effect}",
+        "ifFilming": "IF YOU FILM: {effect}"
+      },
+      "outcomes": {
+        "gone": "THEY'RE GONE",
+        "following": "THEY'LL FOLLOW YOU",
+        "inside": "THEY GOT IN",
+        "got-want": "THEY GOT WHAT THEY WANTED"
+      },
+      "meters": {
+        "nerve": "NERVE",
+        "static": "STATIC",
+        "battery": "BATT",
+        "tape": "TAPE"
+      }
+    }
+  },
+  "sandbox": {
+    "note": "Dev scene (rows 0 and camcorder-view): the art running under the camcorder view, on a real kit run. T live/tape, B next background, 1 Static up, 2 Nerve down, F9 scale mode.",
+    "seed": 1,
+    "call": "vance-farmhouse",
+    "playerStartX": 820,
+    "debug": {
+      "note": "DRAFT: dev meter steps (1: Static, 2: Nerve).",
+      "staticStep": 10,
+      "nerveStep": -1
+    },
+    "backgrounds": [
+      {
+        "id": "highway",
+        "note": "Ground line is the shoulder of bg_highway (rows 452-527).",
+        "area": "highway-9",
+        "signal": "highway",
+        "live": "bg_highway.png",
+        "tape": null,
+        "groundY": 524,
+        "van": {
+          "sheet": "van",
+          "anim": "van-parked",
+          "x": 500
+        },
+        "lights": [
+          {
+            "note": "DRAFT: the van headlight (van front at x 648, lamp rows 448-462 with the van at x 500) down the shoulder.",
+            "ramp": "HEAD",
+            "strip": 2,
+            "cone": {
+              "x": 650,
+              "y": 456,
+              "angleDeg": 0,
+              "halfAngleDeg": 10,
+              "length": 260
+            }
+          }
+        ]
+      },
+      {
+        "id": "farm",
+        "note": "Ground line 590 is the kitchen and living-room floor (areas.json rooms kitchen, living).",
+        "area": "vance-farmhouse",
+        "signal": "area",
+        "live": "bg_farm.png",
+        "tape": "bg_farm_tape.png",
+        "groundY": 590,
+        "van": null,
+        "lights": [
+          {
+            "note": "DRAFT: the porch bulb (porch rect 1130,434,130,156 in areas.json) lights the porch.",
+            "ramp": "LIGHT",
+            "strip": 2,
+            "circle": [
+              1190,
+              470,
+              70
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "camcorder": {
+    "note": "Camcorder view (spec camcorder-view). Keys named in a DRAFT note need the human to confirm them. DRAFT: recordHeldFraction (a one-second step records if Record was held for this fraction of it, design D4).",
+    "recordHeldFraction": 0.5,
+    "liveMono": false,
+    "scanlines": {
+      "period": 2,
+      "note": "ART_BIBLE, Two capture modes: scanlines every other row."
+    },
+    "light": {
+      "maxPools": 8,
+      "maxLitOnly": 4,
+      "note": "DRAFT: shader loop bound. maxLitOnly: the farmhouse's four blood-trail patches (spec farmhouse-v2, DRAFT accepted in review 2026-11-10)."
+    },
+    "tape": {
+      "note": "DRAFT: tracking speed and opacity, static opacity per Static level (thresholds crossed, 0-4), burst opacity and time.",
+      "tracking": {
+        "sheet": "fx-tracking",
+        "anim": "fx-tracking",
+        "pxPerSecond": 90,
+        "alpha": 0.8
+      },
+      "static": {
+        "sheet": "fx-static",
+        "anim": "fx-static",
+        "alphaByLevel": [
+          0.1,
+          0.2,
+          0.3,
+          0.45,
+          0.6
+        ]
+      },
+      "burst": {
+        "alpha": 0.9,
+        "seconds": 0.5
+      }
+    },
+    "osd": {
+      "note": "Positions measured from concept/10a_live.png and 10b_playback.png (task 8): bracket inset 30, REC dot centre 66,57 r6, REC 78,50, battery 130,52 26x11, tape left 166,52, counter 78,68, LIVE centred on 640 at y 52, stamp right edge 1220 with the time at y 590 and the date at 617, footer 60,670; tape: play mark 60,52, PLAY 84,52, SP 60,72, counter right edge 1220 at y 52. Sizes from ui/svg (rec-osd, signal, seg-bar). DRAFT: nerve and signal positions (no concept frame), battery.lowFraction. battery.blinkSeconds from the human (review).",
+      "fonts": {
+        "label": "deadair-3x5",
+        "text": "deadair-5x7"
+      },
+      "colours": {
+        "line": "C1",
+        "dim": "T2",
+        "empty": "D4",
+        "danger": "R2",
+        "dangerHi": "R3",
+        "outline": "K"
+      },
+      "brackets": {
+        "inset": 30,
+        "arm": 36,
+        "thickness": 2
+      },
+      "rec": {
+        "dot": [
+          66,
+          57
+        ],
+        "dotRadius": 6,
+        "coreRadius": 2,
+        "text": {
+          "at": [
+            78,
+            50
+          ],
+          "font": "text",
+          "scale": 2
+        }
+      },
+      "battery": {
+        "rect": [
+          130,
+          52,
+          26,
+          11
+        ],
+        "nub": [
+          2,
+          5
+        ],
+        "inset": 2,
+        "lowFraction": 0.2,
+        "blinkSeconds": 0.5
+      },
+      "tapeLeft": {
+        "at": [
+          166,
+          52
+        ],
+        "font": "label",
+        "scale": 2
+      },
+      "counter": {
+        "at": [
+          78,
+          68
+        ],
+        "font": "label",
+        "scale": 2
+      },
+      "viewLabel": {
+        "at": [
+          640,
+          52
+        ],
+        "font": "text",
+        "scale": 2
+      },
+      "nerve": {
+        "at": [
+          60,
+          646
+        ],
+        "cell": [
+          4,
+          10
+        ],
+        "gap": 2,
+        "border": 1
+      },
+      "signal": {
+        "at": [
+          1220,
+          46
+        ],
+        "bars": 4,
+        "barWidth": 5,
+        "barStep": 4,
+        "gap": 2,
+        "labelGap": 8,
+        "font": "label",
+        "scale": 2,
+        "outline": 1
+      },
+      "stamp": {
+        "at": [
+          1220,
+          590
+        ],
+        "font": "text",
+        "scale": 3,
+        "lineGap": 6,
+        "outline": 1,
+        "separator": " / "
+      },
+      "footer": {
+        "at": [
+          60,
+          670
+        ],
+        "font": "label",
+        "scale": 2
+      },
+      "tapeTop": {
+        "play": [
+          60,
+          52
+        ],
+        "playSize": 14,
+        "text": {
+          "at": [
+            84,
+            52
+          ],
+          "font": "text",
+          "scale": 2
+        },
+        "speed": {
+          "at": [
+            60,
+            72
+          ],
+          "font": "label",
+          "scale": 2
+        },
+        "counter": {
+          "at": [
+            1220,
+            52
+          ],
+          "font": "text",
+          "scale": 2
+        }
+      },
+      "labels": {
+        "rec": "REC",
+        "live": "LIVE",
+        "liveFooter": "VIEWFINDER - COLOR",
+        "liveFooterMono": "VIEWFINDER - B/W",
+        "play": "PLAY",
+        "speed": "SP",
+        "tapeFooter": "TAPE - PLAYBACK",
+        "min": "MIN",
+        "bars": "BARS",
+        "noService": "NO SVC"
+      }
+    }
+  },
+  "bagView": {
+    "note": "Spec inventory-loot: the camera bag screen (docs/UI_HAUNTING.md: the open camera bag; compartments with masking-tape labels; the open drawer or the van stash on the right). DRAFT positions on the 1280x720 frame; one cell is 72 px, the item pictures' size (items.json grid.cell).",
+    "cell": 72,
+    "at": {
+      "left-hand": [
+        64,
+        128
+      ],
+      "right-hand": [
+        152,
+        128
+      ],
+      "pocket-1": [
+        64,
+        392
+      ],
+      "pocket-2": [
+        64,
+        504
+      ],
+      "backpack": [
+        272,
+        128
+      ],
+      "belt": [
+        272,
+        456
+      ],
+      "camera": [
+        592,
+        456
+      ],
+      "open": [
+        712,
+        128
+      ]
+    },
+    "loose": [
+      712,
+      456
+    ],
+    "info": [
+      272,
+      560
+    ],
+    "colours": {
+      "backdrop": "K",
+      "compartment": "D1",
+      "seam": "D3",
+      "tape": "T2",
+      "tapeText": "K",
+      "label": "C1",
+      "cursor": "C1",
+      "held": "R1",
+      "heavy": "R1",
+      "text": "C1",
+      "outline": "K"
+    },
+    "labels": {
+      "title": "CAMERA BAG",
+      "loose": "LOOSE",
+      "kg": "KG",
+      "heavy": "HEAVY",
+      "full": "TOO HEAVY",
+      "searching": "SEARCHING",
+      "min": "MIN",
+      "empty": "EMPTY",
+      "cameraKeeps": "THE TAPE STAYS IN THE CAMERA: PUT ANOTHER CASSETTE IN",
+      "hints": "ARROWS MOVE  E LIFT/DROP  R TURN  G TAKE ALL  U USE  TAB NEXT  I CLOSE",
+      "nothing": "NOTHING HERE",
+      "vanHints": "ARROWS MOVE  E LIFT/DROP  R TURN  B BURN TAPE  M SELL TAPE  I CLOSE"
+    },
+    "timing": {
+      "note": "ms: the search beat before the finds show, the redraw of the dots and twitch while searching, a cursed tape's twitch, the SEARCHING dots.",
+      "searchBeat": 1200,
+      "searchTwitch": 150,
+      "twitch": 160,
+      "dots": 300
+    },
+    "tape": {
+      "note": "The masking-tape label on a compartment's top edge: text offset, tape offset and height, side padding.",
+      "textDx": 6,
+      "textDy": -22,
+      "dy": -24,
+      "height": 20,
+      "padX": 8
+    },
+    "subGap": 12,
+    "nothingAt": [
+      8,
+      8
+    ],
+    "bracket": {
+      "arm": 12,
+      "pad": 3
+    },
+    "stainSpecks": 14,
+    "hum": {
+      "note": "DRAFT (inventory-loot task 18): a cursed tape hums while the bag is open. No hum of its own in audio.json yet: the house lights' hum stands in until the human picks one.",
+      "sfx": "lights_hum_loop"
+    },
+    "title": [
+      640,
+      52
+    ]
+  },
+  "combat": {
+    "note": "Spec combat (docs/COMBAT_AND_LOOT_DESIGN.md B). Every number is DRAFT. bands: FAR, NEAR, CLOSE, GRAPPLED (0-3). Hit chances in %; damage in part HP. footage.bands: the value of a filmed turn at each band.",
+    "bands": [
+      "FAR",
+      "NEAR",
+      "CLOSE",
+      "GRAPPLED"
+    ],
+    "fists": {
+      "hit": 70,
+      "damage": 1,
+      "reach": [
+        2,
+        3
+      ]
+    },
+    "hit": {
+      "smallPart": 10,
+      "brokenArm": 15,
+      "lowNerve": 10,
+      "lowNerveAt": 3,
+      "hold": 10,
+      "litRoom": 15,
+      "min": 5,
+      "max": 95
+    },
+    "smallParts": [
+      "head",
+      "arm_left",
+      "arm_right"
+    ],
+    "partWeights": {
+      "head": 1,
+      "torso": 4,
+      "arm_left": 2,
+      "arm_right": 2,
+      "legs": 3
+    },
+    "light": {
+      "battery": 10,
+      "hurts": 1
+    },
+    "grappleEscape": 50,
+    "player": {
+      "head": 3,
+      "torso": 8,
+      "arm_left": 3,
+      "arm_right": 3,
+      "legs": 4
+    },
+    "strike": 2,
+    "bleed": 1,
+    "headlessMiss": 50,
+    "eyeIntents": [
+      "STARE",
+      "GRAB"
+    ],
+    "footage": {
+      "bands": [
+        0.5,
+        1,
+        0.7,
+        0.3
+      ],
+      "destroyed": 2,
+      "brokenArm": 0.5,
+      "secondsPerTurn": 8,
+      "priceBonusPerPoint": 0.25,
+      "priceNote": "DRAFT (spec combat task 21, the human 10 Nov 2026): a fight clip sells for x(1 + footage x priceBonusPerPoint); footage is the sum of the filmed turns' band values (NEAR 1 ...)."
+    },
+    "reel": {
+      "max": 4,
+      "costs": {
+        "rewind": 4,
+        "pause": 3,
+        "fastForward": 2,
+        "tracking": 1
+      }
+    },
+    "painkillerTurns": 3,
+    "brokenAt": 2,
+    "finishers": {
+      "note": "Spec finishers (docs/COMBAT_AND_LOOT_DESIGN.md C). DRAFT. Exorcise needs one of exorciseItems carried (consumes the ones in consumes); capture needs a blank cassette in the camera and captureTurns turns filmed in a row while it struggles at captureDamage; a cursed tape leaks leakPerNight Static each night it is carried or in the van; it sells for price (cents) to sellTo, or burns (an exorcism).",
+      "exorciseItems": [
+        "salt",
+        "flare",
+        "lighter"
+      ],
+      "consumes": [
+        "salt",
+        "flare"
+      ],
+      "exorciseStatic": -10,
+      "captureTurns": 3,
+      "captureDamage": 0.5,
+      "leakPerNight": 2,
+      "price": 40000,
+      "sellTo": "The National Eye"
+    },
+    "possession": {
+      "note": "DRAFT (spec finishers, possession; the human's design 10 Nov 2026): POSSESS with a cursed tape: the spirit is in you for minTurns..maxTurns (the minimum + escalate per earlier use of that tape); every possessed turn costs nerve and static (+ escalate per use); the camera sees only static (no footage, no reel, no aiming, the Hat Man moves); its weakness hurts you weaknessDamage; when it leaves you lose a turn.",
+      "minTurns": 2,
+      "maxTurns": 5,
+      "nerve": -1,
+      "static": 3,
+      "escalate": 1,
+      "weaknessDamage": 1,
+      "shadowDamage": 3
+    },
+    "goo": {
+      "hit": 10,
+      "footage": 0.5,
+      "note": "DRAFT (docs/UI_HAUNTING.md): a STRIKE splatters black goo on the lens; -10% to hit and half footage value until WIPE (a main action)."
+    }
+  },
+  "fightView": {
+    "note": "Spec combat B.1 (docs/UI_HAUNTING.md 'Fight'): the horror in the viewfinder on the left (800x500, through the camcorder's live filter), the panel on the right, the action cards below. Portrait scale per band: the art is drawn at 2 px per pixel, so 0.5/1/1.5/2 stay crisp. DRAFT positions.",
+    "picture": [
+      0,
+      0,
+      800,
+      500
+    ],
+    "brackets": [
+      84,
+      14,
+      586,
+      472
+    ],
+    "arm": 19,
+    "rec": {
+      "dot": [
+        104,
+        33
+      ],
+      "radius": 5,
+      "text": [
+        115,
+        28
+      ]
+    },
+    "portrait": {
+      "note": "The human (10 Nov 2026): the boss must never be cut off. Each band fills a fraction (fill) of the picture's height from `top` to the CLOSE/GRAPPLED feet line, so the whole body always fits; nearness also shows as the background zooming in (bgZoom), dark edges closing in (edge, px) and red viewfinder brackets from CLOSE (redFrom). DRAFT numbers.",
+      "x": [
+        400,
+        400,
+        400,
+        410
+      ],
+      "y": [
+        330,
+        440,
+        486,
+        494
+      ],
+      "fill": [
+        0.5,
+        0.7,
+        0.88,
+        1
+      ],
+      "top": 22,
+      "bgZoom": [
+        1,
+        1.04,
+        1.1,
+        1.16
+      ],
+      "edge": [
+        0,
+        0,
+        10,
+        22
+      ],
+      "redFrom": 2
+    },
+    "anim": {
+      "note": "Attack animations (the human, 10 Nov 2026: no attack was visible). Your swing: a smear across the aimed part, then on a hit the part flashes, black goo spatters and the horror recoils; on a miss it slides aside. Its attack: the picture jolts toward you, red edges and a static burst. Times in ms, DRAFT.",
+      "swingMs": 220,
+      "flashMs": 110,
+      "recoilPx": 16,
+      "dodgePx": 30,
+      "settleMs": 260,
+      "lungeAtMs": 360,
+      "lungeMs": 200,
+      "lungeZoom": 1.07,
+      "hurtEdgePx": 16,
+      "goo": 10,
+      "sfx": {
+        "hurt": "static_burst"
+      }
+    },
+    "log": {
+      "at": [
+        100,
+        404
+      ],
+      "lines": 4,
+      "step": 18
+    },
+    "panel": {
+      "x": 816,
+      "right": 1263,
+      "name": 16,
+      "meta": 44,
+      "range": 72,
+      "intent": 104,
+      "horror": 200,
+      "you": 330,
+      "meters": 450,
+      "barWidth": 180,
+      "row": 20
+    },
+    "cards": {
+      "move": [
+        16,
+        512
+      ],
+      "main": [
+        16,
+        580
+      ],
+      "w": 110,
+      "h": 56,
+      "gap": 8,
+      "mainW": 90,
+      "perRow": 9
+    },
+    "outcome": {
+      "box": [
+        200,
+        200,
+        400,
+        96
+      ],
+      "at": [
+        400,
+        220
+      ],
+      "back": [
+        400,
+        262
+      ]
+    },
+    "colours": {
+      "background": "K",
+      "panel": "D1",
+      "box": "D2",
+      "line": "C1",
+      "dim": "D5",
+      "empty": "D3",
+      "danger": "R2",
+      "dangerText": "R3",
+      "good": "T2",
+      "card": "D2",
+      "cardOn": "D4",
+      "cardDim": "D1",
+      "flash": "C2",
+      "gooRim": "D3"
+    },
+    "turns": {
+      "note": "The turn strip (the human, 12 Nov 2026: \"it's turn based, so we just need portraits to tell whose turn it is; it must work with the distance mechanics\"). Right of the cards: YOU (the camcorder's eye: you are behind the camera), the companion (her rider portrait), IT (its head, cut from its fight parts); the one acting is framed and lit, the others dim. A round: you pick your move and action, Enter; the cards become hers (keys), Enter; then the round plays back as beats (seconds each), the strip lighting who acts. Her marker rides the range track: at your end, on its cell while she holds it. Her pips sit under her portrait.",
+      "box": [972, 506, 292, 190],
+      "frame": [80, 92],
+      "gap": 16,
+      "you": "ui/turn/you.png",
+      "beats": { "you": 0.6, "companion": 0.8, "it": 0.7 },
+      "keys": { "Digit1": "wait", "Digit2": "lure", "Digit3": "hold", "Digit4": "pull" },
+      "order": ["wait", "lure", "hold", "pull"],
+      "marker": "B2",
+      "labels": {
+        "you": "YOU",
+        "it": "IT",
+        "yourTurn": "YOUR TURN",
+        "herTurn": "{name}'S TURN",
+        "itsTurn": "ITS TURN",
+        "cards": { "wait": "WAIT", "lure": "LURE", "hold": "HOLD IT", "pull": "PULL BACK" },
+        "costs": "{n} NERVE",
+        "free": "FREE",
+        "summary": "YOU:  {move}  +  {main}",
+        "back": "ESC: BACK",
+        "warned": "{name}: IT'S LYING",
+        "rule": "RULE",
+        "nerve": "NERVE",
+        "over": "THE FIGHT IS OVER"
+      }
+    },
+    "labels": {
+      "range": "RANGE",
+      "shows": "IT SHOWS",
+      "horror": "IT",
+      "you": "YOU",
+      "nerve": "NERVE",
+      "battery": "BATT",
+      "reel": "REEL",
+      "stance": {
+        "rec": "REC - AIM",
+        "down": "CAMERA DOWN"
+      },
+      "bleeding": "BLEEDING",
+      "pills": "PILLS",
+      "broken": "BROKEN",
+      "enraged": "ENRAGED",
+      "hostHint": "A GIRL IS INSIDE IT - DON'T BREAK HER",
+      "hostLost": "SHE IS LOST",
+      "turn": "TURN",
+      "move": "MOVE",
+      "action": "ACTION",
+      "enter": "ENTER: GO",
+      "aim": "ARROWS: AIM",
+      "moves": {
+        "none": "STAND",
+        "advance": "ADVANCE",
+        "back": "BACK OFF",
+        "hold": "HOLD",
+        "stance": "CAMERA",
+        "flee": "FLEE"
+      },
+      "mains": {
+        "none": "WAIT",
+        "attack": "ATTACK",
+        "throw": "THROW",
+        "light": "LIGHT",
+        "shove": "SHOVE",
+        "bandage": "BANDAGE",
+        "painkillers": "PILLS",
+        "talk": "TALK",
+        "rewind": "REWIND",
+        "pause": "PAUSE",
+        "fastForward": "FF",
+        "tracking": "TRACK",
+        "finish": "FINISH",
+        "exorcise": "EXORCISE",
+        "capture": "CAPTURE",
+        "possess": "POSSESS",
+        "askIn": "COME IN?",
+        "blackEyes": "BLACK EYES",
+        "littleHands": "LIL HANDS",
+        "unseen": "UNSEEN",
+        "flicker": "FLICKER",
+        "hatShadow": "SHADOW",
+        "wipe": "WIPE"
+      },
+      "intents": {
+        "ASK": "IT ASKS",
+        "APPROACH": "IT COMES",
+        "STARE": "IT STARES",
+        "GRAB": "IT REACHES",
+        "STRIKE": "IT STRIKES",
+        "VANISH": "IT FLICKERS"
+      },
+      "outcomes": {
+        "won": "IT GOES DOWN",
+        "lost": "YOU COLLAPSE",
+        "fled": "YOU RUN",
+        "exorcised": "IT IS GONE",
+        "captured": "IT IS ON TAPE"
+      },
+      "back": "ENTER: BACK",
+      "parts": {
+        "head": "HEAD",
+        "torso": "BODY",
+        "arm_left": "L ARM",
+        "arm_right": "R ARM",
+        "legs": "LEGS"
+      },
+      "capture": "SP REC",
+      "possessed": "POSSESSED",
+      "comingBack": "COMING BACK",
+      "rewind": "<< REWIND",
+      "pause": "PAUSE ||"
+    },
+    "keys": {
+      "moves": {
+        "Digit1": "advance",
+        "Digit2": "back",
+        "Digit3": "hold",
+        "Digit4": "stance",
+        "Digit5": "flee",
+        "Digit0": "none"
+      },
+      "mains": {
+        "KeyA": "attack",
+        "KeyS": "throw",
+        "KeyD": "light",
+        "KeyF": "shove",
+        "KeyG": "bandage",
+        "KeyH": "painkillers",
+        "KeyT": "talk",
+        "KeyZ": "rewind",
+        "KeyX": "pause",
+        "KeyC": "fastForward",
+        "KeyV": "tracking",
+        "KeyB": "finish",
+        "KeyW": "none",
+        "KeyE": "exorcise",
+        "KeyR": "capture",
+        "KeyO": "possess",
+        "KeyQ": "wipe"
+      },
+      "powers": {
+        "Digit6": 0,
+        "Digit7": 1,
+        "Digit8": 2
+      }
+    }
+  },
+  "saleView": {
+    "note": "Spec slice-check D4: the placeholder sale screen until the edit bay (row 7). Phase sell: a VCR tape index (one row per clip, one cell per buyer with the kit's offer); phase dawn: the motel (dawn.background) with the night's report on the TV (dawn.tvScreen), the 6 a.m. lower-third for a local sale, the tabloid's fax for a tabloid sale; phase ended: the ending on the TV. Prices, Static, deadlines and drive time come from the kit and economy.json / signal. DRAFT layout, labels and keys (positions in px on 1280x720).",
+    "title": [80, 40],
+    "clock": [80, 84],
+    "bars": {
+      "at": [1120, 34],
+      "cells": 3,
+      "w": 10,
+      "gap": 4,
+      "heights": [8, 14, 20],
+      "label": [1040, 40],
+      "noSvc": [1100, 64]
+    },
+    "columns": {
+      "clip": 80,
+      "minutes": 200,
+      "category": 300,
+      "entity": 430
+    },
+    "buyers": {
+      "x": [680, 940],
+      "w": 250,
+      "header": 136
+    },
+    "rows": {
+      "y": 176,
+      "step": 36,
+      "h": 30,
+      "max": 10
+    },
+    "status": [80, 572],
+    "totals": [80, 608],
+    "help": [80, 664],
+    "arm": 8,
+    "report": {
+      "at": [136, 128],
+      "step": 28,
+      "maxSold": 6
+    },
+    "lowerThird": [106, 446, 608, 60],
+    "fax": [790, 112, 220, 258],
+    "dawnShows": {
+      "note": "How a sale shows at dawn, by buyer id (economy.json): the local news runs it as a lower-third on the motel TV, the tabloid answers by fax.",
+      "klsm": "lowerThird",
+      "national-eye": "fax"
+    },
+    "button": {
+      "gap": 24,
+      "pad": 6
+    },
+    "wrap": 48,
+    "colours": {
+      "background": "K",
+      "line": "C1",
+      "dim": "D5",
+      "rowOn": "D2",
+      "bracket": "C1",
+      "cellBracket": "R2",
+      "refused": "D4",
+      "danger": "R3",
+      "good": "T2",
+      "tv": "K",
+      "bar": "D4",
+      "barRule": "C1",
+      "barText": "C2",
+      "paper": "C2",
+      "ink": "K",
+      "outline": "K"
+    },
+    "labels": {
+      "title": "TAPE INDEX",
+      "clip": "CLIP",
+      "minutes": "MIN",
+      "kind": "TAPE",
+      "entity": "ON IT",
+      "nobody": "-",
+      "categories": {
+        "ordinary": "ORDINARY",
+        "entity-kept": "ENTITY",
+        "entity-trimmed": "TRIMMED",
+        "main": "MAIN",
+        "banish": "BANISH"
+      },
+      "noClips": "NO TAPE TO SELL",
+      "signal": "SIGNAL",
+      "noSvc": "NO SVC",
+      "highway": "HWY 9",
+      "van": "VAN",
+      "static": "STATIC",
+      "cash": "CASH",
+      "until": "UNTIL",
+      "pick": "ARROWS 1 2: PICK",
+      "buttons": {
+        "enter": "ENTER: CALL",
+        "highway": "H: DRIVE TO HWY 9",
+        "dawn": "D: DAWN"
+      },
+      "sold": "SOLD {clip} TO {buyer} FOR {price}",
+      "drove": "DROVE TO HWY 9: {bars} BARS",
+      "dawn": "DAWN - NIGHT {night} OF {nights}",
+      "reportSold": "{buyer}: {price}  STATIC +{static}",
+      "reportNone": "NOTHING SOLD TONIGHT",
+      "reportLost": "LOST AT DAWN: {n} CLIP(S)",
+      "reportTotals": "CASH {cash}   STATIC {static}",
+      "rentPaid": "RENT PAID",
+      "rentUnpaid": "RENT NOT PAID",
+      "lowerThird": "KLSM NEWS AT 6 - EXCLUSIVE",
+      "lowerThirdSub": "LAS SOMBRAS COUNTY - STRINGER FOOTAGE",
+      "fax": ["THE NATIONAL EYE", "FAX - ATTN STRINGER", "", "TAPE RECEIVED.", "WE RUN IT TONIGHT.", "", "{price} WIRED."],
+      "nextNight": "ENTER: NEXT NIGHT",
+      "ending": "ENTER: THE ENDING",
+      "rewind": "ENTER: REWIND TAPE"
+    },
+    "keys": {
+      "ArrowUp": "up",
+      "ArrowDown": "down",
+      "ArrowLeft": "left",
+      "ArrowRight": "right",
+      "Digit1": "buyer1",
+      "Digit2": "buyer2",
+      "Enter": "enter",
+      "KeyH": "highway",
+      "KeyD": "dawn"
+    }
+  },
+  "companions": {
+    "note": "Freed hosts in the party (the human, 11 Nov 2026: Della, once recruited, is seen in the van and at home; she never walks with you). Per place: where her feet stand (x, y on 1280x720), the sprite scale, and the background rect drawn back over her (the bed at the motel). The van place is the gas-station stop on every drive out, where she stands by the van while you pump (a half-size sheet). DRAFT positions.",
+    "della": {
+      "sheet": "della",
+      "anim": "della-idle",
+      "motel": { "x": 1072, "y": 702, "scale": 2, "front": [830, 560, 450, 160] },
+      "van": { "sheet": "della-small", "anim": "della-small-idle", "x": 952, "y": 500, "scale": 1, "front": null }
+    }
+  },
+  "duskView": {
+    "note": "Spec van-hq: Dusk at the motel, on the van's dashboard (van.stations.dash.background). Masking-tape tabs on the dash top; the picked tab's list taped to the windshield, one strip per row; the night, cash, gas and rent on strips above the gauges; the picked call's code on the scanner LCD. DRAFT positions on 1280x720, labels and keys.",
+    "tabs": {
+      "at": [232, 338],
+      "gap": 10,
+      "order": ["calls", "parking", "shop", "upgrades", "gear", "tapes", "drive"]
+    },
+    "board": {
+      "x": 100,
+      "header": 84,
+      "y": 116,
+      "step": 24,
+      "max": 7,
+      "w": 1080
+    },
+    "status": [100, 300],
+    "readout": [[160, 394], [160, 414]],
+    "lcd": [632, 432, 140, 28],
+    "autoIcon": [1112, 84, 104, 36],
+    "pad": 4,
+    "arm": 6,
+    "colours": {
+      "tape": "T2",
+      "tapeOn": "C2",
+      "tapeDim": "T1",
+      "header": "C1",
+      "ink": "K",
+      "inkDim": "D4",
+      "bracket": "R2",
+      "lcd": "R0",
+      "lcdText": "R3",
+      "status": "C1",
+      "outline": "K",
+      "foresee": "B3"
+    },
+    "labels": {
+      "tabs": {
+        "calls": "CALLS",
+        "parking": "PARKING",
+        "shop": "SHOP",
+        "upgrades": "VAN WORKS",
+        "gear": "GEAR",
+        "tapes": "TAPES",
+        "drive": "DRIVE"
+      },
+      "headers": {
+        "calls": "SCANNER - TONIGHT'S CALLS (ENTER: TAKE IT)",
+        "parking": "WHERE THE VAN PARKS AT {area}",
+        "shop": "MOTEL SHOP - ENTER: BUY ONE",
+        "upgrades": "VAN WORKS - ONE A NIGHT - ENTER: INSTALL",
+        "gear": "THE BACK OF THE VAN",
+        "tapes": "THE TAPE SHELF (TAPES ARE RECORDED AT HOME ONLY)",
+        "drive": "HIGHWAY 9"
+      },
+      "foresee": "{name} KNOWS THIS ROAD: {events}",
+      "quietRoad": "{name}: THE ROAD IS QUIET TONIGHT",
+      "notYet": "NOT BUILT YET: A QUIET NIGHT",
+      "picked": "> ",
+      "spots": { "near": "NEAR", "mid": "MIDDLE", "far": "FAR" },
+      "walk": "WALK {s} S ({min} MIN)",
+      "visits": "AT THE VAN: {who}",
+      "nobody": "NOBODY",
+      "visitWords": { "rare": "NOW AND THEN" },
+      "shop": {
+        "fuelPerGallon": "GAS, 1 GAL",
+        "cassette": "BLANK CASSETTE",
+        "batteryPack": "BATTERY PACK",
+        "coffee": "COFFEE",
+        "flare": "ROAD FLARE",
+        "salt": "SALT"
+      },
+      "installed": "INSTALLED",
+      "gear": "OPEN THE STASH AND THE BAG (G)",
+      "tapes": "OPEN THE TAPE SHELF: RECORD OR PLAY A TAPE (T)",
+      "auto": "AUTO",
+      "autoFailed": "COULDN'T RECORD THAT TAPE: {reason}",
+      "drive": "DRIVE TO {area}, PARK {spot}: {min} MIN, {mi} MI, {gal} GAL (D)",
+      "noCall": "PICK A CALL FIRST",
+      "night": "NIGHT {night} OF {nights}   CASH {cash}",
+      "tank": "GAS {gas} / {tank} GAL   RENT {rent} AT DAWN, NIGHT {due}",
+      "bought": "BOUGHT {what}",
+      "took": "TAKING THE CALL: {area}"
+    },
+    "keys": {
+      "ArrowLeft": "left",
+      "ArrowRight": "right",
+      "ArrowUp": "up",
+      "ArrowDown": "down",
+      "Enter": "enter",
+      "KeyG": "gear",
+      "KeyD": "drive",
+      "KeyT": "tapes",
+      "Escape": "pause"
+    }
+  },
+  "driveView": {
+    "note": "Spec highway: the side-view drive on bg_highway.png (boot set). The van drives across the screen in `seconds`, stops at `stopAt` of the way for the road event card, then drives on; arriving parks it. The Mothman perches on the middle pole when tonight's omen is mothman (pole top measured on bg_highway at x 570, y 190). DRAFT numbers and positions.",
+    "background": "bg_highway.png",
+    "seconds": 6,
+    "homeSeconds": 3,
+    "stopAt": 0.25,
+    "station": {
+      "note": "Spec night-loop: every drive out starts at the gas station on Hwy 9 (bg_gas_station.png; the shop is closed, the pump works at night). The van parks on its road (y measured on the art); the pump display sits in the sky (DRAFT rect).",
+      "background": "bg_gas_station.png",
+      "van": [780, 500],
+      "pump": [60, 60, 520, 110]
+    },
+    "van": {
+      "sheet": "van",
+      "anim": "van-drive",
+      "stopped": "van-parked",
+      "y": 618,
+      "from": -180,
+      "to": 1460
+    },
+    "omen": {
+      "mothman": {
+        "sheet": "mothman",
+        "anim": "mothman-perch",
+        "x": 570,
+        "y": 194
+      }
+    },
+    "dash": {
+      "rect": [0, 652, 1280, 68],
+      "at": [24, 676]
+    },
+    "card": {
+      "art": [720, 24],
+      "paper": [720, 352, 480, 74],
+      "options": [720, 440],
+      "step": 30,
+      "wrap": 54,
+      "arm": 6
+    },
+    "colours": {
+      "dash": "D1",
+      "dashRule": "D4",
+      "dashText": "C1",
+      "paper": "C2",
+      "ink": "K",
+      "option": "T2",
+      "optionDim": "D3",
+      "inkDim": "D5",
+      "good": "T2",
+      "bad": "R3",
+      "bracket": "R2",
+      "outline": "K",
+      "pump": "D1",
+      "pumpRule": "A0",
+      "pumpText": "A1",
+      "foresee": "B3"
+    },
+    "labels": {
+      "dash": "{clock}   GAS {gas} GAL   MI {mi} / {miles}   TO {area}",
+      "option": "{key}  {label}  {odds}%",
+      "locked": "{key}  {label}  -  {reason}",
+      "rolled": "ROLLED {r}, NEEDED UNDER {odds}: {result}",
+      "success": "IT WORKS",
+      "fail": "IT GOES WRONG",
+      "did": "{what}",
+      "on": "ENTER: DRIVE ON",
+      "station": "PUMP {price}/GAL   TANK {gas} / {tank} GAL",
+      "pumped": "PUMPED {n} GAL   {cost}",
+      "stationKeys": "G: ONE MORE GALLON   ENTER: PAY AND DRIVE ON",
+      "home": "{clock}   GAS {gas} GAL   HOME TO THE MOTEL",
+      "empty": ["NOBODY IS HERE. THE CALL GOES NOWHERE:", "THIS AREA IS NOT BUILT YET.", "", "ENTER: BACK TO THE VAN AND END THE NIGHT"],
+      "nothing": "NOTHING HAPPENS",
+      "foresee": "{name}: IF IT WORKS, {good}. IF IT GOES WRONG, {bad}.",
+      "foreseeSure": "{name}: {what}.",
+      "standoff": "SOMEONE GETS IN THE VAN",
+      "stranded": "THE ENGINE DIES. STRANDED.",
+      "effects": {
+        "nerve": "NERVE {v}",
+        "gas": "GAS {v} GAL",
+        "static": "STATIC {v}",
+        "conscience": "CONSCIENCE {v}",
+        "cash": "CASH {v} DOLLARS",
+        "exposure": "EXPOSURE {v}",
+        "timeMinutes": "{v} MIN",
+        "footageMinutes": "{v} MIN OF FOOTAGE",
+        "tapeConfiscated": "A TAPE IS TAKEN",
+        "priceMultiplierTonight": "PRICES X{v} TONIGHT",
+        "note": "{v}"
+      }
+    },
+    "keys": {
+      "Digit1": "0",
+      "Digit2": "1",
+      "Digit3": "2",
+      "Digit4": "3",
+      "Enter": "go",
+      "Space": "go",
+      "KeyG": "gas",
+      "Escape": "pause"
+    }
+  },
+  "menusView": {
+    "note": "Spec menus: the VCR title (concept/13_title.png: over bg_highway, viewfinder corners, REC, the name, the tagline, the menu with the picked row on red), the VHS pause frame (the frozen picture, jitter bars, PAUSE and two bars), options, and the tape shelf (spec save-load: bg_tape_shelf, slot rects in save.screen). DRAFT positions, labels and keys.",
+    "title": {
+      "background": "bg_tower_lobby.png",
+      "name": "NIGHT STRINGER",
+      "nameAt": [640, 62],
+      "nameScale": 6,
+      "rule": [580, 128, 120, 4],
+      "tagline": "THE TAPE ALWAYS TELLS THE TRUTH",
+      "taglineAt": [640, 142],
+      "shade": 0.62,
+      "call": {
+        "note": "A horror title (the human, 12 Nov 2026: \"a menu that describes the game while keeping it mysterious\"): the dispatcher's call types itself out over the dark lobby, one line after another (charsPerSecond); now and then the lights die for `darkSeconds` (every `darkEvery` seconds), and while they are out one line says something else (`lie`: line index and its text).",
+        "at": [640, 190],
+        "step": 20,
+        "charsPerSecond": 38,
+        "lines": [
+          "10-57.  SORREL-KANE LABORATORIES.  1400 MERIDIAN.",
+          "THE NIGHT GUARD STOPPED ANSWERING AT 22:14.",
+          "FIFTY FLOORS.  THE ELEVATOR STILL RUNS.",
+          "YOU FILM WHAT THE POLICE WON'T.",
+          "WHAT YOU FILM, YOU CAN SELL.  OR PLAY BACK.",
+          "NOBODY WHO WENT UP HAS COME DOWN."
+        ],
+        "lie": [3, "THE MANAGER IS EXPECTING YOU."],
+        "darkEvery": 6.5,
+        "darkSeconds": 0.16,
+        "stamp": "OCT.31 1996   11:00 PM"
+      },
+      "menuY": 362,
+      "items": {
+        "continue": "CONTINUE - NIGHT {night}, DUSK",
+        "new": "NEW RUN",
+        "load": "LOAD TAPE",
+        "options": "OPTIONS"
+      },
+      "confirmNew": "START A NEW TAPE? YOUR TAPES STAY ON THE SHELF. ENTER AGAIN",
+      "saveOff": "SAVING IS OFF FOR THIS SESSION",
+      "footer": "OPEN SOURCE - MIT / CC BY 4.0 - BUILT WITH KIRO",
+      "footerAt": [40, 688],
+      "place": "LAS SOMBRAS COUNTY, OCT 1996   V{version}",
+      "placeAt": [916, 688],
+      "rec": [1076, 38],
+      "music": "mus_title_loop"
+    },
+    "menu": {
+      "x": 470,
+      "y": 322,
+      "w": 340,
+      "h": 30,
+      "step": 40,
+      "status": [640, 548]
+    },
+    "corners": [24, 24, 1232, 672],
+    "arm": 30,
+    "pause": {
+      "title": "PAUSE",
+      "at": [640, 150],
+      "bars": [[696, 152, 10, 28], [714, 152, 10, 28]],
+      "jitter": [[0, 236, 1280, 3], [0, 470, 1280, 2], [0, 610, 1280, 4]],
+      "items": {
+        "resume": "RESUME",
+        "options": "OPTIONS",
+        "quit": "QUIT TO TITLE"
+      },
+      "confirmQuit": "PROGRESS SINCE THE LAST TAPE IS LOST. ENTER AGAIN",
+      "homeOnly": "TAPES: HOME ONLY",
+      "atHome": "TAPES: AT THE SHELF (TAPES)",
+      "homeAt": [640, 560]
+    },
+    "options": {
+      "title": "OPTIONS",
+      "at": [640, 120],
+      "volumeStep": 5,
+      "rows": {
+        "master": "MASTER VOLUME {v}",
+        "music": "MUSIC {v}",
+        "ambience": "AMBIENCE {v}",
+        "sfx": "SOUND EFFECTS {v}",
+        "subtitles": "SUBTITLES {v}",
+        "reduceFlashing": "REDUCE FLASHING {v}",
+        "screenShake": "SCREEN SHAKE {v}",
+        "pauseWhenUnfocused": "PAUSE WHEN UNFOCUSED {v}",
+        "back": "BACK"
+      },
+      "on": "ON",
+      "off": "OFF",
+      "keys": "UP/DOWN: PICK   LEFT/RIGHT OR ENTER: CHANGE   ESC: BACK",
+      "keysAt": [640, 640]
+    },
+    "shelf": {
+      "title": "TAPE SHELF",
+      "titleAt": [868, 120],
+      "names": {
+        "auto": "AUTO",
+        "slot-1": "TAPE 1",
+        "slot-2": "TAPE 2",
+        "slot-3": "TAPE 3"
+      },
+      "line1": "NIGHT {night} - DUSK",
+      "line2": "{cash}  {time}",
+      "empty": "BLANK",
+      "damaged": "DAMAGED TAPE",
+      "older": "B: PLAY THE OLDER RECORDING",
+      "keysHome": "ARROWS: PICK  R: LABEL THE MASTER TAPE  ENTER: LOAD A TAPE  ESC: BACK",
+      "keysTitle": "ARROWS: PICK  ENTER: LOAD A TAPE  ESC: BACK",
+      "keysAt": [56, 620],
+      "overwrite": "R AGAIN TO RECORD OVER {name}",
+      "recorded": "RECORDED ON {name}",
+      "failed": "COULDN'T RECORD THAT TAPE: {reason}",
+      "autoOnly": "AUTO RECORDS ITSELF AT EVERY DUSK",
+      "status": [868, 480],
+      "screenText": [884, 210]
+    },
+    "colours": {
+      "ink": "C1",
+      "dim": "T1",
+      "on": "R1",
+      "onText": "C2",
+      "accent": "R3",
+      "rule": "R2",
+      "rec": "R2",
+      "bracket": "C1",
+      "outline": "K",
+      "label": "D2",
+      "autoLabel": "T2",
+      "paper": "C1",
+      "damaged": "R1",
+      "screen": "K",
+      "pauseBar": "C1"
+    },
+    "keys": {
+      "ArrowUp": "up",
+      "ArrowDown": "down",
+      "ArrowLeft": "left",
+      "ArrowRight": "right",
+      "Enter": "enter",
+      "Space": "enter",
+      "Escape": "back",
+      "KeyR": "record",
+      "KeyB": "backup"
+    }
+  },
+  "brownout": {
+    "note": "docs/UI_HAUNTING.md: below `below` battery (of 100) the picture browns out (one palette step darker) for `seconds`, every `everySeconds` (more often as it dies). Off with reduce flashing. DRAFT.",
+    "below": 15,
+    "everySeconds": [
+      1.5,
+      3.5
+    ],
+    "seconds": 0.12
+  },
+  "ghostRec": {
+    "note": "docs/UI_HAUNTING.md: at Static `at` or more the recorder starts itself every everySeconds for seconds (it records: tape and battery). DRAFT.",
+    "at": 80,
+    "everySeconds": [
+      8,
+      16
+    ],
+    "seconds": [
+      2,
+      4
+    ]
+  },
+  "towerView": {
+    "note": "Spec tower (docs/TOWER_DESIGN.md; the human, 11 Nov 2026). DRAFT. start: the run a new game starts (the tower's lobby). elevator: the floors the panel serves (n: the button, room: the area room); a floor is cleared when every horror placed in it is gone (dead, captured or freed); the panel lights every cleared floor and the first one not cleared, never past it; buttons above the last floor are dark (more floors: future content). flicker: dying lights per room (strength 0-1: how dark it goes); off with reduce flashing.",
+    "start": { "call": "sorrel-kane-tower", "parking": "front" },
+    "elevator": {
+      "room": "elevator",
+      "floors": [
+        { "n": 1, "room": "lobby" },
+        { "n": 2, "room": "2f" },
+        { "n": 3, "room": "3f" },
+        { "n": 4, "room": "4f" },
+        { "n": 5, "room": "5f" }
+      ],
+      "buttons": 50,
+      "panel": { "rect": [440, 90, 400, 540], "cols": 5, "button": [52, 30], "gap": [16, 12], "top": 70 }
+    },
+    "flicker": {
+      "rooms": { "lot": 0, "lobby": 0.35, "elevator": 0.45, "2f": 0.6, "3f": 0.3, "4f": 0.65, "5f": 0.25 },
+      "onSeconds": [0.8, 3.5],
+      "offSeconds": [0.04, 0.22],
+      "colour": "K"
+    },
+    "roam": {
+      "note": "DRAFT. Placed horrors with `patrol` (areas.json): notice px (it turns and comes for you inside this), stalk (its speed times this once it has noticed you), wait seconds at each end of its span. Stepping into its reach opens the fight.",
+      "notice": 300,
+      "stalk": 1.7,
+      "wait": [0.8, 2.6],
+      "wakeHold": 0.5,
+      "lungeSfx": "static_burst"
+    },
+    "scares": [
+      { "room": "lobby", "x": 520, "sfx": "knock_x3", "dark": 0.35, "note": "Something knocks on the glass of the doors behind you." },
+      { "room": "2f", "x": 900, "sfx": "van_door_slam", "dark": 0.3, "note": "A locker door slams." },
+      { "room": "3f", "x": 820, "sfx": "motel_phone_ring", "dark": 0.5, "note": "Every phone on the floor rings once." },
+      { "room": "4f", "x": 930, "sfx": "static_burst", "dark": 0.6, "note": "The monitors come on." },
+      { "room": "5f", "x": 960, "sfx": "bell_toll_short", "dark": 0.7, "note": "A clock strikes, somewhere under the floor." }
+    ],
+    "shelf": {
+      "note": "DRAFT (the human, 12 Nov 2026: the capture -> sell / play choice as a dilemma, not a menu; the tape itself is the decision object). The lab door in the lobby opens the shelf: one slot per horror (in tower order); W/S picks a tape and lifts it; A pushes it into the Vendor's hand (sold: the slot stays empty, its floor goes quiet: no flicker, no scares); D pushes it into the camcorder (played: its eyes on your OSD, its rule yours on the next fight); Esc leaves it on the shelf. pushSeconds: the slide. Positions on 1280x720.",
+      "slots": [
+        { "entity": "dark-gnome", "label": "1F  GNOME" },
+        { "entity": "hitchhiker", "label": "CAR  PASSENGER" },
+        { "entity": "night-guard", "label": "2F  RAY" },
+        { "entity": "the-temp", "label": "3F  LINDA" },
+        { "entity": "dial-tone", "label": "4F  DIAL TONE" },
+        { "entity": "hat-man", "label": "5F  HARTMAN" }
+      ],
+      "plank": [240, 236, 800, 14],
+      "slotW": 128,
+      "tapeScale": 1.2,
+      "lifted": [640, 440],
+      "liftedScale": 2.6,
+      "vendor": [96, 380],
+      "camcorder": [944, 400],
+      "pushSeconds": 0.7,
+      "labels": {
+        "title": "R&D 1  -  THE SHELF",
+        "sub": "WHAT YOU FILMED, YOU KEEP. FOR NOW.",
+        "onTape": "ON TAPE",
+        "sold": "SOLD - QUIET",
+        "played": "PLAYED",
+        "none": "- - -",
+        "sell": "SELL",
+        "sellWhat": "RENT",
+        "sellThen": "ITS FLOOR GOES QUIET",
+        "play": "PLAY",
+        "playThen": "ITS EYES ON YOUR OSD",
+        "playNext": "YOURS ON THE NEXT FLOOR",
+        "never": "THE TAPE IS GONE EITHER WAY",
+        "pitch": "EVERY HORROR YOU FILM BECOMES EITHER RENT OR A POWER, NEVER BOTH.",
+        "keys": "W/S: TAPE   A: SELL   D: PLAY   ESC: LEAVE IT",
+        "empty": "NOTHING LEFT ON THE SHELF."
+      }
+    },
+    "eyes": {
+      "note": "A played tape's eyes on the OSD while its rule lasts (the human, 12 Nov 2026); the rule's name under them. Blink: every `blink` seconds for `shut` seconds.",
+      "at": [1110, 96],
+      "scale": 1.5,
+      "blink": [2.5, 5],
+      "shut": 0.14
+    },
+    "labels": {
+      "title": "SORREL-KANE  -  SELECT FLOOR",
+      "here": "YOU ARE HERE",
+      "cleared": "CLEARED",
+      "next": "NOT CLEARED",
+      "dark": "NO ACCESS",
+      "hint": "W/S OR 1-5 PICK   E GO   ESC CLOSE"
+    },
+    "colours": { "panel": "D2", "edge": "A0", "lit": "A1", "dark": "D3", "cleared": "G3", "pick": "R2", "text": "C1", "dim": "D5", "shade": "K", "outline": "K", "ink": "D1" }
+  }
+}

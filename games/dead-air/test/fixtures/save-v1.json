@@ -1,0 +1,187 @@
+{
+ "format": "horror-kit-save",
+ "envelopeVersion": 1,
+ "game": "dead-air",
+ "gameVersion": "0.1.0",
+ "stateVersion": 1,
+ "slot": "slot-1",
+ "savedAt": "2026-11-20T03:14:00.000Z",
+ "label": {
+  "night": 2,
+  "place": "Van · Reyes Maze",
+  "cash": 1030,
+  "dateStamp": "NOV.01 1996 2:14 AM",
+  "rider": "june",
+  "playSeconds": 3120,
+  "finished": false
+ },
+ "thumbnail": "data:image/png;base64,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",
+ "checksum": "e785fdbcda573f3ce8afb1b6e88536faf7fdb54f0388e7d73795481b176dc294",
+ "state": {
+  "runSeed": 1031996,
+  "rng": {
+   "algo": "sfc32",
+   "state": [
+    1031996,
+    2654435769,
+    40503,
+    7
+   ]
+  },
+  "night": 2,
+  "phase": "van",
+  "areasDone": [
+   {
+    "area": "vance-farmhouse",
+    "outcome": "banish",
+    "night": 1
+   }
+  ],
+  "tonight": {
+   "area": "reyes-maze",
+   "parking": "middle",
+   "clock": "02:14",
+   "spotlight": false,
+   "engineIdling": true
+  },
+  "cash": 1030,
+  "rentPaid": false,
+  "meters": {
+   "nerve": 7,
+   "static": 34,
+   "conscience": 3,
+   "gas": 5.5,
+   "batteryPacks": [
+    62,
+    100
+   ],
+   "cassettes": [
+    {
+     "id": "c1",
+     "minutesLeft": 11.5,
+     "clips": [
+      "n2-c1"
+     ]
+    },
+    {
+     "id": "c2",
+     "minutesLeft": 30,
+     "clips": []
+    }
+   ]
+  },
+  "inventory": {
+   "grid": [
+    {
+     "item": "flare",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "item": "atlas",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "item": "salt",
+     "x": 3,
+     "y": 0,
+     "count": 2
+    },
+    {
+     "item": "cellphone",
+     "x": 5,
+     "y": 0,
+     "rotated": false
+    }
+   ]
+  },
+  "upgrades": [
+   "roof-antenna"
+  ],
+  "rider": {
+   "current": "june",
+   "departed": [],
+   "nightsWith": {
+    "june": 2
+   }
+  },
+  "clips": [
+   {
+    "id": "n2-c1",
+    "area": "reyes-maze",
+    "night": 2,
+    "start": 7860,
+    "end": 7932,
+    "events": [
+     [
+      0,
+      "enter",
+      "scarecrow-3",
+      "post-empty"
+     ],
+     [
+      41.5,
+      "change",
+      "scarecrow-3",
+      "pointing-left"
+     ],
+     [
+      72,
+      "leave",
+      "scarecrow-3",
+      ""
+     ]
+    ],
+    "clues": [
+     "scarecrow-moves"
+    ],
+    "entities": [
+     "stuffed"
+    ],
+    "burned": false,
+    "sold": null,
+    "edits": {
+     "hiddenEntities": [],
+     "cuts": [
+      [
+       60.0,
+       72.0
+      ]
+     ]
+    }
+   }
+  ],
+  "puzzles": {
+   "vance-farmhouse": {
+    "done": true
+   },
+   "reyes-maze": {
+    "step": 2
+   }
+  },
+  "entities": {
+   "hat-man": {
+    "strength": 0,
+    "status": "banished"
+   },
+   "hunger": {
+    "strength": 1,
+    "status": "active"
+   },
+   "stuffed": {
+    "strength": 1,
+    "status": "following"
+   }
+  },
+  "flags": {
+   "heardCbBoy": true
+  },
+  "stats": {
+   "playSeconds": 3120,
+   "sold": 2,
+   "burned": 0,
+   "deaths": 0
+  }
+ }
+}

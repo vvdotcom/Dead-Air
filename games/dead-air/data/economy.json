@@ -1,0 +1,69 @@
+{
+  "buyers": [
+    {
+      "id": "klsm",
+      "name": "KLSM News at 6",
+      "reach": "local",
+      "buys": [
+        "ordinary",
+        "entity-trimmed",
+        "entity-kept",
+        "main",
+        "banish"
+      ],
+      "pricePerMinute": {
+        "ordinary": 25,
+        "entityTrimmed": 25,
+        "entityKept": 60
+      },
+      "flat": {
+        "main": 300,
+        "banish": 90
+      },
+      "staticMultiplier": 1,
+      "deadline": "06:00",
+      "priceDrops": true,
+      "liveFeed": true
+    },
+    {
+      "id": "national-eye",
+      "name": "The National Eye",
+      "reach": "national tabloid TV",
+      "buys": [
+        "entity-kept",
+        "main"
+      ],
+      "pricePerMinute": {
+        "entityKept": 150
+      },
+      "flat": {
+        "main": 700
+      },
+      "staticMultiplier": 2,
+      "deadline": "09:00",
+      "strengthensEntity": true,
+      "note": "The entity is one step stronger in every remaining night (it's on national TV)."
+    }
+  ],
+  "sellRequires": "signal >= 1 (phone) or drive to the highway",
+  "staticOnSell": {
+    "entityKeptPerMinute": 4,
+    "mainFilmIt": 25
+  },
+  "staticOnBurn": {
+    "entityClipPerMinute": -3
+  },
+  "shop": {
+    "fuelPerGallon": 1.23,
+    "cassette": 5,
+    "batteryPack": 35,
+    "coffee": 1,
+    "flare": 4,
+    "salt": 1
+  },
+  "actionMinutes": {
+    "trim": 5,
+    "burn": 5,
+    "sell": 5
+  }
+}

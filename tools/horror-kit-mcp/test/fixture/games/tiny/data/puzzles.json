@@ -1,0 +1,6 @@
+{
+  "chains": [
+    { "id": "house-chain", "steps": [{ "id": "house-1", "title": "Open the box" }] },
+    { "id": "other-chain", "steps": [{ "id": "other-1", "title": "Not in the house" }] }
+  ]
+}

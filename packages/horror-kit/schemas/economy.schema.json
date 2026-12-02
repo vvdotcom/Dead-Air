@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/economy.schema.json",
+  "title": "Horror Kit economy: buyers, Static on sale and burn, shop prices, edit-bay time",
+  "type": "object",
+  "required": ["buyers", "staticOnSell", "staticOnBurn", "shop", "actionMinutes"],
+  "additionalProperties": false,
+  "properties": {
+    "buyers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/buyer" } },
+    "sellRequires": { "type": "string", "description": "Human note; the rule lives in the signal config." },
+    "staticOnSell": {
+      "type": "object",
+      "required": ["entityKeptPerMinute", "mainFilmIt"],
+      "additionalProperties": false,
+      "properties": {
+        "entityKeptPerMinute": { "type": "number", "minimum": 0 },
+        "mainFilmIt": { "type": "number", "minimum": 0 }
+      }
+    },
+    "staticOnBurn": {
+      "type": "object",
+      "required": ["entityClipPerMinute"],
+      "additionalProperties": false,
+      "properties": { "entityClipPerMinute": { "type": "number" } }
+    },
+    "shop": {
+      "type": "object",
+      "description": "Shop key -> price in whole currency units (the game binds each key to an item or a meter).",
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    },
+    "actionMinutes": {
+      "type": "object",
+      "description": "Game minutes each edit-bay action and sale call takes.",
+      "required": ["trim", "burn", "sell"],
+      "additionalProperties": false,
+      "properties": {
+        "trim": { "type": "number", "minimum": 0 },
+        "burn": { "type": "number", "minimum": 0 },
+        "sell": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "time": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+    "price": { "type": "number", "minimum": 0 },
+    "category": { "enum": ["ordinary", "entity-trimmed", "entity-kept", "main", "banish"] },
+    "buyer": {
+      "type": "object",
+      "required": ["id", "name", "buys", "pricePerMinute", "flat", "staticMultiplier", "deadline"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "reach": { "type": "string" },
+        "buys": { "type": "array", "items": { "$ref": "#/$defs/category" }, "uniqueItems": true },
+        "pricePerMinute": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ordinary": { "$ref": "#/$defs/price" },
+            "entityTrimmed": { "$ref": "#/$defs/price" },
+            "entityKept": { "$ref": "#/$defs/price" }
+          }
+        },
+        "flat": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "main": { "$ref": "#/$defs/price" },
+            "banish": { "$ref": "#/$defs/price" }
+          }
+        },
+        "staticMultiplier": { "type": "number", "minimum": 0 },
+        "deadline": { "$ref": "#/$defs/time" },
+        "priceDrops": { "type": "boolean", "description": "Prices drop per hour after clock.priceDropFrom." },
+        "strengthensEntity": { "type": "boolean", "description": "Selling an entity clip here makes that entity stronger." },
+        "liveFeed": { "type": "boolean", "description": "Receives live sales from an upgrade with sellLiveFullPrice." },
+        "note": { "type": "string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/needsOrdinary" },
+        { "$ref": "#/$defs/needsEntityTrimmed" },
+        { "$ref": "#/$defs/needsEntityKept" },
+        { "$ref": "#/$defs/needsMain" },
+        { "$ref": "#/$defs/needsBanish" }
+      ]
+    },
+    "needsOrdinary": {
+      "if": { "type": "object", "properties": { "buys": { "type": "array", "contains": { "const": "ordinary" } } }, "required": ["buys"] },
+      "then": { "type": "object", "properties": { "pricePerMinute": { "type": "object", "required": ["ordinary"] } } }
+    },
+    "needsEntityTrimmed": {
+      "if": { "type": "object", "properties": { "buys": { "type": "array", "contains": { "const": "entity-trimmed" } } }, "required": ["buys"] },
+      "then": { "type": "object", "properties": { "pricePerMinute": { "type": "object", "required": ["entityTrimmed"] } } }
+    },
+    "needsEntityKept": {
+      "if": { "type": "object", "properties": { "buys": { "type": "array", "contains": { "const": "entity-kept" } } }, "required": ["buys"] },
+      "then": { "type": "object", "properties": { "pricePerMinute": { "type": "object", "required": ["entityKept"] } } }
+    },
+    "needsMain": {
+      "if": { "type": "object", "properties": { "buys": { "type": "array", "contains": { "const": "main" } } }, "required": ["buys"] },
+      "then": { "type": "object", "properties": { "flat": { "type": "object", "required": ["main"] } } }
+    },
+    "needsBanish": {
+      "if": { "type": "object", "properties": { "buys": { "type": "array", "contains": { "const": "banish" } } }, "required": ["buys"] },
+      "then": { "type": "object", "properties": { "flat": { "type": "object", "required": ["banish"] } } }
+    }
+  }
+}

@@ -1,0 +1,463 @@
+{
+ "sampleRate": 22050,
+ "format": "wav 16-bit mono",
+ "license": "CC BY 4.0",
+ "note": "Procedural placeholders. Replace freely; keep the keys.",
+ "sounds": [
+  {
+   "key": "amb_highway",
+   "file": "ambience/amb_highway.wav",
+   "loop": true,
+   "seconds": 31.0,
+   "description": "Night wind on Hwy 9, a low drone, power-line hum"
+  },
+  {
+   "key": "amb_farmhouse",
+   "file": "ambience/amb_farmhouse.wav",
+   "loop": true,
+   "seconds": 31.0,
+   "description": "Vance farmhouse: low beating drone, creaks, a TV left on somewhere"
+  },
+  {
+   "key": "amb_corn_maze",
+   "file": "ambience/amb_corn_maze.wav",
+   "loop": true,
+   "seconds": 31.0,
+   "description": "Reyes maze: corn rustle in gusts, crickets that stop, a cold drone"
+  },
+  {
+   "key": "amb_forest_chapel",
+   "file": "ambience/amb_forest_chapel.wav",
+   "loop": true,
+   "seconds": 31.0,
+   "description": "Pine Hollow: wind in the pines, a deep drone, a bell with no clapper"
+  },
+  {
+   "key": "amb_van_idle",
+   "file": "ambience/amb_van_idle.wav",
+   "loop": true,
+   "seconds": 31.0,
+   "description": "The van idling: engine thrum (charges batteries, burns gas)"
+  },
+  {
+   "key": "amb_edit_bay",
+   "file": "ambience/amb_edit_bay.wav",
+   "loop": true,
+   "seconds": 31.0,
+   "description": "Edit bay: CRT whine, deck motors, close and low"
+  },
+  {
+   "key": "rec_start",
+   "file": "sfx/rec_start.wav",
+   "loop": false,
+   "seconds": 0.6,
+   "description": "REC pressed: a click and the tape motor spinning up"
+  },
+  {
+   "key": "rec_stop",
+   "file": "sfx/rec_stop.wav",
+   "loop": false,
+   "seconds": 0.4,
+   "description": "REC released: motor spins down, click"
+  },
+  {
+   "key": "tape_motor_loop",
+   "file": "sfx/tape_motor_loop.wav",
+   "loop": true,
+   "seconds": 3.7,
+   "description": "Tape motor hum while recording (the Hunger hears this)"
+  },
+  {
+   "key": "tape_hiss_loop",
+   "file": "sfx/tape_hiss_loop.wav",
+   "loop": true,
+   "seconds": 3.7,
+   "description": "Tape hiss bed for playback"
+  },
+  {
+   "key": "static_burst",
+   "file": "sfx/static_burst.wav",
+   "loop": false,
+   "seconds": 0.8,
+   "description": "Static burst (Static meter up, entity on tape)"
+  },
+  {
+   "key": "tracking_warble",
+   "file": "sfx/tracking_warble.wav",
+   "loop": false,
+   "seconds": 1.2,
+   "description": "VHS tracking warble on playback"
+  },
+  {
+   "key": "scanner_beep",
+   "file": "sfx/scanner_beep.wav",
+   "loop": false,
+   "seconds": 0.34,
+   "description": "Scanner alert two-tone before a call"
+  },
+  {
+   "key": "squelch",
+   "file": "sfx/squelch.wav",
+   "loop": false,
+   "seconds": 0.5,
+   "description": "Radio squelch tail"
+  },
+  {
+   "key": "radio_chatter",
+   "file": "sfx/radio_chatter.wav",
+   "loop": false,
+   "seconds": 3.0,
+   "description": "Unintelligible dispatch chatter (placeholder for voice)"
+  },
+  {
+   "key": "radio_chatter_reversed",
+   "file": "sfx/radio_chatter_reversed.wav",
+   "loop": false,
+   "seconds": 3.0,
+   "description": "The same chatter, reversed: what the tape says"
+  },
+  {
+   "key": "knock_x3",
+   "file": "sfx/knock_x3.wav",
+   "loop": false,
+   "seconds": 1.6,
+   "description": "Three slow knocks at the front door (the Kids)"
+  },
+  {
+   "key": "door_creak",
+   "file": "sfx/door_creak.wav",
+   "loop": false,
+   "seconds": 1.8,
+   "description": "A door opening slowly (the fifth door)"
+  },
+  {
+   "key": "bell_toll",
+   "file": "sfx/bell_toll.wav",
+   "loop": false,
+   "seconds": 7.0,
+   "description": "Mission bell toll (ring the pattern)"
+  },
+  {
+   "key": "bell_toll_short",
+   "file": "sfx/bell_toll_short.wav",
+   "loop": false,
+   "seconds": 1.2,
+   "description": "Short bell strike (the 1 in 3-1-2)"
+  },
+  {
+   "key": "heartbeat",
+   "file": "sfx/heartbeat.wav",
+   "loop": true,
+   "seconds": 1.6,
+   "description": "Heartbeat (low Nerve), loop at 60-110 BPM"
+  },
+  {
+   "key": "frost_breath",
+   "file": "sfx/frost_breath.wav",
+   "loop": false,
+   "seconds": 2.4,
+   "description": "The Hunger breathing out: a cold rasp (record between these)"
+  },
+  {
+   "key": "crow_caw",
+   "file": "sfx/crow_caw.wav",
+   "loop": false,
+   "seconds": 0.5,
+   "description": "Crow scream (Noise x2 for 10 s)"
+  },
+  {
+   "key": "sting_reveal",
+   "file": "sfx/sting_reveal.wav",
+   "loop": false,
+   "seconds": 5.2,
+   "description": "The playback reveal: dissonant swell, then a hit"
+  },
+  {
+   "key": "ui_click",
+   "file": "sfx/ui_click.wav",
+   "loop": false,
+   "seconds": 0.05,
+   "description": "UI click"
+  },
+  {
+   "key": "ui_select",
+   "file": "sfx/ui_select.wav",
+   "loop": false,
+   "seconds": 0.08,
+   "description": "UI select"
+  },
+  {
+   "key": "sell_ding",
+   "file": "sfx/sell_ding.wav",
+   "loop": false,
+   "seconds": 0.34,
+   "description": "Footage sold to the news desk"
+  },
+  {
+   "key": "van_door_slam",
+   "file": "sfx/van_door_slam.wav",
+   "loop": false,
+   "seconds": 0.6,
+   "description": "Van side door slammed: you are safe"
+  },
+  {
+   "key": "step_gravel_1",
+   "file": "sfx/step_gravel_1.wav",
+   "loop": false,
+   "seconds": 0.22,
+   "description": "Footstep on gravel / dirt"
+  },
+  {
+   "key": "step_wood_1",
+   "file": "sfx/step_wood_1.wav",
+   "loop": false,
+   "seconds": 0.22,
+   "description": "Footstep on floorboards"
+  },
+  {
+   "key": "step_gravel_2",
+   "file": "sfx/step_gravel_2.wav",
+   "loop": false,
+   "seconds": 0.22,
+   "description": "Footstep on gravel / dirt"
+  },
+  {
+   "key": "step_wood_2",
+   "file": "sfx/step_wood_2.wav",
+   "loop": false,
+   "seconds": 0.22,
+   "description": "Footstep on floorboards"
+  },
+  {
+   "key": "step_gravel_3",
+   "file": "sfx/step_gravel_3.wav",
+   "loop": false,
+   "seconds": 0.22,
+   "description": "Footstep on gravel / dirt"
+  },
+  {
+   "key": "step_wood_3",
+   "file": "sfx/step_wood_3.wav",
+   "loop": false,
+   "seconds": 0.22,
+   "description": "Footstep on floorboards"
+  },
+  {
+   "key": "van_drive_loop",
+   "file": "sfx/van_drive_loop.wav",
+   "loop": true,
+   "seconds": 4.6,
+   "description": "Van driving (road + engine)"
+  },
+  {
+   "key": "cellphone_ring",
+   "file": "sfx/cellphone_ring.wav",
+   "loop": false,
+   "seconds": 3.0,
+   "description": "Brick cellphone ringing (needs signal)"
+  },
+  {
+   "key": "pager_beep",
+   "file": "sfx/pager_beep.wav",
+   "loop": false,
+   "seconds": 0.39,
+   "description": "Pager: a page from a buyer or June"
+  },
+  {
+   "key": "no_service_tone",
+   "file": "sfx/no_service_tone.wav",
+   "loop": false,
+   "seconds": 0.93,
+   "description": "Three rising tones: the call cannot be completed (no signal)"
+  },
+  {
+   "key": "phone_dial",
+   "file": "sfx/phone_dial.wav",
+   "loop": false,
+   "seconds": 1.33,
+   "description": "Dialling the buyer (keypad tones)"
+  },
+  {
+   "key": "vhs_insert",
+   "file": "sfx/vhs_insert.wav",
+   "loop": false,
+   "seconds": 1.6,
+   "description": "Cassette pushed into the deck: clunk, motor, threading"
+  },
+  {
+   "key": "vhs_eject",
+   "file": "sfx/vhs_eject.wav",
+   "loop": false,
+   "seconds": 1.6,
+   "description": "Cassette eject"
+  },
+  {
+   "key": "projector_loop",
+   "file": "sfx/projector_loop.wav",
+   "loop": true,
+   "seconds": 3.7,
+   "description": "8 mm projector running (the home movie)"
+  },
+  {
+   "key": "camcorder_beep",
+   "file": "sfx/camcorder_beep.wav",
+   "loop": false,
+   "seconds": 0.06,
+   "description": "Camcorder REC confirmation beep"
+  },
+  {
+   "key": "bell_pattern",
+   "file": "sfx/bell_pattern.wav",
+   "loop": false,
+   "seconds": 13.45,
+   "description": "The bell pattern heard only on tape: 3 long, 1 short, 2 long"
+  },
+  {
+   "key": "engine_start",
+   "file": "sfx/engine_start.wav",
+   "loop": false,
+   "seconds": 2.4,
+   "description": "The 1979 van: starter whir, it catches, idle"
+  },
+  {
+   "key": "engine_cough",
+   "file": "sfx/engine_cough.wav",
+   "loop": false,
+   "seconds": 3.0,
+   "description": "Out of gas: the engine coughs and dies"
+  },
+  {
+   "key": "siren_chirp",
+   "file": "sfx/siren_chirp.wav",
+   "loop": false,
+   "seconds": 1.2,
+   "description": "Sheriff cruiser: two short siren whoops"
+  },
+  {
+   "key": "car_crash",
+   "file": "sfx/car_crash.wav",
+   "loop": false,
+   "seconds": 3.5,
+   "description": "A crash a mile ahead: impact, metal ringing, glass"
+  },
+  {
+   "key": "car_pass",
+   "file": "sfx/car_pass.wav",
+   "loop": false,
+   "seconds": 3.0,
+   "description": "A vehicle passes you at speed (the rival)"
+  },
+  {
+   "key": "light_cord_pull",
+   "file": "sfx/light_cord_pull.wav",
+   "loop": false,
+   "seconds": 0.5,
+   "description": "Pull-chain light switch (the nursery cord)"
+  },
+  {
+   "key": "fuse_in",
+   "file": "sfx/fuse_in.wav",
+   "loop": false,
+   "seconds": 2.6,
+   "description": "Screw in the fuse: ceramic twist, thunk, the house hums on"
+  },
+  {
+   "key": "lights_hum_loop",
+   "file": "ambience/lights_hum_loop.wav",
+   "loop": true,
+   "seconds": 7.5,
+   "description": "Lit rooms: mains hum of old wiring (layer under amb_farmhouse)"
+  },
+  {
+   "key": "chain_rattle",
+   "file": "sfx/chain_rattle.wav",
+   "loop": false,
+   "seconds": 1.4,
+   "description": "The door chain pulled taut (the Kids)"
+  },
+  {
+   "key": "amb_attic",
+   "file": "ambience/amb_attic.wav",
+   "loop": true,
+   "seconds": 31.0,
+   "description": "Attic: wind on the roof, rafters creak, something small runs"
+  },
+  {
+   "key": "rain_on_glass_loop",
+   "file": "ambience/rain_on_glass_loop.wav",
+   "loop": true,
+   "seconds": 9.4,
+   "description": "Rain on the van window (the Hitchhiker; it never rains here)"
+  },
+  {
+   "key": "corn_rustle_close",
+   "file": "sfx/corn_rustle_close.wav",
+   "loop": false,
+   "seconds": 1.6,
+   "description": "Stalks pushed aside, close (a scarecrow moved)"
+  },
+  {
+   "key": "pew_creak",
+   "file": "sfx/pew_creak.wav",
+   "loop": false,
+   "seconds": 1.2,
+   "description": "A pew creaks as one of the Congregation turns"
+  },
+  {
+   "key": "walker_step",
+   "file": "sfx/walker_step.wav",
+   "loop": false,
+   "seconds": 2.0,
+   "description": "A Pale Walker steps: knee joints crack and creak"
+  },
+  {
+   "key": "wing_flap",
+   "file": "sfx/wing_flap.wav",
+   "loop": false,
+   "seconds": 2.4,
+   "description": "Heavy wings: Mothman leaves the railing"
+  },
+  {
+   "key": "motel_phone_ring",
+   "file": "sfx/motel_phone_ring.wav",
+   "loop": false,
+   "seconds": 6.0,
+   "description": "The motel room phone (the message light is on)"
+  },
+  {
+   "key": "amb_motel_dawn",
+   "file": "ambience/amb_motel_dawn.wav",
+   "loop": true,
+   "seconds": 31.0,
+   "description": "Motel at dawn: the AC unit, trucks on the highway, a few birds"
+  },
+  {
+   "key": "mus_title_loop",
+   "file": "music/mus_title_loop.wav",
+   "loop": true,
+   "seconds": 30.5,
+   "description": "Title / menu: slow A-minor pads with tape warble, a sparse melody"
+  },
+  {
+   "key": "mus_dawn_sting",
+   "file": "music/mus_dawn_sting.wav",
+   "loop": false,
+   "seconds": 7.0,
+   "description": "Dawn: a warm chord that ends in a tape stop"
+  },
+  {
+   "key": "mus_ending_sting",
+   "file": "music/mus_ending_sting.wav",
+   "loop": false,
+   "seconds": 11.0,
+   "description": "Ending card: a low chord and one bell"
+  },
+  {
+   "key": "tape_stop",
+   "file": "sfx/tape_stop.wav",
+   "loop": false,
+   "seconds": 1.2,
+   "description": "Tape stop: the deck loses power (dead air)"
+  }
+ ]
+}

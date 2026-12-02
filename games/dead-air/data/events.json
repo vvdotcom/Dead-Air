@@ -1,0 +1,160 @@
+{
+  "roadEvents": [
+    {
+      "id": "hitchhiker",
+      "title": "A hitchhiker on the shoulder",
+      "text": "A wet white dress, a denim jacket, no umbrella. It hasn't rained in weeks.",
+      "options": [
+        {
+          "label": "Pick her up",
+          "odds": 60,
+          "success": "standoff:hitchhiker@van",
+          "fail": {
+            "nerve": -2
+          }
+        },
+        {
+          "label": "Drive on",
+          "odds": 95,
+          "success": {
+            "nerve": -1,
+            "note": "She's at the next pole."
+          },
+          "fail": {
+            "nerve": -2
+          }
+        },
+        {
+          "label": "Film her",
+          "odds": 85,
+          "success": {
+            "cash": 40,
+            "conscience": -1,
+            "exposure": 1
+          },
+          "fail": {
+            "static": 5
+          }
+        }
+      ],
+      "card": "event_hitchhiker.png",
+      "sfx": "rain_on_glass_loop"
+    },
+    {
+      "id": "rival",
+      "title": "The rival's satellite van passes you",
+      "text": "Vic Salazar is going to your call. He sells live.",
+      "options": [
+        {
+          "label": "Cut him off",
+          "odds": 55,
+          "success": {
+            "timeMinutes": -10
+          },
+          "fail": {
+            "gas": -0.5,
+            "nerve": -1
+          }
+        },
+        {
+          "label": "Let him go",
+          "odds": 100,
+          "success": {
+            "priceMultiplierTonight": 0.8
+          }
+        },
+        {
+          "label": "Call June",
+          "odds": 80,
+          "requires": "rider:june",
+          "success": {
+            "note": "June sends him to a street that doesn't exist."
+          }
+        }
+      ],
+      "card": "event_rival.png",
+      "sfx": "car_pass",
+      "sprite": "van",
+      "anim": "rival-van"
+    },
+    {
+      "id": "overpass",
+      "title": "Mothman on the overpass",
+      "text": "Red eyes on the railing. A mile later: headlights in the ditch.",
+      "omen": "mothman",
+      "options": [
+        {
+          "label": "Help",
+          "odds": 80,
+          "requires": "item:first-aid",
+          "success": {
+            "conscience": 1,
+            "timeMinutes": 20
+          }
+        },
+        {
+          "label": "Call 911",
+          "odds": 100,
+          "requires": "signal>=1",
+          "success": {
+            "conscience": 1,
+            "timeMinutes": 5
+          }
+        },
+        {
+          "label": "Film it",
+          "odds": 90,
+          "success": {
+            "footageMinutes": 2,
+            "conscience": -1,
+            "static": 10
+          }
+        },
+        {
+          "label": "Drive on",
+          "odds": 100,
+          "success": {
+            "nerve": -1
+          }
+        }
+      ],
+      "card": "event_overpass.png",
+      "sfx": "car_crash",
+      "sfxOmen": "wing_flap"
+    },
+    {
+      "id": "out-of-gas",
+      "title": "The van coughs",
+      "text": "The needle is lying.",
+      "options": [
+        {
+          "label": "Idle and wait",
+          "odds": 70,
+          "success": {
+            "timeMinutes": 10
+          },
+          "fail": {
+            "gas": -0.5
+          }
+        },
+        {
+          "label": "Push on",
+          "odds": 50,
+          "success": {},
+          "fail": "stranded"
+        },
+        {
+          "label": "Del siphons",
+          "odds": 95,
+          "requires": "rider:del",
+          "success": {
+            "gas": 1
+          }
+        }
+      ],
+      "card": "event_out-of-gas.png",
+      "sfx": "engine_cough",
+      "sfxRestart": "engine_start"
+    }
+  ]
+}

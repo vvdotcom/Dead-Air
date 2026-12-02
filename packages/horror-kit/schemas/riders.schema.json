@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/riders.schema.json",
+  "title": "Horror Kit ride-alongs: companions picked each night",
+  "type": "object",
+  "required": ["perNight", "patience", "riders"],
+  "additionalProperties": false,
+  "properties": {
+    "perNight": { "type": "integer", "minimum": 0 },
+    "patience": { "type": "integer", "minimum": 0 },
+    "riders": { "type": "array", "items": { "$ref": "#/$defs/rider" } }
+  },
+  "$defs": {
+    "companionAct": {
+      "type": "object",
+      "required": ["cost", "bands"],
+      "additionalProperties": false,
+      "properties": {
+        "cost": { "type": "integer", "minimum": 0 },
+        "bands": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 3 }, "minItems": 1 }
+      }
+    },
+    "rider": {
+      "type": "object",
+      "required": ["id", "name", "role", "skill", "leavesIf", "line"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "skill": {
+          "type": "object",
+          "description": "Game-specific skills per place; `standoff` is read by the kit's standoff resolver, `road` by the road deck.",
+          "properties": {
+            "standoff": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "nerve": { "type": "integer" },
+                "reach": { "type": "integer" },
+                "skipIntent": { "type": "boolean" },
+                "knowsWant": { "type": "boolean" }
+              }
+            },
+            "fight": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "description": "Read by the kit's fight resolver: the companion's turn comes after yours. `pips`: her nerve a fight; `acts`: lure (it comes a band closer and spends its move on her), hold (its move fails, your next swing can't miss; off you if it had you), pull (you back a band, free of its grip with no roll), each with its cost in pips and the bands it works at (0 FAR .. 3 GRAPPLED); `readsLies`: the shown intent never lies while she is there.",
+              "properties": {
+                "pips": { "type": "integer", "minimum": 0 },
+                "readsLies": { "type": "boolean" },
+                "acts": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "lure": { "$ref": "#/$defs/companionAct" },
+                    "hold": { "$ref": "#/$defs/companionAct" },
+                    "pull": { "$ref": "#/$defs/companionAct" }
+                  }
+                }
+              }
+            },
+            "road": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "description": "Read by the kit's road deck: `foresee` names tonight's road events before the drive.",
+              "properties": {
+                "foresee": { "type": "boolean" }
+              }
+            }
+          }
+        },
+        "leavesIf": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "line": { "type": "string" },
+        "portrait": { "type": "object" },
+        "pager": { "type": "string" },
+        "recruitedFrom": { "type": "string", "description": "Rides only after being freed from this entity (a capture of a horror with `host`)." }
+      }
+    }
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dead-air/save-state.v1.schema.json",
+  "title": "NIGHT STRINGER save state (stateVersion 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "runSeed",
+    "rng",
+    "night",
+    "phase",
+    "areasDone",
+    "cash",
+    "rentPaid",
+    "meters",
+    "inventory",
+    "upgrades",
+    "rider",
+    "clips",
+    "puzzles",
+    "entities",
+    "flags",
+    "stats"
+  ],
+  "properties": {
+    "runSeed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "rng": {
+      "type": "object",
+      "required": [
+        "algo",
+        "state"
+      ],
+      "properties": {
+        "algo": {
+          "enum": [
+            "sfc32",
+            "mulberry32"
+          ]
+        },
+        "state": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "minItems": 1,
+          "maxItems": 4
+        }
+      }
+    },
+    "night": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "phase": {
+      "enum": [
+        "dusk",
+        "van"
+      ]
+    },
+    "areasDone": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "area",
+          "outcome",
+          "night"
+        ],
+        "properties": {
+          "area": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "outcome": {
+            "enum": [
+              "film",
+              "banish",
+              "escape",
+              "unfinished"
+            ]
+          },
+          "night": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "tonight": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "area": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "parking": {
+          "enum": [
+            "near",
+            "middle",
+            "far"
+          ]
+        },
+        "clock": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "spotlight": {
+          "type": "boolean"
+        },
+        "engineIdling": {
+          "type": "boolean"
+        }
+      }
+    },
+    "cash": {
+      "type": "integer"
+    },
+    "rentPaid": {
+      "type": "boolean"
+    },
+    "meters": {
+      "type": "object",
+      "required": [
+        "nerve",
+        "static",
+        "conscience",
+        "gas"
+      ],
+      "properties": {
+        "nerve": {
+          "type": "number"
+        },
+        "static": {
+          "type": "number"
+        },
+        "conscience": {
+          "type": "number"
+        },
+        "gas": {
+          "type": "number"
+        },
+        "batteryPacks": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "cassettes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "minutesLeft"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "minutesLeft": {
+                "type": "number"
+              },
+              "clips": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "required": [
+        "grid"
+      ],
+      "properties": {
+        "grid": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "item",
+              "x",
+              "y"
+            ],
+            "properties": {
+              "item": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "rotated": {
+                "type": "boolean"
+              },
+              "count": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "upgrades": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      }
+    },
+    "rider": {
+      "type": "object",
+      "properties": {
+        "current": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "departed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          }
+        },
+        "nightsWith": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "area",
+          "night",
+          "start",
+          "end",
+          "events"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "night": {
+            "type": "integer"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "events": {
+            "type": "array",
+            "description": "change events: [t, kind, objectId, value]; decoded back to 10 Hz samples"
+          },
+          "clues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            }
+          },
+          "edits": {
+            "type": "object",
+            "description": "trims as an edit on top of the captured events; the events never change",
+            "properties": {
+              "hiddenEntities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                }
+              },
+              "cuts": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            }
+          },
+          "burned": {
+            "type": "boolean"
+          },
+          "sold": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "buyer": {
+                "enum": [
+                  "klsm",
+                  "national-eye"
+                ]
+              },
+              "price": {
+                "type": "integer"
+              },
+              "at": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "puzzles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "entities": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "strength": {
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "following",
+              "inside",
+              "gone",
+              "filmed",
+              "banished",
+              "on-tv",
+              "escaped"
+            ]
+          }
+        }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "boolean",
+          "number",
+          "string"
+        ]
+      }
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "playSeconds"
+      ],
+      "properties": {
+        "playSeconds": {
+          "type": "integer"
+        },
+        "sold": {
+          "type": "integer"
+        },
+        "burned": {
+          "type": "integer"
+        },
+        "deaths": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+import areas from '../../../games/some-game/data/areas.json';
+export const count = areas.length;

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60" shape-rendering="crispEdges" font-family="DeadAir5x7, monospace">
+<title>date-stamp</title>
+<desc>Camcorder date/time stamp, burned into every recorded frame. At Static 30%+ the year sometimes reads 1979 (accent colour).</desc>
+<text x="196" y="24" text-anchor="end" font-size="22" fill="#e9dcbf" stroke="#120e0c" stroke-width="2" paint-order="stroke">2:14 AM</text><text x="196" y="52" text-anchor="end" font-size="22" fill="#e9dcbf" stroke="#120e0c" stroke-width="2" paint-order="stroke">OCT.31 1996</text>
+</svg>

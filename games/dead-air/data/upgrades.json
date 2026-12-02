@@ -1,0 +1,124 @@
+{
+  "perDusk": 1,
+  "upgrades": [
+    {
+      "id": "battery-belt",
+      "name": "Battery belt",
+      "slot": "back",
+      "size": [
+        2,
+        1
+      ],
+      "price": 100,
+      "effect": {
+        "carryPacks": 2
+      },
+      "image": "upgrade-battery-belt.png"
+    },
+    {
+      "id": "tape-rack",
+      "name": "Tape rack",
+      "slot": "back",
+      "size": [
+        2,
+        2
+      ],
+      "price": 100,
+      "effect": {
+        "carryCassettes": 4
+      },
+      "image": "upgrade-tape-rack.png"
+    },
+    {
+      "id": "tripod",
+      "name": "Tripod + 2nd camcorder",
+      "slot": "back",
+      "size": [
+        1,
+        3
+      ],
+      "price": 150,
+      "effect": {
+        "stationaryCamera": true,
+        "countsAsWatching": true
+      },
+      "image": "upgrade-tripod.png"
+    },
+    {
+      "id": "ir-lens",
+      "name": "IR lens",
+      "slot": "back",
+      "size": [
+        3,
+        1
+      ],
+      "price": 250,
+      "effect": {
+        "palewalkersFaintLive": true,
+        "batteryDrainMultiplier": 2
+      },
+      "image": "upgrade-ir-lens.png"
+    },
+    {
+      "id": "salt-bags",
+      "name": "Salt bags",
+      "slot": "back",
+      "size": [
+        1,
+        1
+      ],
+      "price": 40,
+      "effect": {
+        "saltPerNight": 2
+      },
+      "image": "upgrade-salt-bags.png"
+    },
+    {
+      "id": "roof-antenna",
+      "name": "Roof cellular antenna",
+      "slot": "roof",
+      "price": 150,
+      "effect": {
+        "signalAtVan": 2
+      },
+      "vanAnim": "van-roof-antenna"
+    },
+    {
+      "id": "mast",
+      "name": "Microwave mast",
+      "slot": "roof",
+      "price": 400,
+      "effect": {
+        "sellLiveFullPrice": true,
+        "disablesTrimAndBurn": true
+      },
+      "warning": "Everything you shoot goes to air.",
+      "vanAnim": "van-mast"
+    },
+    {
+      "id": "cb-booster",
+      "name": "CB booster",
+      "slot": "dash",
+      "price": 100,
+      "effect": {
+        "hearMazeBoyFromMotel": true,
+        "scannerHint": 1
+      }
+    },
+    {
+      "id": "curtain",
+      "name": "Rear-window curtain",
+      "slot": "back",
+      "size": [
+        1,
+        1
+      ],
+      "price": 50,
+      "effect": {
+        "hideEyesNerveLoss": 1
+      },
+      "image": "upgrade-curtain.png",
+      "hangsAt": "curtain_rod"
+    }
+  ]
+}

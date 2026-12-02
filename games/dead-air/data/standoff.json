@@ -1,0 +1,122 @@
+{
+  "note": "Spec standoff. Reach deltas are steps toward the want (-1 is one step closer). DRAFT (standoff design D6, accepted in review 2026-11-10): roundMinutes.",
+  "actionsPerRound": 2,
+  "roundMinutes": 1,
+  "actions": [
+    {
+      "id": "film",
+      "key": "1",
+      "label": "FILM",
+      "cost": {
+        "tapeMinutes": 1
+      },
+      "effect": {
+        "holdIfShy": -1,
+        "exposure": 1,
+        "footage": true
+      }
+    },
+    {
+      "id": "light",
+      "key": "2",
+      "label": "LIGHT",
+      "cost": {
+        "battery": 10
+      },
+      "effect": {
+        "reachIfShy": 1
+      }
+    },
+    {
+      "id": "talk",
+      "key": "3",
+      "label": "TALK",
+      "cost": {
+        "nerve": 1
+      },
+      "effect": {
+        "revealWant": true,
+        "holdIfRightAnswer": -2,
+        "answersAsk": true
+      }
+    },
+    {
+      "id": "lie",
+      "key": "4",
+      "label": "LIE",
+      "cost": {},
+      "limit": "once-per-night-per-entity",
+      "effect": {
+        "hold": -2,
+        "ifKnown": {
+          "reach": -1
+        }
+      }
+    },
+    {
+      "id": "item",
+      "key": "5",
+      "label": "ITEM",
+      "cost": {
+        "item": 1
+      },
+      "effect": "per-item"
+    },
+    {
+      "id": "rider",
+      "key": "6",
+      "label": "RIDE-ALONG",
+      "cost": {
+        "patience": 1
+      },
+      "effect": "per-rider"
+    },
+    {
+      "id": "wait",
+      "key": "7",
+      "label": "WAIT",
+      "cost": {},
+      "effect": {
+        "nerve": 1,
+        "entityActsTwice": true
+      }
+    },
+    {
+      "id": "back-off",
+      "key": "8",
+      "label": "BACK OFF",
+      "cost": {},
+      "effect": {
+        "end": "following",
+        "nextStartReach": -1
+      }
+    }
+  ],
+  "intents": {
+    "APPROACH": {
+      "reach": -1
+    },
+    "ASK": {
+      "ifUnanswered": {
+        "nerve": -1
+      }
+    },
+    "STARE": {
+      "ifFilming": {
+        "exposure": 1
+      }
+    },
+    "MIMIC": {
+      "riderPatience": -1
+    },
+    "WAIT": {
+      "hold": 1
+    }
+  },
+  "outcomes": {
+    "gone": "hold reached 0",
+    "following": "you backed off",
+    "inside": "it got in (rest of the night in the van)",
+    "got-want": "reach reached 0: apply the entity's onGet"
+  }
+}

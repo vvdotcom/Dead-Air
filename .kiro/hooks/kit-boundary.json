@@ -1,0 +1,29 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "kit-boundary",
+      "description": "Command hook (free). When a file in packages/horror-kit/src is saved, fail if it imports from games/ or names NIGHT STRINGER content. Keeps the kit reusable. Runs through tools/scripts/hook-run.ts, which logs every run (and every refusal) to .kiro/hook-runs.jsonl.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])(packages[\\\\/]horror-kit|tools[\\\\/]horror-kit-mcp)[\\\\/]src[\\\\/].+\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node tools/scripts/hook-run.ts kit-boundary"
+      },
+      "enabled": true,
+      "timeout": 60
+    },
+    {
+      "name": "kit-boundary (new file)",
+      "description": "Command hook (free). When a file in packages/horror-kit/src is saved, fail if it imports from games/ or names NIGHT STRINGER content. Keeps the kit reusable. Runs through tools/scripts/hook-run.ts, which logs every run (and every refusal) to .kiro/hook-runs.jsonl.",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|[\\\\/])(packages[\\\\/]horror-kit|tools[\\\\/]horror-kit-mcp)[\\\\/]src[\\\\/].+\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node tools/scripts/hook-run.ts kit-boundary"
+      },
+      "enabled": true,
+      "timeout": 60
+    }
+  ]
+}

@@ -1,0 +1,1607 @@
+{
+  "areas": [
+    {
+      "id": "vance-farmhouse",
+      "name": "The Vance Farmhouse",
+      "call": {
+        "code": "10-91",
+        "text": "Light upstairs, Vance farm, Route 2"
+      },
+      "background": {
+        "live": "bg_farm.png",
+        "tape": "bg_farm_tape.png",
+        "closet": "bg_closet.png",
+        "attic": {
+          "live": "bg_attic.png",
+          "tape": "bg_attic_tape.png"
+        }
+      },
+      "ambience": "amb_farmhouse",
+      "drive": {
+        "minutes": 10,
+        "miles": 8
+      },
+      "main": "hat-man",
+      "lesser": [
+        "dark-gnome"
+      ],
+      "parking": [
+        {
+          "id": "near",
+          "walkSeconds": 10,
+          "vanVisits": "dark-gnome",
+          "spotlight": "deep"
+        },
+        {
+          "id": "mid",
+          "walkSeconds": 30,
+          "vanVisits": "rare",
+          "spotlight": "first-room"
+        },
+        {
+          "id": "far",
+          "walkSeconds": 60,
+          "vanVisits": null,
+          "spotlight": null
+        }
+      ],
+      "rooms": [
+        {
+          "id": "bathroom",
+          "rect": [
+            340,
+            258,
+            210,
+            162
+          ],
+          "floor": 420,
+          "exits": [
+            {
+              "to": "hall"
+            }
+          ]
+        },
+        {
+          "id": "hall",
+          "rect": [
+            560,
+            258,
+            330,
+            162
+          ],
+          "floor": 420,
+          "exits": [
+            {
+              "to": "bathroom"
+            },
+            {
+              "to": "bedroom"
+            },
+            {
+              "to": "living",
+              "kind": "stairs",
+              "x": 875,
+              "landing": 1000,
+              "note": "The banister of the stairs down is drawn at x 873-889 (docs/ART_NOTES_farmhouse_v5.json); 875 is on it (farmhouse-v2 D1)."
+            },
+            {
+              "to": "closet",
+              "kind": "door",
+              "x": 785,
+              "requires": "closet",
+              "note": "The fifth door (tape door 4, x 759-811 in docs/ART_NOTES_farmhouse_v5.json): 785 is its centre. Stays locked with no key (row 10, farmhouse-2); landing in the closet doorway like hall door 4 (farmhouse-v2 task 8).",
+              "landing": 190
+            },
+            {
+              "to": "attic",
+              "kind": "ladder",
+              "x": 570,
+              "landing": 480,
+              "note": "The ladder is drawn at x 561-574 (docs/ART_NOTES_farmhouse_v5.json); 570 is on it (farmhouse-v2 D1)."
+            },
+            {
+              "to": "closet",
+              "kind": "door",
+              "x": 842,
+              "landing": 190,
+              "requires": "hall-door-4",
+              "key": "house-key",
+              "note": "Live hall door 4 (docs/ART_NOTES_farmhouse_v5.json x 814 + 56/2 = 842), locked until the house key (spec farmhouse-v2 D10, D11). DRAFT landing: in the closet doorway."
+            }
+          ]
+        },
+        {
+          "id": "bedroom",
+          "rect": [
+            900,
+            258,
+            220,
+            162
+          ],
+          "floor": 420,
+          "exits": [
+            {
+              "to": "hall"
+            }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "rect": [
+            340,
+            428,
+            280,
+            162
+          ],
+          "floor": 590,
+          "exits": [
+            {
+              "to": "living"
+            }
+          ]
+        },
+        {
+          "id": "living",
+          "rect": [
+            630,
+            428,
+            490,
+            162
+          ],
+          "floor": 590,
+          "exits": [
+            {
+              "to": "kitchen"
+            },
+            {
+              "to": "porch",
+              "note": "Through the front door (floor 590 to 584)."
+            },
+            {
+              "to": "hall",
+              "kind": "stairs",
+              "x": 1000,
+              "landing": 875,
+              "prop": "doorway-stairs-up",
+              "note": "DRAFT: the doorway prop (82 px wide) between the projector (924-964) and the TV (1034-1116), the least covered wall in the living room."
+            },
+            {
+              "to": "cellar",
+              "kind": "stairs",
+              "x": 930,
+              "landing": 1085,
+              "note": "The art draws the cellar stair from the living-room floor at x 920 down to the cellar floor at x 1090 (docs/ART_NOTES_farmhouse_v5.json); 930 and 1085 are on it (farmhouse-v2 D1)."
+            }
+          ]
+        },
+        {
+          "id": "cellar",
+          "rect": [
+            340,
+            598,
+            780,
+            92
+          ],
+          "floor": 690,
+          "exits": [
+            {
+              "to": "living",
+              "kind": "stairs",
+              "x": 1085,
+              "landing": 930,
+              "note": "The foot of the drawn stair (x 1090)."
+            },
+            {
+              "to": "tunnel",
+              "kind": "door",
+              "x": 768,
+              "landing": 130,
+              "label": "enter",
+              "note": "The hole in the cellar wall (docs/ART_NOTES_farmhouse_v5.json tunnel-hole 730,614,76,76): x is its centre. DRAFT landing (spec farmhouse-v2, accepted in review 2026-11-10): just inside the tunnel walk."
+            }
+          ]
+        },
+        {
+          "id": "closet",
+          "rect": null,
+          "background": "bg_closet.png",
+          "walk": [
+            140,
+            1200
+          ],
+          "floor": 684,
+          "walkNote": "Measured on bg_closet.png (task 8): the floorboards run from y 600 to the bottom; feet at 684 stand on them. The open door with the height marks is x 60-320; the walk runs from inside the doorway (140) to the right wall (1200). DRAFT.",
+          "exits": [
+            {
+              "to": "hall",
+              "kind": "door",
+              "x": 190,
+              "landing": 842,
+              "note": "The open door of bg_closet.png (x 60-320, its light on the floor to x 320). DRAFT x: inside the door's light."
+            }
+          ],
+          "note": "Behind hall door 4 (spec farmhouse-v2 D11; the fifth door, tape-only, also leads here and stays locked): height marks (one says HIM at 7 ft), the reels 1975-1979, a wide-brimmed hat on a hook. One picture for both views."
+        },
+        {
+          "id": "porch",
+          "rect": [
+            1130,
+            434,
+            130,
+            156
+          ],
+          "floor": 584,
+          "exits": [
+            {
+              "to": "living"
+            },
+            {
+              "kind": "van",
+              "x": 1240,
+              "note": "DRAFT: the yard edge of the porch, where the walk to the van starts (the van is off screen down the drive, review answer Q1)."
+            }
+          ]
+        },
+        {
+          "id": "attic",
+          "rect": null,
+          "background": {
+            "live": "bg_attic.png",
+            "tape": "bg_attic_tape.png"
+          },
+          "ambience": "amb_attic",
+          "walk": [
+            440,
+            1080
+          ],
+          "floor": 680,
+          "walkNote": "DRAFT: the front floorboards of bg_attic, from the hatch (215-445) to the dress form (1080).",
+          "exits": [
+            {
+              "to": "hall",
+              "kind": "ladder",
+              "x": 460,
+              "landing": 570,
+              "note": "DRAFT: the right edge of the hatch (bg_attic 215-445, y 590-705)."
+            }
+          ],
+          "note": "Up the hall ladder. Live: boxes, a dust sheet over a dress form, an empty rocking chair. On tape: a long black coat on the form, the hat on the chair, a child's drawing (HE LIVES UP HERE), and big bare footprints in the dust from the window to the hatch."
+        },
+        {
+          "id": "tunnel",
+          "rect": null,
+          "background": {
+            "live": "bg_tunnel.png",
+            "tape": "bg_tunnel_tape.png"
+          },
+          "walk": [
+            100,
+            1150
+          ],
+          "floor": 640,
+          "walkNote": "docs/ART_NOTES_farmhouse_v5.json tunnel: floor 640, ceiling 420, enter from the left at x 100, the black end from x 1150.",
+          "end": {
+            "from": 1150,
+            "eyes": [
+              1206,
+              1218,
+              499
+            ],
+            "note": "The black end where the Hat Man stands (combat places him, row 4c); the eyes are in the tape art only."
+          },
+          "exits": [
+            {
+              "to": "cellar",
+              "kind": "door",
+              "x": 110,
+              "landing": 768,
+              "label": "back",
+              "note": "DRAFT x (spec farmhouse-v2, accepted in review 2026-11-10): within reach of the walk span left end (100 + half the figure)."
+            }
+          ],
+          "note": "Behind the broken cellar wall. Live: posts, a lamp, pinned photos, the dark. On tape: drag marks along the floor, handprints on the posts, faces scratched out of the photos, eyes in the black end. No ambience (silence, review answer Q10)."
+        }
+      ],
+      "interactables": [
+        {
+          "id": "fuse-box",
+          "room": "cellar",
+          "rect": [
+            380,
+            614,
+            46,
+            54
+          ],
+          "live": "three good fuses",
+          "tape": "the middle fuse is burned",
+          "step": "farmhouse-1",
+          "inspect": {
+            "live": "inspect_fusebox_live.png",
+            "tape": "inspect_fusebox_tape.png"
+          },
+          "note": "Rect from docs/ART_NOTES_farmhouse_v5.json (cellar fuse-panel)."
+        },
+        {
+          "id": "hall-doors",
+          "room": "hall",
+          "live": {
+            "count": 4,
+            "rects": [
+              [
+                580,
+                280,
+                56,
+                140
+              ],
+              [
+                658,
+                280,
+                56,
+                140
+              ],
+              [
+                736,
+                280,
+                56,
+                140
+              ],
+              [
+                814,
+                280,
+                56,
+                140
+              ]
+            ]
+          },
+          "tape": {
+            "count": 5,
+            "rects": [
+              [
+                576,
+                280,
+                52,
+                140
+              ],
+              [
+                637,
+                280,
+                52,
+                140
+              ],
+              [
+                698,
+                280,
+                52,
+                140
+              ],
+              [
+                759,
+                280,
+                52,
+                140
+              ],
+              [
+                820,
+                280,
+                52,
+                140
+              ]
+            ],
+            "extra": 3
+          },
+          "step": "farmhouse-2",
+          "note": "docs/ART_NOTES_farmhouse_v5.json: x and width per door, top y 280, to the hall floor (420). On tape the fourth (index 3) is the fifth door."
+        },
+        {
+          "id": "reel",
+          "room": "closet",
+          "tape": "8 mm home movie, 1979",
+          "step": "farmhouse-3",
+          "inspect": {
+            "tape": "inspect_home_movie.png"
+          },
+          "sprite": "item-reel",
+          "audio": "projector_loop"
+        },
+        {
+          "id": "kitchen-clock",
+          "room": "kitchen",
+          "circle": [
+            490,
+            468,
+            14
+          ],
+          "live": "stopped at 3:17",
+          "tape": "running backwards"
+        },
+        {
+          "id": "switch-kitchen",
+          "room": "kitchen",
+          "rect": [
+            606,
+            496,
+            8,
+            14
+          ],
+          "light": "kitchen",
+          "note": "Drawn on bg_farm / bg_farm_tape (review answer Q3, farmhouse-v2)."
+        },
+        {
+          "id": "switch-living",
+          "room": "living",
+          "rect": [
+            642,
+            496,
+            8,
+            14
+          ],
+          "light": "living",
+          "note": "Drawn on bg_farm / bg_farm_tape (review answer Q3, farmhouse-v2)."
+        },
+        {
+          "id": "switch-hall",
+          "room": "hall",
+          "rect": [
+            643,
+            330,
+            8,
+            14
+          ],
+          "light": "hall",
+          "note": "Drawn on bg_farm / bg_farm_tape (review answer Q3, farmhouse-v2)."
+        },
+        {
+          "id": "switch-bedroom",
+          "room": "bedroom",
+          "rect": [
+            906,
+            330,
+            8,
+            14
+          ],
+          "light": "bedroom",
+          "note": "Drawn on bg_farm / bg_farm_tape (review answer Q3, farmhouse-v2)."
+        },
+        {
+          "id": "cord-bathroom",
+          "room": "bathroom",
+          "rect": [
+            426,
+            258,
+            14,
+            42
+          ],
+          "light": "bathroom",
+          "banish": "hat-man",
+          "sfx": "light_cord_pull",
+          "note": "The pull cord drawn at x 432, y 262-298 (review answer Q4, farmhouse-v2)."
+        },
+        {
+          "id": "mirror",
+          "room": "bathroom",
+          "rect": [
+            408,
+            300,
+            36,
+            44
+          ],
+          "live": "a cracked mirror",
+          "tape": "LEAVE HIM ONE DARK ROOM",
+          "note": "The medicine cabinet mirror (docs/ART_NOTES_farmhouse_v5.json). DRAFT live text (farmhouse-v2 Q15, accepted); the tape text is the writing on bg_farm_tape. The medicine cabinet behind the mirror is searched here (inventory-loot).",
+          "search": {
+            "minutes": 1,
+            "noise": 1,
+            "table": "medicine",
+            "grid": [
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "id": "curtain-figure",
+          "room": "bathroom",
+          "rect": [
+            456,
+            285,
+            90,
+            131
+          ],
+          "tape": "a figure behind the shower curtain",
+          "note": "Tape only (docs/ART_NOTES_farmhouse_v5.json tape_only): the bathtub with its curtain shut."
+        },
+        {
+          "id": "projector",
+          "room": "living",
+          "rect": [
+            924,
+            526,
+            40,
+            54
+          ],
+          "use": "play-reel-live (blank)"
+        },
+        {
+          "id": "tv",
+          "room": "living",
+          "rect": [
+            1034,
+            470,
+            82,
+            116
+          ],
+          "live": "static",
+          "tape": "the bathroom, from behind the shower curtain",
+          "search": {
+            "minutes": 1,
+            "noise": 0,
+            "table": "tv-cabinet",
+            "grid": [
+              3,
+              2
+            ]
+          },
+          "note": "The cabinet under the TV is searched here (inventory-loot)."
+        },
+        {
+          "id": "front-door",
+          "room": "living",
+          "rect": [
+            1120,
+            442,
+            10,
+            148
+          ],
+          "standoff": "dark-gnome",
+          "knock": {
+            "outside": "porch",
+            "sfx": "knock_x3",
+            "caption": "(THREE SLOW KNOCKS)",
+            "note": "DRAFT (standoff D13, review Q5): knocks when you enter the living room from inside the house (the kitchen, the stairs); the caption is audio.json's description, in parentheses (the bitmap fonts have no square brackets)."
+          }
+        },
+        {
+          "id": "spare-fuse",
+          "room": "kitchen",
+          "rect": [
+            362,
+            502,
+            14,
+            14
+          ],
+          "live": "a spare fuse on the counter",
+          "pickup": "fuse",
+          "note": "DRAFT (review answer Q6): where the fuse for farmhouse-1 comes from. Drawn with the item icon at the left end of the counter top (inventory-loot: away from the kitchen drawers' hotspot so each has its own prompt)."
+        },
+        {
+          "id": "the-body",
+          "room": "cellar",
+          "rect": [
+            846,
+            664,
+            121,
+            26
+          ],
+          "inspectText": {
+            "live": "A MAN, FACE DOWN. COLD. A KEY ON HIS BELT.",
+            "tape": "HIS EYES ARE OPEN. SOMETHING DRAGGED HIM HERE."
+          },
+          "note": "docs/ART_NOTES_farmhouse_v5.json containers: the body at the end of the blood trail. Searching it costs Nerve 1 (inventory-loot A.2); its close-up text is the container's caption. DRAFT texts (farmhouse-v2 design Q15).",
+          "search": {
+            "minutes": 2,
+            "noise": 0,
+            "table": "the-body",
+            "grid": [
+              3,
+              3
+            ],
+            "nerve": 1
+          }
+        },
+        {
+          "id": "under-the-bed",
+          "room": "bedroom",
+          "rect": [
+            920,
+            370,
+            150,
+            46
+          ],
+          "hide": true,
+          "note": "docs/ART_NOTES_farmhouse_v5.json hide_spots. Hold E to hide (spec farmhouse-v2 Req 9)."
+        },
+        {
+          "id": "bathtub",
+          "room": "bathroom",
+          "rect": [
+            456,
+            380,
+            90,
+            36
+          ],
+          "hide": true,
+          "note": "docs/ART_NOTES_farmhouse_v5.json hide_spots: behind the shower curtain. Hold E to hide (spec farmhouse-v2 Req 9)."
+        },
+        {
+          "id": "kitchen-drawers",
+          "room": "kitchen",
+          "rect": [
+            380,
+            520,
+            90,
+            66
+          ],
+          "live": "kitchen drawers",
+          "search": {
+            "minutes": 2,
+            "noise": 1,
+            "table": "kitchen-drawers",
+            "grid": [
+              4,
+              3
+            ]
+          },
+          "note": "DRAFT (inventory-loot, docs/COMBAT_AND_LOOT_DESIGN.md A.2): the drawers of the counter (ART_NOTES 350-470; the left 30 px are left to the spare fuse above them); minutes, noise and the grid are DRAFT."
+        },
+        {
+          "id": "fridge",
+          "room": "kitchen",
+          "rect": [
+            540,
+            468,
+            54,
+            118
+          ],
+          "live": "the fridge hums. no, it doesn't.",
+          "search": {
+            "minutes": 1,
+            "noise": 0,
+            "table": "fridge",
+            "grid": [
+              2,
+              3
+            ]
+          },
+          "note": "DRAFT (inventory-loot, docs/COMBAT_AND_LOOT_DESIGN.md A.2): rect from docs/ART_NOTES_farmhouse_v5.json containers; minutes, noise and the grid are DRAFT."
+        },
+        {
+          "id": "toilet-tank",
+          "room": "bathroom",
+          "rect": [
+            356,
+            350,
+            34,
+            22
+          ],
+          "live": "the toilet tank lid",
+          "search": {
+            "minutes": 1,
+            "noise": 1,
+            "table": "toilet-tank",
+            "grid": [
+              3,
+              2
+            ]
+          },
+          "note": "DRAFT (inventory-loot, docs/COMBAT_AND_LOOT_DESIGN.md A.2): rect from docs/ART_NOTES_farmhouse_v5.json containers; minutes, noise and the grid are DRAFT."
+        },
+        {
+          "id": "dresser",
+          "room": "bedroom",
+          "rect": [
+            1090,
+            344,
+            60,
+            72
+          ],
+          "live": "a dresser",
+          "search": {
+            "minutes": 2,
+            "noise": 1,
+            "table": "dresser",
+            "grid": [
+              4,
+              3
+            ]
+          },
+          "note": "DRAFT (inventory-loot, docs/COMBAT_AND_LOOT_DESIGN.md A.2): rect from docs/ART_NOTES_farmhouse_v5.json containers; minutes, noise and the grid are DRAFT."
+        },
+        {
+          "id": "cellar-shelves",
+          "room": "cellar",
+          "rect": [
+            500,
+            594,
+            110,
+            50
+          ],
+          "live": "shelves of jars and tools",
+          "search": {
+            "minutes": 2,
+            "noise": 2,
+            "table": "cellar-shelves",
+            "grid": [
+              4,
+              4
+            ]
+          },
+          "note": "DRAFT (inventory-loot, docs/COMBAT_AND_LOOT_DESIGN.md A.2): rect from docs/ART_NOTES_farmhouse_v5.json containers; minutes, noise and the grid are DRAFT."
+        }
+      ],
+      "entry": {
+        "room": "porch",
+        "x": 1225,
+        "facing": "left",
+        "note": "DRAFT: arriving from the van at the porch's yard edge."
+      },
+      "placements": [
+        {
+          "entity": "hat-man",
+          "room": "bedroom",
+          "x": 1020,
+          "facing": "left",
+          "live": null,
+          "note": "DRAFT from concept/04_farmhouse.png (\"NOT HERE LIVE\"). Stands still until rows 6 and 10 give him his rule."
+        }
+      ],
+      "lights": [
+        {
+          "note": "DRAFT, copied from the game.json Sandbox farm entry: the porch bulb (porch rect 1130,434,130,156).",
+          "ramp": "LIGHT",
+          "strip": 2,
+          "circle": [
+            1190,
+            470,
+            70
+          ]
+        }
+      ],
+      "power": {
+        "panel": "fuse-box",
+        "fuse": {
+          "item": "fuse",
+          "slots": 3,
+          "blown": 2
+        },
+        "start": 100,
+        "drainPerLitRoomPerSecond": 0.1,
+        "roomLight": {
+          "ramp": "LIGHT",
+          "strip": 2
+        },
+        "note": "Spec farmhouse-v2. slots: the panel live state (three good fuses); blown: puzzles.json farmhouse-1 replace-fuse:2. DRAFT (accepted in review 2026-11-10): start, drainPerLitRoomPerSecond (6 rooms lit last about 167 clock steps), roomLight (the porch bulb ramp and strip)."
+      },
+      "litOnly": [
+        {
+          "room": "living",
+          "rect": [
+            930,
+            587,
+            188,
+            2
+          ],
+          "colours": [
+            "R0",
+            "R1"
+          ],
+          "hidden": "K",
+          "note": "The trail on the living-room floor line, y 587-588, x 930-1117 (measured on bg_farm.png; rows 586 and 589 are K)."
+        },
+        {
+          "room": "living",
+          "rect": [
+            789,
+            590,
+            329,
+            3
+          ],
+          "colours": [
+            "R0",
+            "R1"
+          ],
+          "hidden": "D4",
+          "note": "The trail on the top of the floor slab, y 590-592 (the slab is D4)."
+        },
+        {
+          "room": "cellar",
+          "rect": [
+            944,
+            595,
+            132,
+            71
+          ],
+          "colours": [
+            "R0",
+            "R1"
+          ],
+          "hidden": "K",
+          "note": "Drops down the cellar stair, x 944-1075 (on K)."
+        },
+        {
+          "room": "cellar",
+          "rect": [
+            967,
+            684,
+            133,
+            7
+          ],
+          "colours": [
+            "R0",
+            "R1"
+          ],
+          "hidden": "K",
+          "note": "The cellar floor from the stair foot to the body, x 967-1099; the body and the pool around it (846-966) are not masked."
+        }
+      ],
+      "signal": [
+        {
+          "where": "porch",
+          "rect": [
+            1130,
+            434,
+            130,
+            156
+          ],
+          "bars": 1
+        },
+        {
+          "where": "attic window",
+          "room": "attic",
+          "bars": 1,
+          "rect": [
+            588,
+            210,
+            104,
+            104
+          ]
+        }
+      ],
+      "chain": "farmhouse",
+      "sfx": {
+        "fuseIn": "fuse_in",
+        "lightCord": "light_cord_pull",
+        "litRoomsLayer": "lights_hum_loop"
+      }
+    },
+    {
+      "id": "reyes-maze",
+      "name": "Reyes Family Harvest Maze",
+      "call": {
+        "code": "10-57",
+        "text": "Boy missing, Reyes farm"
+      },
+      "background": {
+        "live": "bg_maze.png",
+        "tape": "bg_maze_tape.png",
+        "centre": "bg_maze_centre.png",
+        "deadEnd": "bg_maze_deadend.png",
+        "crossroads": "bg_maze_crossroads.png"
+      },
+      "ambience": "amb_corn_maze",
+      "drive": {
+        "minutes": 10,
+        "miles": 8
+      },
+      "main": "hunger",
+      "lesser": [
+        "stuffed",
+        "crows"
+      ],
+      "parking": [
+        {
+          "id": "near",
+          "walkSeconds": 10,
+          "vanVisits": "crows",
+          "spotlight": "entrance-row"
+        },
+        {
+          "id": "mid",
+          "walkSeconds": 30,
+          "vanVisits": "rare",
+          "spotlight": null
+        },
+        {
+          "id": "far",
+          "walkSeconds": 60,
+          "vanVisits": null,
+          "spotlight": null
+        }
+      ],
+      "maze": {
+        "columns": 11,
+        "rows": 8,
+        "cellScreen": "bg_maze",
+        "entrance": [
+          0,
+          7
+        ],
+        "centre": [
+          5,
+          2
+        ],
+        "liveLoop": "any route that is not the true route returns you to the entrance after 6 cells",
+        "trueRoute": [
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "scarecrows": [
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      "interactables": [
+        {
+          "id": "map-board",
+          "at": "entrance",
+          "live": "blank board",
+          "tape": "the four scarecrow positions",
+          "step": "maze-1",
+          "inspect": {
+            "live": "inspect_mapboard_live.png",
+            "tape": "inspect_mapboard_tape.png"
+          }
+        },
+        {
+          "id": "scarecrow",
+          "at": "maze.scarecrows",
+          "live": "each points a different way",
+          "tape": "all point along the true route",
+          "step": "maze-2"
+        },
+        {
+          "id": "cb-boy",
+          "at": "van:dash",
+          "live": "\"Turn left at the scarecrow. Hurry.\"",
+          "tape": "reversed: \"Right. It's left.\" (he is with it)",
+          "step": "maze-3",
+          "audio": "radio_chatter"
+        },
+        {
+          "id": "burn-barrel",
+          "at": "centre",
+          "use": "burn tonight's maze footage",
+          "step": "maze-4",
+          "banish": "hunger"
+        }
+      ],
+      "signal": [
+        {
+          "where": "entrance",
+          "bars": 1
+        },
+        {
+          "where": "water tower (visible from the centre)",
+          "bars": 2,
+          "note": "climbing it is a noise-3 action"
+        }
+      ],
+      "chain": "maze"
+    },
+    {
+      "id": "pine-hollow",
+      "name": "Pine Hollow & the Old Mission",
+      "call": {
+        "code": "10-??",
+        "text": "Bells, Pine Hollow. Ranger called it in."
+      },
+      "background": {
+        "live": "bg_forest.png",
+        "tape": "bg_forest_tape.png",
+        "chapel": "bg_chapel_interior.png",
+        "bell-tower": "bg_bell_tower.png"
+      },
+      "ambience": "amb_forest_chapel",
+      "drive": {
+        "minutes": 15,
+        "miles": 12
+      },
+      "main": "pale-walkers",
+      "lesser": [
+        "congregation"
+      ],
+      "omen": "mothman",
+      "parking": [
+        {
+          "id": "near",
+          "walkSeconds": 10,
+          "vanVisits": "pale-walkers (on tape only)",
+          "spotlight": "trailhead"
+        },
+        {
+          "id": "mid",
+          "walkSeconds": 30,
+          "vanVisits": "rare",
+          "spotlight": null
+        },
+        {
+          "id": "far",
+          "walkSeconds": 60,
+          "vanVisits": null,
+          "spotlight": null
+        }
+      ],
+      "screens": [
+        "trailhead",
+        "trail-1",
+        "trail-2",
+        "clearing",
+        "chapel",
+        "bell-tower"
+      ],
+      "interactables": [
+        {
+          "id": "trail-markers",
+          "screen": "trail-*",
+          "live": "nothing",
+          "tape": "reflectors along the true trail",
+          "points": [
+            [
+              140,
+              640
+            ],
+            [
+              260,
+              622
+            ],
+            [
+              400,
+              606
+            ],
+            [
+              540,
+              598
+            ],
+            [
+              680,
+              588
+            ],
+            [
+              790,
+              572
+            ]
+          ],
+          "step": "forest-1"
+        },
+        {
+          "id": "trailhead-audio",
+          "screen": "trailhead",
+          "use": "record audio-only",
+          "tape": "bell pattern 3 long, 1 short, 2 long",
+          "step": "forest-2",
+          "audio": "bell_pattern",
+          "inspect": {
+            "tape": "inspect_bell_pattern.png"
+          }
+        },
+        {
+          "id": "clearing",
+          "screen": "clearing",
+          "rule": "peek-stop-move",
+          "step": "forest-3"
+        },
+        {
+          "id": "bell-rope",
+          "screen": "bell-tower",
+          "rect": [
+            906,
+            260,
+            30,
+            180
+          ],
+          "use": "works only while recording",
+          "step": "forest-4",
+          "banish": "pale-walkers"
+        },
+        {
+          "id": "chapel-door",
+          "screen": "clearing",
+          "rect": [
+            880,
+            390,
+            80,
+            170
+          ],
+          "standoff": "congregation"
+        }
+      ],
+      "signal": [
+        {
+          "where": "trailhead",
+          "bars": 1
+        },
+        {
+          "where": "bell-tower",
+          "bars": 2
+        }
+      ],
+      "chain": "forest"
+    },
+    {
+      "id": "highway-9",
+      "name": "Highway 9",
+      "background": {
+        "live": [
+          "bg_highway.png",
+          "bg_gas_station.png"
+        ]
+      },
+      "ambience": "amb_highway",
+      "eventsPerDrive": 1,
+      "eventsDeck": "events.json",
+      "note": "DRAFT eventsPerDrive 1 (was 2): the human asked for one road event per trip (spec highway, 10 Nov 2026); GDD §3 Drive."
+    },
+    {
+      "id": "sorrel-kane-tower",
+      "name": "Sorrel-Kane Tower",
+      "call": {
+        "code": "10-57",
+        "text": "Night guard not answering, Sorrel-Kane Laboratories tower"
+      },
+      "background": {
+        "live": "bg_tower_lobby.png"
+      },
+      "ambience": "amb_attic",
+      "drive": {
+        "minutes": 5,
+        "miles": 3
+      },
+      "main": "hat-man",
+      "lesser": [
+        "dark-gnome",
+        "hitchhiker",
+        "night-guard",
+        "the-temp",
+        "dial-tone"
+      ],
+      "parking": [
+        {
+          "id": "front",
+          "walkSeconds": 0,
+          "vanVisits": null,
+          "spotlight": null
+        }
+      ],
+      "signal": [
+        {
+          "where": "lobby doors",
+          "rect": [
+            22,
+            406,
+            180,
+            154
+          ],
+          "bars": 0
+        }
+      ],
+      "interactables": [
+        {
+          "id": "van-radio",
+          "room": "lot",
+          "rect": [
+            330,
+            400,
+            110,
+            160
+          ],
+          "live": "the scanner on the van's dash, still talking: \"10-57. Night guard not answering, Sorrel-Kane Laboratories tower. Any unit.\"",
+          "note": "The van's cab (bg_tower_lot, the van at x 90-410). The radio report you came for."
+        },
+        {
+          "id": "reception-desk",
+          "room": "lobby",
+          "rect": [
+            380,
+            486,
+            210,
+            74
+          ],
+          "live": "the reception desk's drawers",
+          "search": {
+            "minutes": 1,
+            "noise": 1,
+            "table": "reception",
+            "grid": [
+              3,
+              2
+            ]
+          },
+          "note": "The counter in bg_tower_lobby (art/tower/floors3.py lobby, x 372-600)."
+        },
+        {
+          "id": "security-locker",
+          "room": "2f",
+          "rect": [
+            868,
+            349,
+            100,
+            121
+          ],
+          "live": "the guards' lockers, one hanging open",
+          "search": {
+            "minutes": 1,
+            "noise": 2,
+            "table": "security-locker",
+            "grid": [
+              3,
+              3
+            ]
+          },
+          "note": "The lockers by the elevators (floors3.py floor2, x 868-968)."
+        },
+        {
+          "id": "filing-cabinet",
+          "room": "3f",
+          "rect": [
+            26,
+            380,
+            66,
+            90
+          ],
+          "live": "a filing cabinet, every folder dated October 1979",
+          "search": {
+            "minutes": 1,
+            "noise": 1,
+            "table": "filing-cabinet",
+            "grid": [
+              3,
+              2
+            ]
+          },
+          "note": "The open filing cabinet (floors3.py floor3, x 28)."
+        },
+        {
+          "id": "briefcase",
+          "room": "4f",
+          "rect": [
+            870,
+            448,
+            66,
+            24
+          ],
+          "live": "a briefcase burst open, order forms everywhere",
+          "search": {
+            "minutes": 1,
+            "noise": 0,
+            "table": "briefcase",
+            "grid": [
+              2,
+              2
+            ]
+          },
+          "note": "On the sales floor (floors3.py floor4, sx + 300)."
+        }
+      ],
+      "rooms": [
+        {
+          "id": "lot",
+          "rect": null,
+          "background": "bg_tower_lot.png",
+          "walk": [
+            430,
+            1220
+          ],
+          "floor": 584,
+          "exits": [
+            {
+              "to": "lobby",
+              "kind": "door",
+              "x": 1135,
+              "landing": 110,
+              "label": "enter",
+              "note": "The tower's glass doors (bg_tower_lot 1090-1180)."
+            }
+          ]
+        },
+        {
+          "id": "lobby",
+          "rect": [
+            0,
+            225,
+            1280,
+            335
+          ],
+          "floor": 560,
+          "exits": [
+            {
+              "to": "lot",
+              "kind": "door",
+              "x": 110,
+              "landing": 1135,
+              "label": "outside",
+              "note": "The front doors, the chain cut (bg_tower_lobby 22-196): out to the parking lot."
+            },
+            {
+              "to": "elevator",
+              "kind": "door",
+              "x": 1017,
+              "landing": 618,
+              "label": "elevator",
+              "note": "The working car of the elevator bank (bg_tower_lobby 980-1054)."
+            },
+            {
+              "kind": "van",
+              "x": 1219,
+              "note": "Spec tower: the lab door R&D 1, the base. E opens the tape shelf (the sell-or-play decision; the human, 12 Nov 2026).",
+              "label": "lab"
+            }
+          ]
+        },
+        {
+          "id": "elevator",
+          "rect": null,
+          "background": "bg_tower_elevator.png",
+          "walk": [
+            585,
+            695
+          ],
+          "floor": 470,
+          "exits": [
+            {
+              "to": "lobby",
+              "kind": "door",
+              "x": 677,
+              "landing": 987,
+              "label": "panel"
+            },
+            {
+              "to": "2f",
+              "kind": "door",
+              "x": 677,
+              "landing": 987,
+              "label": "panel"
+            },
+            {
+              "to": "3f",
+              "kind": "door",
+              "x": 677,
+              "landing": 987,
+              "label": "panel"
+            },
+            {
+              "to": "4f",
+              "kind": "door",
+              "x": 677,
+              "landing": 987,
+              "label": "panel"
+            },
+            {
+              "to": "5f",
+              "kind": "door",
+              "x": 677,
+              "landing": 987,
+              "label": "panel"
+            }
+          ],
+          "note": "The car in its shaft (2 m wide inside, at 67 px a metre). Every floor exit is at the panel: the panel picks one (game.json towerView.elevator)."
+        },
+        {
+          "id": "2f",
+          "rect": null,
+          "background": "bg_tower_2f.png",
+          "walk": [
+            40,
+            1240
+          ],
+          "floor": 470,
+          "exits": [
+            {
+              "to": "elevator",
+              "kind": "door",
+              "x": 1017,
+              "landing": 618,
+              "label": "elevator"
+            }
+          ]
+        },
+        {
+          "id": "3f",
+          "rect": null,
+          "background": {
+            "live": "bg_tower_3f.png",
+            "tape": "bg_tower_3f_tape.png"
+          },
+          "walk": [
+            40,
+            1240
+          ],
+          "floor": 470,
+          "exits": [
+            {
+              "to": "elevator",
+              "kind": "door",
+              "x": 1017,
+              "landing": 618,
+              "label": "elevator"
+            }
+          ]
+        },
+        {
+          "id": "4f",
+          "rect": null,
+          "background": "bg_tower_4f.png",
+          "walk": [
+            40,
+            1240
+          ],
+          "floor": 470,
+          "exits": [
+            {
+              "to": "elevator",
+              "kind": "door",
+              "x": 1017,
+              "landing": 618,
+              "label": "elevator"
+            }
+          ]
+        },
+        {
+          "id": "5f",
+          "rect": null,
+          "background": "bg_tower_5f.png",
+          "walk": [
+            40,
+            1240
+          ],
+          "floor": 470,
+          "exits": [
+            {
+              "to": "elevator",
+              "kind": "door",
+              "x": 1017,
+              "landing": 618,
+              "label": "elevator"
+            }
+          ]
+        }
+      ],
+      "entry": {
+        "room": "lot",
+        "x": 470,
+        "facing": "right",
+        "note": "Beside the van, in the tower's parking lot (the human, 12 Nov 2026: you park, walk in, and go into the lobby)."
+      },
+      "placements": [
+        {
+          "entity": "dark-gnome",
+          "room": "lobby",
+          "x": 820,
+          "facing": "left",
+          "live": {},
+          "fight": {
+            "reach": 70
+          },
+          "note": "By the bench at the elevators."
+        },
+        {
+          "entity": "hitchhiker",
+          "room": "elevator",
+          "x": 640,
+          "facing": "right",
+          "live": {},
+          "fight": {
+            "reach": 50
+          },
+          "note": "Della, facing the corner."
+        },
+        {
+          "entity": "night-guard",
+          "room": "2f",
+          "x": 560,
+          "facing": "left",
+          "live": {},
+          "fight": {
+            "reach": 80
+          },
+          "patrol": {
+            "span": [
+              330,
+              930
+            ],
+            "speed": 34,
+            "lunge": 120
+          }
+        },
+        {
+          "entity": "the-temp",
+          "room": "3f",
+          "x": 604,
+          "facing": "left",
+          "live": {},
+          "fight": {
+            "reach": 96,
+            "on": "wake"
+          },
+          "note": "She is slumped face down at her desk. Come near and she lifts her head, pushes the chair back and stands: then the fight (the human, 12 Nov 2026)."
+        },
+        {
+          "entity": "dial-tone",
+          "room": "4f",
+          "x": 300,
+          "facing": "left",
+          "live": {},
+          "fight": {
+            "reach": 64,
+            "on": "interact",
+            "prompt": "LOOK AT THE SCREEN"
+          },
+          "note": "At first only a television on a cart, its screen all static. Look at it and the fight starts (the human, 12 Nov 2026)."
+        },
+        {
+          "entity": "hat-man",
+          "room": "5f",
+          "x": 160,
+          "facing": "right",
+          "live": {},
+          "fight": {
+            "reach": 80,
+            "on": "interact",
+            "prompt": "TALK TO HARTMAN"
+          },
+          "note": "Hartman sits in the dark office at the end of the hallway. Talk to him there: he rises from the chair, then the fight (the human, 12 Nov 2026).",
+          "look": {
+            "sprite": "hartman-seated",
+            "idle": "hartman-seated-idle",
+            "wake": "hartman-seated-wake"
+          }
+        }
+      ],
+      "note": "Spec tower (docs/TOWER_DESIGN.md; the human, 11 Nov 2026): floors 1-5 of the Sorrel-Kane tower in cross-section at real scale (the player 118 px = 1.75 m: 67 px a metre; a storey 2.8 m = 188 px, the lobby 5 m; the floor you are on at y 470 (the lobby 560), the floors above and below it on the same screen, dark). DRAFT positions."
+    }
+  ]
+}

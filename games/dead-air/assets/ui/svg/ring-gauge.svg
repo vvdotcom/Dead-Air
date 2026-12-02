@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" shape-rendering="crispEdges" font-family="DeadAir5x7, monospace">
+<title>ring-gauge</title>
+<desc>Ring gauge (battery, tape, gas, nerve). Replace #value arc end angle: -90 + 360 * fraction.</desc>
+<circle cx="40" cy="40" r="30" fill="none" stroke="#473a30" stroke-width="1"/>
+<circle cx="40" cy="40" r="24" fill="none" stroke="#322922" stroke-width="1"/>
+<line x1="40.0" y1="7.0" x2="40.0" y2="4.0" stroke="#685645"/>
+<line x1="48.5" y1="8.1" x2="49.1" y2="6.2" stroke="#685645"/>
+<line x1="56.5" y1="11.4" x2="57.5" y2="9.7" stroke="#685645"/>
+<line x1="63.3" y1="16.7" x2="64.7" y2="15.3" stroke="#685645"/>
+<line x1="68.6" y1="23.5" x2="70.3" y2="22.5" stroke="#685645"/>
+<line x1="71.9" y1="31.5" x2="73.8" y2="30.9" stroke="#685645"/>
+<line x1="73.0" y1="40.0" x2="76.0" y2="40.0" stroke="#685645"/>
+<line x1="71.9" y1="48.5" x2="73.8" y2="49.1" stroke="#685645"/>
+<line x1="68.6" y1="56.5" x2="70.3" y2="57.5" stroke="#685645"/>
+<line x1="63.3" y1="63.3" x2="64.7" y2="64.7" stroke="#685645"/>
+<line x1="56.5" y1="68.6" x2="57.5" y2="70.3" stroke="#685645"/>
+<line x1="48.5" y1="71.9" x2="49.1" y2="73.8" stroke="#685645"/>
+<line x1="40.0" y1="73.0" x2="40.0" y2="76.0" stroke="#685645"/>
+<line x1="31.5" y1="71.9" x2="30.9" y2="73.8" stroke="#685645"/>
+<line x1="23.5" y1="68.6" x2="22.5" y2="70.3" stroke="#685645"/>
+<line x1="16.7" y1="63.3" x2="15.3" y2="64.7" stroke="#685645"/>
+<line x1="11.4" y1="56.5" x2="9.7" y2="57.5" stroke="#685645"/>
+<line x1="8.1" y1="48.5" x2="6.2" y2="49.1" stroke="#685645"/>
+<line x1="7.0" y1="40.0" x2="4.0" y2="40.0" stroke="#685645"/>
+<line x1="8.1" y1="31.5" x2="6.2" y2="30.9" stroke="#685645"/>
+<line x1="11.4" y1="23.5" x2="9.7" y2="22.5" stroke="#685645"/>
+<line x1="16.7" y1="16.7" x2="15.3" y2="15.3" stroke="#685645"/>
+<line x1="23.5" y1="11.4" x2="22.5" y2="9.7" stroke="#685645"/>
+<line x1="31.5" y1="8.1" x2="30.9" y2="6.2" stroke="#685645"/>
+<path id="value" d="M40.0,11.0 A29,29 0 1 1 20.1,61.1" fill="none" stroke="#e9dcbf" stroke-width="3"/>
+<text x="40" y="45" text-anchor="middle" font-size="14" fill="#e9dcbf">62</text>
+</svg>

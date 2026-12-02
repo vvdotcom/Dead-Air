@@ -1,0 +1,2717 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/game.schema.json",
+  "title": "Horror Kit game config",
+  "description": "Sections the kit reads are typed; other sections (save, platforms, performance, art and audio keys) are allowed.",
+  "type": "object",
+  "required": [
+    "title",
+    "resolution",
+    "theme",
+    "nights",
+    "clock",
+    "start",
+    "rent",
+    "signal",
+    "meters",
+    "noise",
+    "van",
+    "confrontation",
+    "dateStamp"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string" },
+    "dateStamp": {
+      "type": "object",
+      "description": "The camcorder date stamp burned into every recorded sample. Format tokens: MMM, DD, YYYY, h, hh, mm, AM; anything else is literal. At Static >= glitchFromStatic, each game second of footage prints glitchYear with glitchPercent odds.",
+      "required": ["format", "start", "glitchYear", "glitchFromStatic", "glitchPercent"],
+      "additionalProperties": false,
+      "properties": {
+        "format": { "type": "string", "minLength": 1 },
+        "start": { "type": "string", "pattern": "^[A-Z]{3}\\.[0-9]{2} [0-9]{4}$", "description": "MMM.DD YYYY: the date of night 1." },
+        "glitchYear": { "type": "string", "pattern": "^[0-9]{4}$" },
+        "glitchFromStatic": { "$ref": "#/$defs/nonNegative" },
+        "glitchPercent": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "resolution": { "type": "object" },
+    "theme": { "type": "string" },
+    "nights": { "type": "integer", "minimum": 1 },
+    "nightScaling": {
+      "type": "object",
+      "propertyNames": { "type": "string", "pattern": "^[0-9]+$" },
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    },
+    "clock": {
+      "type": "object",
+      "required": ["start", "end", "gameSecondsPerRealSecond", "priceDropFrom", "priceDropPerHour"],
+      "properties": {
+        "start": { "$ref": "#/$defs/time" },
+        "end": { "$ref": "#/$defs/time" },
+        "gameSecondsPerRealSecond": { "type": "number", "exclusiveMinimum": 0 },
+        "priceDropFrom": { "$ref": "#/$defs/time" },
+        "priceDropPerHour": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "start": {
+      "type": "object",
+      "required": ["cash", "gasGallons", "batteryPacks", "cassettes", "cassetteMinutes", "nerve", "static", "conscience"],
+      "properties": {
+        "cash": { "$ref": "#/$defs/nonNegative" },
+        "gasGallons": { "$ref": "#/$defs/nonNegative" },
+        "batteryPacks": { "type": "integer", "minimum": 0 },
+        "cassettes": { "type": "integer", "minimum": 0 },
+        "cassetteMinutes": { "type": "number", "exclusiveMinimum": 0 },
+        "nerve": { "type": "number" },
+        "static": { "type": "number" },
+        "conscience": { "type": "number" }
+      }
+    },
+    "rent": {
+      "type": "object",
+      "required": ["amount", "dueAtDawnOfNight"],
+      "properties": {
+        "amount": { "$ref": "#/$defs/nonNegative" },
+        "dueAtDawnOfNight": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "signal": {
+      "type": "object",
+      "required": ["bars", "neededFor", "noServiceSound", "highwayDetour", "spotWalkSeconds"],
+      "properties": {
+        "bars": {
+          "type": "object",
+          "required": ["highway", "vanWithRoofAntenna", "vanWithout", "areaDefault"],
+          "additionalProperties": false,
+          "properties": {
+            "highway": { "$ref": "#/$defs/bars" },
+            "vanWithRoofAntenna": { "$ref": "#/$defs/bars" },
+            "vanWithout": { "$ref": "#/$defs/bars" },
+            "areaDefault": { "$ref": "#/$defs/bars" }
+          }
+        },
+        "neededFor": { "type": "object", "additionalProperties": { "$ref": "#/$defs/bars" } },
+        "noServiceSound": { "type": "string" },
+        "highwayDetour": {
+          "type": "object",
+          "description": "Round trip to the highway to sell: game minutes and miles.",
+          "required": ["minutes", "miles"],
+          "additionalProperties": false,
+          "properties": {
+            "minutes": { "$ref": "#/$defs/nonNegative" },
+            "miles": { "$ref": "#/$defs/nonNegative" }
+          }
+        },
+        "spotWalkSeconds": { "type": "integer", "minimum": 0, "description": "Real seconds to walk to a signal spot." },
+        "note": { "type": "string" }
+      }
+    },
+    "meters": {
+      "type": "object",
+      "required": ["nerve", "battery", "tape", "gas", "static", "conscience"],
+      "properties": {
+        "nerve": {
+          "type": "object",
+          "required": ["min", "max", "scope", "atMin"],
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "scope": { "$ref": "#/$defs/scope" },
+            "atMin": { "type": "string" }
+          }
+        },
+        "battery": {
+          "type": "object",
+          "required": ["min", "max", "scope", "drainPerSecond", "atMin"],
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "scope": { "$ref": "#/$defs/scope" },
+            "drainPerSecond": {
+              "type": "object",
+              "required": ["recording", "light", "shot"],
+              "properties": {
+                "recording": { "$ref": "#/$defs/nonNegative" },
+                "light": { "$ref": "#/$defs/nonNegative" },
+                "shot": { "$ref": "#/$defs/nonNegative" }
+              }
+            },
+            "atMin": { "type": "string" }
+          }
+        },
+        "tape": {
+          "type": "object",
+          "required": ["scope", "atMin", "samplesPerSecond"],
+          "properties": {
+            "min": { "type": "number" },
+            "scope": { "$ref": "#/$defs/scope" },
+            "atMin": { "type": "string" },
+            "samplesPerSecond": { "type": "number", "exclusiveMinimum": 0, "description": "Samples captured per game second while recording." }
+          }
+        },
+        "gas": {
+          "type": "object",
+          "required": ["scope", "drivePerMile", "idlePer10Min", "atMin"],
+          "properties": {
+            "min": { "type": "number" },
+            "scope": { "$ref": "#/$defs/scope" },
+            "drivePerMile": { "$ref": "#/$defs/nonNegative" },
+            "idlePer10Min": { "$ref": "#/$defs/nonNegative" },
+            "atMin": { "type": "string" }
+          }
+        },
+        "static": {
+          "type": "object",
+          "required": ["min", "max", "scope", "atMax", "thresholds", "exposurePerEntityMinute", "exposureToStatic"],
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "scope": { "$ref": "#/$defs/scope" },
+            "atMax": { "type": "string", "pattern": "^ending:[a-z0-9-]+$" },
+            "thresholds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["at", "effect"],
+                "additionalProperties": false,
+                "properties": {
+                  "at": { "type": "number" },
+                  "effect": { "type": "string" }
+                }
+              }
+            },
+            "exposurePerEntityMinute": { "$ref": "#/$defs/nonNegative" },
+            "exposureToStatic": { "$ref": "#/$defs/nonNegative" }
+          }
+        },
+        "conscience": {
+          "type": "object",
+          "required": ["min", "max", "scope"],
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "scope": { "$ref": "#/$defs/scope" }
+          }
+        },
+        "power": {
+          "type": "object",
+          "description": "House power (spec farmhouse-v2): lit rooms drain it; at min the house goes dark. Reset by park to the area's power.start.",
+          "required": ["min", "max", "scope", "atMin"],
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "scope": { "$ref": "#/$defs/scope" },
+            "atMin": { "type": "string" },
+            "note": { "type": "string" }
+          }
+        }
+      }
+    },
+    "noise": {
+      "type": "object",
+      "required": ["walk", "run", "recordPerSecond", "talk", "decayPerSecond", "max"],
+      "additionalProperties": false,
+      "properties": {
+        "walk": { "$ref": "#/$defs/nonNegative" },
+        "run": { "$ref": "#/$defs/nonNegative" },
+        "recordPerSecond": { "$ref": "#/$defs/nonNegative" },
+        "talk": { "$ref": "#/$defs/nonNegative" },
+        "decayPerSecond": { "$ref": "#/$defs/nonNegative" },
+        "max": { "$ref": "#/$defs/nonNegative" }
+      }
+    },
+    "van": {
+      "type": "object",
+      "required": ["idleChargePer10Min", "tankGallons"],
+      "properties": {
+        "idleChargePer10Min": { "$ref": "#/$defs/nonNegative" },
+        "tankGallons": { "type": "number", "exclusiveMinimum": 0 },
+        "gasStation": {
+          "type": "object",
+          "description": "The pump on the road (spec night-loop): the economy shop key it sells and the minutes a stop takes.",
+          "required": ["shop", "minutes"],
+          "additionalProperties": false,
+          "properties": { "note": { "type": "string" }, "shop": { "type": "string" }, "minutes": { "$ref": "#/$defs/nonNegative" } }
+        }
+      }
+    },
+    "display": {
+      "type": "object",
+      "description": "How the logical canvas is scaled to the screen.",
+      "required": ["scaleMode"],
+      "additionalProperties": false,
+      "properties": {
+        "scaleMode": { "enum": ["integer", "fill"] },
+        "note": { "type": "string" }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "description": "Budgets checked by the build and perf scripts; other keys are allowed.",
+      "properties": {
+        "maxFirstDownloadMB": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "boot": {
+      "type": "object",
+      "description": "What the Boot scene loads and how its loading bar looks.",
+      "required": ["background", "loadingBar", "backgrounds", "sheets"],
+      "additionalProperties": false,
+      "properties": {
+        "background": { "$ref": "#/$defs/paletteKey" },
+        "loadingBar": {
+          "type": "object",
+          "required": ["rect", "border", "track", "fill"],
+          "additionalProperties": false,
+          "properties": {
+            "rect": { "$ref": "#/$defs/rect" },
+            "border": { "$ref": "#/$defs/paletteKey" },
+            "track": { "$ref": "#/$defs/paletteKey" },
+            "fill": { "$ref": "#/$defs/paletteKey" }
+          }
+        },
+        "backgrounds": { "type": "array", "items": { "$ref": "#/$defs/pngFile" } },
+        "sheets": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "fonts": { "type": "array", "description": "Bitmap fonts (assets/fonts/<key>.png + .xml).", "items": { "$ref": "#/$defs/id" } },
+        "firstScene": { "$ref": "#/$defs/id", "description": "The scene Boot starts (a page URL ?scene=<key> overrides it)." }
+      }
+    },
+    "player": {
+      "type": "object",
+      "description": "The side-view player character: sheet, facing of the art, walk speed (logical px per real second), animation per role.",
+      "required": ["sheet", "facing", "walkPxPerSecond", "anims"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "sheet": { "$ref": "#/$defs/id" },
+        "facing": { "enum": ["left", "right"] },
+        "walkPxPerSecond": { "type": "number", "exclusiveMinimum": 0 },
+        "runPxPerSecond": { "type": "number", "exclusiveMinimum": 0 },
+        "figure": { "$ref": "#/$defs/figure" },
+        "lens": {
+          "type": "array",
+          "description": "The camcorder's front from the feet, [dx, dy] in the sheet's facing (mirrored with the facing).",
+          "prefixItems": [{ "type": "integer" }, { "type": "integer", "maximum": 0 }],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "walkRecordBackFacing": { "enum": ["left", "right"], "description": "The way the walk-record-back frames face in the sheet." },
+        "anims": {
+          "type": "object",
+          "required": ["idle", "walk", "turn", "record", "walkRecord"],
+          "additionalProperties": false,
+          "properties": {
+            "idle": { "$ref": "#/$defs/id" },
+            "walk": { "$ref": "#/$defs/id" },
+            "turn": { "$ref": "#/$defs/id" },
+            "record": { "$ref": "#/$defs/id" },
+            "walkRecord": { "$ref": "#/$defs/id" },
+            "walkRecordBack": { "$ref": "#/$defs/id" }
+          }
+        }
+      }
+    },
+    "explore": {
+      "type": "object",
+      "description": "Exploration tuning (spec exploration): the slice's run, reach, the viewfinder rectangle, the camera light, prompts, captions, close-ups, the carried strip and labels.",
+      "required": ["start", "reachPx", "viewfinder", "cameraLight", "prompt", "caption", "inspect", "carried", "labels"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "hide": {
+          "type": "object",
+          "description": "Hiding (spec farmhouse-v2 Req 9.4): Noise and Nerve lost per clock step while hidden (Noise on top of its decay).",
+          "required": ["noisePerSecond", "nervePerSecond"],
+          "additionalProperties": false,
+          "properties": { "noisePerSecond": { "type": "number", "minimum": 0 }, "nervePerSecond": { "type": "number", "minimum": 0 }, "note": { "type": "string" } }
+        },
+        "start": {
+          "type": "object",
+          "required": ["seed", "call", "parking"],
+          "additionalProperties": false,
+          "properties": {
+            "seed": { "type": "integer", "minimum": 0 },
+            "call": { "$ref": "#/$defs/id" },
+            "parking": { "$ref": "#/$defs/id" },
+            "buy": {
+              "type": "array",
+              "description": "Shop keys (economy.json shop) bought at dusk before the slice parks.",
+              "items": {
+                "type": "object",
+                "required": ["key", "qty"],
+                "additionalProperties": false,
+                "properties": { "key": { "type": "string", "minLength": 1 }, "qty": { "type": "integer", "minimum": 1 } }
+              }
+            },
+            "buyNote": { "type": "string" }
+          }
+        },
+        "reachPx": { "type": "integer", "minimum": 0 },
+        "viewfinder": {
+          "type": "object",
+          "required": ["width", "height", "arm", "thickness", "colours"],
+          "additionalProperties": false,
+          "properties": {
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 },
+            "arm": { "type": "integer", "minimum": 1 },
+            "thickness": { "type": "integer", "minimum": 1 },
+            "frame": {
+              "type": "object",
+              "description": "The fixed size of the drawn viewfinder corners (never clipped by the walls).",
+              "required": ["width", "height"],
+              "additionalProperties": false,
+              "properties": { "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 } }
+            },
+            "note": { "type": "string" },
+            "colours": {
+              "type": "object",
+              "required": ["rec", "idle"],
+              "additionalProperties": false,
+              "properties": { "rec": { "$ref": "#/$defs/paletteKey" }, "idle": { "$ref": "#/$defs/paletteKey" }, "framed": { "$ref": "#/$defs/paletteKey" } }
+            }
+          }
+        },
+        "cameraLight": {
+          "type": "object",
+          "required": ["ramp", "strip", "halfAngleDeg", "length", "heldFraction"],
+          "additionalProperties": false,
+          "properties": {
+            "ramp": { "enum": ["LIGHT", "DARK", "HEAD", "SODIUM", "RED"] },
+            "strip": { "type": "integer", "minimum": 0, "maximum": 4 },
+            "halfAngleDeg": { "type": "number", "exclusiveMinimum": 0, "maximum": 90 },
+            "length": { "type": "integer", "minimum": 1 },
+            "heldFraction": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+          }
+        },
+        "prompt": { "$ref": "#/$defs/outlinedText" },
+        "caption": { "type": "object", "$ref": "#/$defs/outlinedText", "required": ["seconds"] },
+        "inspect": {
+          "type": "object",
+          "required": ["scale", "backdrop"],
+          "additionalProperties": false,
+          "properties": {
+            "scale": { "type": "integer", "minimum": 1 },
+            "backdrop": { "$ref": "#/$defs/paletteKey" },
+            "hideOsd": {
+              "type": "array",
+              "description": "OSD parts hidden while a close-up is open.",
+              "items": { "enum": ["viewLabel", "battery"] },
+              "uniqueItems": true
+            }
+          }
+        },
+        "carried": {
+          "type": "object",
+          "required": ["at", "cell", "gap", "showSeconds", "font", "scale", "colour"],
+          "additionalProperties": false,
+          "properties": {
+            "at": { "$ref": "#/$defs/point" },
+            "cell": { "type": "integer", "minimum": 1 },
+            "gap": { "type": "integer", "minimum": 0 },
+            "showSeconds": { "type": "number", "exclusiveMinimum": 0 },
+            "font": { "enum": ["label", "text"] },
+            "scale": { "type": "integer", "minimum": 1 },
+            "colour": { "$ref": "#/$defs/paletteKey" }
+          }
+        },
+        "labels": {
+          "type": "object",
+          "required": ["take", "look", "use", "up", "down", "door", "van", "inVan", "nightOver", "cantUse"],
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "standoff": {
+      "type": "object",
+      "description": "The Standoff screen (spec standoff): the words the kit's standoff texts use, and the game's layout.",
+      "required": ["labels"],
+      "properties": {
+        "note": { "type": "string" },
+        "labels": { "$ref": "#/$defs/standoffWords" }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "description": "A dev scene that shows the art running under the camcorder view, on a real run.",
+      "required": ["seed", "call", "playerStartX", "debug", "backgrounds"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "seed": { "type": "integer", "minimum": 0 },
+        "call": { "$ref": "#/$defs/id" },
+        "playerStartX": { "type": "integer", "minimum": 0 },
+        "debug": {
+          "type": "object",
+          "required": ["staticStep", "nerveStep"],
+          "additionalProperties": false,
+          "properties": {
+            "note": { "type": "string" },
+            "staticStep": { "type": "number" },
+            "nerveStep": { "type": "number" }
+          }
+        },
+        "backgrounds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "area", "signal", "live", "tape", "groundY", "van", "lights"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "note": { "type": "string" },
+              "area": { "$ref": "#/$defs/id" },
+              "signal": { "enum": ["highway", "area"] },
+              "live": { "$ref": "#/$defs/pngFile" },
+              "tape": { "oneOf": [{ "$ref": "#/$defs/pngFile" }, { "type": "null" }] },
+              "groundY": { "type": "integer", "minimum": 0 },
+              "van": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": ["sheet", "anim", "x"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "sheet": { "$ref": "#/$defs/id" },
+                      "anim": { "$ref": "#/$defs/id" },
+                      "x": { "type": "integer", "minimum": 0 }
+                    }
+                  },
+                  { "type": "null" }
+                ]
+              },
+              "lights": { "type": "array", "items": { "$ref": "#/$defs/lightPool" } }
+            }
+          }
+        }
+      }
+    },
+    "camcorder": {
+      "type": "object",
+      "description": "The camcorder view: record timing, scanlines, light pools, tape FX and the OSD layout.",
+      "required": ["recordHeldFraction", "scanlines", "light", "tape", "osd"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "recordHeldFraction": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "liveMono": { "type": "boolean", "description": "The B/W setting: true maps the live view onto the theme's mono ramp; false keeps the palette colours live." },
+        "scanlines": {
+          "type": "object",
+          "required": ["period"],
+          "additionalProperties": false,
+          "properties": { "period": { "type": "integer", "minimum": 2 }, "note": { "type": "string" } }
+        },
+        "light": {
+          "type": "object",
+          "required": ["maxPools"],
+          "additionalProperties": false,
+          "properties": {
+            "maxPools": { "type": "integer", "minimum": 1, "maximum": 32 },
+            "maxLitOnly": { "type": "integer", "minimum": 1, "maximum": 16, "description": "Shader loop bound of the lit-only patches (spec farmhouse-v2)." },
+            "note": { "type": "string" }
+          }
+        },
+        "tape": {
+          "type": "object",
+          "required": ["tracking", "static", "burst"],
+          "additionalProperties": false,
+          "properties": {
+            "note": { "type": "string" },
+            "tracking": {
+              "type": "object",
+              "required": ["sheet", "anim", "pxPerSecond", "alpha"],
+              "additionalProperties": false,
+              "properties": {
+                "sheet": { "$ref": "#/$defs/id" },
+                "anim": { "$ref": "#/$defs/id" },
+                "pxPerSecond": { "type": "number", "exclusiveMinimum": 0 },
+                "alpha": { "$ref": "#/$defs/unit" }
+              }
+            },
+            "static": {
+              "type": "object",
+              "required": ["sheet", "anim", "alphaByLevel"],
+              "additionalProperties": false,
+              "properties": {
+                "sheet": { "$ref": "#/$defs/id" },
+                "anim": { "$ref": "#/$defs/id" },
+                "alphaByLevel": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/unit" } }
+              }
+            },
+            "burst": {
+              "type": "object",
+              "required": ["alpha", "seconds"],
+              "additionalProperties": false,
+              "properties": { "alpha": { "$ref": "#/$defs/unit" }, "seconds": { "type": "number", "exclusiveMinimum": 0 } }
+            }
+          }
+        },
+        "osd": { "$ref": "#/$defs/osd" }
+      }
+    },
+    "combat": {
+      "description": "Spec combat (docs/COMBAT_AND_LOOT_DESIGN.md B, C): the fight rules. Closed shapes, `note` allowed; inferred from the data (spec combat task 10).",
+      "type": "object",
+      "required": [
+        "bands",
+        "fists",
+        "hit",
+        "smallParts",
+        "partWeights",
+        "light",
+        "grappleEscape",
+        "player",
+        "strike",
+        "bleed",
+        "headlessMiss",
+        "eyeIntents",
+        "footage",
+        "reel",
+        "painkillerTurns",
+        "brokenAt",
+        "finishers",
+        "possession",
+        "goo"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fists": {
+          "type": "object",
+          "required": [
+            "hit",
+            "damage",
+            "reach"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "hit": {
+              "type": "number"
+            },
+            "damage": {
+              "type": "number"
+            },
+            "reach": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "hit": {
+          "type": "object",
+          "required": [
+            "smallPart",
+            "brokenArm",
+            "lowNerve",
+            "lowNerveAt",
+            "hold",
+            "litRoom",
+            "min",
+            "max"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "smallPart": {
+              "type": "number"
+            },
+            "brokenArm": {
+              "type": "number"
+            },
+            "lowNerve": {
+              "type": "number"
+            },
+            "lowNerveAt": {
+              "type": "number"
+            },
+            "hold": {
+              "type": "number"
+            },
+            "litRoom": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          }
+        },
+        "smallParts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "partWeights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "light": {
+          "type": "object",
+          "required": [
+            "battery",
+            "hurts"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "battery": {
+              "type": "number"
+            },
+            "hurts": {
+              "type": "number"
+            }
+          }
+        },
+        "grappleEscape": {
+          "type": "number"
+        },
+        "player": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "strike": {
+          "type": "number"
+        },
+        "bleed": {
+          "type": "number"
+        },
+        "headlessMiss": {
+          "type": "number"
+        },
+        "eyeIntents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "footage": {
+          "type": "object",
+          "required": [
+            "bands",
+            "destroyed",
+            "brokenArm",
+            "secondsPerTurn",
+            "priceBonusPerPoint",
+            "priceNote"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "bands": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "destroyed": {
+              "type": "number"
+            },
+            "brokenArm": {
+              "type": "number"
+            },
+            "secondsPerTurn": {
+              "type": "number"
+            },
+            "priceBonusPerPoint": {
+              "type": "number"
+            },
+            "priceNote": {
+              "type": "string"
+            }
+          }
+        },
+        "reel": {
+          "type": "object",
+          "required": [
+            "max",
+            "costs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "max": {
+              "type": "number"
+            },
+            "costs": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "painkillerTurns": {
+          "type": "number"
+        },
+        "brokenAt": {
+          "type": "number"
+        },
+        "finishers": {
+          "type": "object",
+          "required": [
+            "exorciseItems",
+            "consumes",
+            "exorciseStatic",
+            "captureTurns",
+            "captureDamage",
+            "leakPerNight",
+            "price",
+            "sellTo"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "exorciseItems": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "consumes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "exorciseStatic": {
+              "type": "number"
+            },
+            "captureTurns": {
+              "type": "number"
+            },
+            "captureDamage": {
+              "type": "number"
+            },
+            "leakPerNight": {
+              "type": "number"
+            },
+            "price": {
+              "type": "number"
+            },
+            "sellTo": {
+              "type": "string"
+            }
+          }
+        },
+        "possession": {
+          "type": "object",
+          "required": [
+            "minTurns",
+            "maxTurns",
+            "nerve",
+            "static",
+            "escalate",
+            "weaknessDamage",
+            "shadowDamage"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "minTurns": {
+              "type": "number"
+            },
+            "maxTurns": {
+              "type": "number"
+            },
+            "nerve": {
+              "type": "number"
+            },
+            "static": {
+              "type": "number"
+            },
+            "escalate": {
+              "type": "number"
+            },
+            "weaknessDamage": {
+              "type": "number"
+            },
+            "shadowDamage": {
+              "type": "number"
+            }
+          }
+        },
+        "goo": {
+          "type": "object",
+          "required": [
+            "hit",
+            "footage"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "hit": {
+              "type": "number"
+            },
+            "footage": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "fightView": {
+      "description": "Spec combat B.1: the Fight screen layout, colours, labels and keys (DRAFT positions).",
+      "type": "object",
+      "required": [
+        "picture",
+        "brackets",
+        "arm",
+        "rec",
+        "portrait",
+        "anim",
+        "log",
+        "panel",
+        "cards",
+        "outcome",
+        "colours",
+        "labels",
+        "keys"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "turns": { "type": "object", "description": "The turn strip: YOU, the companion and IT as portraits, who is acting lit; the companion's cards, keys, beats, range marker and words." },
+        "note": {
+          "type": "string"
+        },
+        "picture": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "brackets": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "arm": {
+          "type": "number"
+        },
+        "rec": {
+          "type": "object",
+          "required": [
+            "dot",
+            "radius",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "dot": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "radius": {
+              "type": "number"
+            },
+            "text": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "portrait": {
+          "type": "object",
+          "required": [
+            "x",
+            "y",
+            "fill",
+            "top",
+            "bgZoom",
+            "edge",
+            "redFrom"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "x": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "y": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "fill": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "top": {
+              "type": "number"
+            },
+            "bgZoom": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "edge": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "redFrom": {
+              "type": "number"
+            }
+          }
+        },
+        "anim": {
+          "type": "object",
+          "required": [
+            "swingMs",
+            "flashMs",
+            "recoilPx",
+            "dodgePx",
+            "settleMs",
+            "lungeAtMs",
+            "lungeMs",
+            "lungeZoom",
+            "hurtEdgePx",
+            "goo",
+            "sfx"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "swingMs": {
+              "type": "number"
+            },
+            "flashMs": {
+              "type": "number"
+            },
+            "recoilPx": {
+              "type": "number"
+            },
+            "dodgePx": {
+              "type": "number"
+            },
+            "settleMs": {
+              "type": "number"
+            },
+            "lungeAtMs": {
+              "type": "number"
+            },
+            "lungeMs": {
+              "type": "number"
+            },
+            "lungeZoom": {
+              "type": "number"
+            },
+            "hurtEdgePx": {
+              "type": "number"
+            },
+            "goo": {
+              "type": "number"
+            },
+            "sfx": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "log": {
+          "type": "object",
+          "required": [
+            "at",
+            "lines",
+            "step"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "lines": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number"
+            }
+          }
+        },
+        "panel": {
+          "type": "object",
+          "required": [
+            "x",
+            "right",
+            "name",
+            "meta",
+            "range",
+            "intent",
+            "horror",
+            "you",
+            "meters",
+            "barWidth",
+            "row"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            },
+            "name": {
+              "type": "number"
+            },
+            "meta": {
+              "type": "number"
+            },
+            "range": {
+              "type": "number"
+            },
+            "intent": {
+              "type": "number"
+            },
+            "horror": {
+              "type": "number"
+            },
+            "you": {
+              "type": "number"
+            },
+            "meters": {
+              "type": "number"
+            },
+            "barWidth": {
+              "type": "number"
+            },
+            "row": {
+              "type": "number"
+            }
+          }
+        },
+        "cards": {
+          "type": "object",
+          "required": [
+            "move",
+            "main",
+            "w",
+            "h",
+            "gap",
+            "mainW",
+            "perRow"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "move": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "main": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "w": {
+              "type": "number"
+            },
+            "h": {
+              "type": "number"
+            },
+            "gap": {
+              "type": "number"
+            },
+            "mainW": {
+              "type": "number"
+            },
+            "perRow": {
+              "type": "number"
+            }
+          }
+        },
+        "outcome": {
+          "type": "object",
+          "required": [
+            "box",
+            "at",
+            "back"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "box": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "back": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "colours": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "object",
+          "required": [
+            "range",
+            "shows",
+            "horror",
+            "you",
+            "nerve",
+            "battery",
+            "reel",
+            "stance",
+            "bleeding",
+            "pills",
+            "broken",
+            "turn",
+            "move",
+            "action",
+            "enter",
+            "aim",
+            "moves",
+            "mains",
+            "intents",
+            "outcomes",
+            "back",
+            "parts",
+            "capture",
+            "possessed",
+            "comingBack",
+            "rewind",
+            "pause"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "range": {
+              "type": "string"
+            },
+            "shows": {
+              "type": "string"
+            },
+            "horror": {
+              "type": "string"
+            },
+            "you": {
+              "type": "string"
+            },
+            "nerve": {
+              "type": "string"
+            },
+            "battery": {
+              "type": "string"
+            },
+            "reel": {
+              "type": "string"
+            },
+            "stance": {
+              "type": "object",
+              "required": [
+                "rec",
+                "down"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "note": {
+                  "type": "string"
+                },
+                "rec": {
+                  "type": "string"
+                },
+                "down": {
+                  "type": "string"
+                }
+              }
+            },
+            "bleeding": {
+              "type": "string"
+            },
+            "pills": {
+              "type": "string"
+            },
+            "broken": {
+              "type": "string"
+            },
+            "enraged": {
+              "type": "string"
+            },
+            "hostHint": {
+              "type": "string"
+            },
+            "hostLost": {
+              "type": "string"
+            },
+            "turn": {
+              "type": "string"
+            },
+            "move": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            },
+            "enter": {
+              "type": "string"
+            },
+            "aim": {
+              "type": "string"
+            },
+            "moves": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "mains": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "intents": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "outcomes": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "back": {
+              "type": "string"
+            },
+            "parts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "capture": {
+              "type": "string"
+            },
+            "possessed": {
+              "type": "string"
+            },
+            "comingBack": {
+              "type": "string"
+            },
+            "rewind": {
+              "type": "string"
+            },
+            "pause": {
+              "type": "string"
+            }
+          }
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [],
+            "additionalProperties": false,
+            "properties": {
+              "note": {
+                "type": "string"
+              },
+              "Digit1": {
+                "type": "string"
+              },
+              "Digit2": {
+                "type": "string"
+              },
+              "Digit3": {
+                "type": "string"
+              },
+              "Digit4": {
+                "type": "string"
+              },
+              "Digit5": {
+                "type": "string"
+              },
+              "Digit0": {
+                "type": "string"
+              },
+              "KeyA": {
+                "type": "string"
+              },
+              "KeyS": {
+                "type": "string"
+              },
+              "KeyD": {
+                "type": "string"
+              },
+              "KeyF": {
+                "type": "string"
+              },
+              "KeyG": {
+                "type": "string"
+              },
+              "KeyH": {
+                "type": "string"
+              },
+              "KeyT": {
+                "type": "string"
+              },
+              "KeyZ": {
+                "type": "string"
+              },
+              "KeyX": {
+                "type": "string"
+              },
+              "KeyC": {
+                "type": "string"
+              },
+              "KeyV": {
+                "type": "string"
+              },
+              "KeyB": {
+                "type": "string"
+              },
+              "KeyW": {
+                "type": "string"
+              },
+              "KeyE": {
+                "type": "string"
+              },
+              "KeyR": {
+                "type": "string"
+              },
+              "KeyO": {
+                "type": "string"
+              },
+              "KeyQ": {
+                "type": "string"
+              },
+              "Digit6": {
+                "type": "number"
+              },
+              "Digit7": {
+                "type": "number"
+              },
+              "Digit8": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "saleView": {
+      "description": "Spec slice-check: the tape index (sale) and the dawn card.",
+      "type": "object",
+      "required": [
+        "title",
+        "clock",
+        "bars",
+        "columns",
+        "buyers",
+        "rows",
+        "status",
+        "totals",
+        "help",
+        "arm",
+        "report",
+        "lowerThird",
+        "fax",
+        "dawnShows",
+        "button",
+        "wrap",
+        "colours",
+        "labels",
+        "keys"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "title": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "clock": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "bars": {
+          "type": "object",
+          "required": [
+            "at",
+            "cells",
+            "w",
+            "gap",
+            "heights",
+            "label",
+            "noSvc"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "cells": {
+              "type": "number"
+            },
+            "w": {
+              "type": "number"
+            },
+            "gap": {
+              "type": "number"
+            },
+            "heights": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "label": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "noSvc": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "columns": {
+          "type": "object",
+          "required": [
+            "clip",
+            "minutes",
+            "category",
+            "entity"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "clip": {
+              "type": "number"
+            },
+            "minutes": {
+              "type": "number"
+            },
+            "category": {
+              "type": "number"
+            },
+            "entity": {
+              "type": "number"
+            }
+          }
+        },
+        "buyers": {
+          "type": "object",
+          "required": [
+            "x",
+            "w",
+            "header"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "x": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "w": {
+              "type": "number"
+            },
+            "header": {
+              "type": "number"
+            }
+          }
+        },
+        "rows": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "status": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "totals": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "help": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "arm": {
+          "type": "number"
+        },
+        "report": {
+          "type": "object",
+          "required": [
+            "at",
+            "step",
+            "maxSold"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "step": {
+              "type": "number"
+            },
+            "maxSold": {
+              "type": "number"
+            }
+          }
+        },
+        "lowerThird": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "fax": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "dawnShows": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "button": {
+          "type": "object",
+          "required": [
+            "gap",
+            "pad"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "gap": {
+              "type": "number"
+            },
+            "pad": {
+              "type": "number"
+            }
+          }
+        },
+        "wrap": {
+          "type": "number"
+        },
+        "colours": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "object",
+          "required": [
+            "title",
+            "clip",
+            "minutes",
+            "kind",
+            "entity",
+            "nobody",
+            "categories",
+            "noClips",
+            "signal",
+            "noSvc",
+            "highway",
+            "van",
+            "static",
+            "cash",
+            "until",
+            "pick",
+            "buttons",
+            "sold",
+            "drove",
+            "dawn",
+            "reportSold",
+            "reportNone",
+            "reportLost",
+            "reportTotals",
+            "rentPaid",
+            "rentUnpaid",
+            "lowerThird",
+            "lowerThirdSub",
+            "fax",
+            "nextNight",
+            "ending",
+            "rewind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "clip": {
+              "type": "string"
+            },
+            "minutes": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "entity": {
+              "type": "string"
+            },
+            "nobody": {
+              "type": "string"
+            },
+            "categories": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "noClips": {
+              "type": "string"
+            },
+            "signal": {
+              "type": "string"
+            },
+            "noSvc": {
+              "type": "string"
+            },
+            "highway": {
+              "type": "string"
+            },
+            "van": {
+              "type": "string"
+            },
+            "static": {
+              "type": "string"
+            },
+            "cash": {
+              "type": "string"
+            },
+            "until": {
+              "type": "string"
+            },
+            "pick": {
+              "type": "string"
+            },
+            "buttons": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "sold": {
+              "type": "string"
+            },
+            "drove": {
+              "type": "string"
+            },
+            "dawn": {
+              "type": "string"
+            },
+            "reportSold": {
+              "type": "string"
+            },
+            "reportNone": {
+              "type": "string"
+            },
+            "reportLost": {
+              "type": "string"
+            },
+            "reportTotals": {
+              "type": "string"
+            },
+            "rentPaid": {
+              "type": "string"
+            },
+            "rentUnpaid": {
+              "type": "string"
+            },
+            "lowerThird": {
+              "type": "string"
+            },
+            "lowerThirdSub": {
+              "type": "string"
+            },
+            "fax": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "nextNight": {
+              "type": "string"
+            },
+            "ending": {
+              "type": "string"
+            },
+            "rewind": {
+              "type": "string"
+            }
+          }
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "duskView": {
+      "description": "Spec van-hq: the Dusk screen on the van dashboard.",
+      "type": "object",
+      "required": [
+        "tabs",
+        "board",
+        "status",
+        "readout",
+        "lcd",
+        "autoIcon",
+        "pad",
+        "arm",
+        "colours",
+        "labels",
+        "keys"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "tabs": {
+          "type": "object",
+          "required": [
+            "at",
+            "gap",
+            "order"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "gap": {
+              "type": "number"
+            },
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "board": {
+          "type": "object",
+          "required": [
+            "x",
+            "header",
+            "y",
+            "step",
+            "max",
+            "w"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            },
+            "header": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "w": {
+              "type": "number"
+            }
+          }
+        },
+        "status": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "readout": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "lcd": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "autoIcon": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "pad": {
+          "type": "number"
+        },
+        "arm": {
+          "type": "number"
+        },
+        "colours": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "object",
+          "required": [
+            "tabs",
+            "headers",
+            "notYet",
+            "picked",
+            "spots",
+            "walk",
+            "visits",
+            "nobody",
+            "visitWords",
+            "shop",
+            "installed",
+            "gear",
+            "tapes",
+            "auto",
+            "autoFailed",
+            "drive",
+            "noCall",
+            "night",
+            "tank",
+            "bought",
+            "took"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "tabs": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "headers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "foresee": { "type": "string", "description": "{name} names tonight's road: {events}." },
+            "quietRoad": { "type": "string" },
+            "notYet": {
+              "type": "string"
+            },
+            "picked": {
+              "type": "string"
+            },
+            "spots": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "walk": {
+              "type": "string"
+            },
+            "visits": {
+              "type": "string"
+            },
+            "nobody": {
+              "type": "string"
+            },
+            "visitWords": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "shop": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "installed": {
+              "type": "string"
+            },
+            "gear": {
+              "type": "string"
+            },
+            "tapes": {
+              "type": "string"
+            },
+            "auto": {
+              "type": "string"
+            },
+            "autoFailed": {
+              "type": "string"
+            },
+            "drive": {
+              "type": "string"
+            },
+            "noCall": {
+              "type": "string"
+            },
+            "night": {
+              "type": "string"
+            },
+            "tank": {
+              "type": "string"
+            },
+            "bought": {
+              "type": "string"
+            },
+            "took": {
+              "type": "string"
+            }
+          }
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "driveView": {
+      "description": "Spec highway, night-loop: the drive, the road event card, the gas station, the drive home.",
+      "type": "object",
+      "required": [
+        "background",
+        "seconds",
+        "homeSeconds",
+        "stopAt",
+        "station",
+        "van",
+        "omen",
+        "dash",
+        "card",
+        "colours",
+        "labels",
+        "keys"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "background": {
+          "type": "string"
+        },
+        "seconds": {
+          "type": "number"
+        },
+        "homeSeconds": {
+          "type": "number"
+        },
+        "stopAt": {
+          "type": "number"
+        },
+        "station": {
+          "type": "object",
+          "required": [
+            "background",
+            "van",
+            "pump"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "background": {
+              "type": "string"
+            },
+            "van": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "pump": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "van": {
+          "type": "object",
+          "required": [
+            "sheet",
+            "anim",
+            "stopped",
+            "y",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "sheet": {
+              "type": "string"
+            },
+            "anim": {
+              "type": "string"
+            },
+            "stopped": {
+              "type": "string"
+            },
+            "y": {
+              "type": "number"
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            }
+          }
+        },
+        "omen": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "sheet",
+              "anim",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "note": {
+                "type": "string"
+              },
+              "sheet": {
+                "type": "string"
+              },
+              "anim": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "dash": {
+          "type": "object",
+          "required": [
+            "rect",
+            "at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "rect": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "card": {
+          "type": "object",
+          "required": [
+            "art",
+            "paper",
+            "options",
+            "step",
+            "wrap",
+            "arm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "art": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "paper": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "step": {
+              "type": "number"
+            },
+            "wrap": {
+              "type": "number"
+            },
+            "arm": {
+              "type": "number"
+            }
+          }
+        },
+        "colours": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "object",
+          "required": [
+            "dash",
+            "option",
+            "locked",
+            "rolled",
+            "success",
+            "fail",
+            "did",
+            "on",
+            "station",
+            "pumped",
+            "stationKeys",
+            "home",
+            "empty",
+            "nothing",
+            "standoff",
+            "stranded",
+            "effects"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "foresee": {
+              "type": "string",
+              "description": "A rider who knows the road says what the picked option leads to: {name}, {good}, {bad}."
+            },
+            "foreseeSure": {
+              "type": "string",
+              "description": "The same for an option that can't go the other way (100% or 0%): {name}, {what}."
+            },
+            "dash": {
+              "type": "string"
+            },
+            "option": {
+              "type": "string"
+            },
+            "locked": {
+              "type": "string"
+            },
+            "rolled": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            },
+            "fail": {
+              "type": "string"
+            },
+            "did": {
+              "type": "string"
+            },
+            "on": {
+              "type": "string"
+            },
+            "station": {
+              "type": "string"
+            },
+            "pumped": {
+              "type": "string"
+            },
+            "stationKeys": {
+              "type": "string"
+            },
+            "home": {
+              "type": "string"
+            },
+            "empty": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "nothing": {
+              "type": "string"
+            },
+            "standoff": {
+              "type": "string"
+            },
+            "stranded": {
+              "type": "string"
+            },
+            "effects": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "towerView": { "description": "Spec tower: the elevator panel, the floors it serves, the flickering lights (the game reads it).", "type": "object" },
+    "confrontation": {
+      "type": "object",
+      "required": ["escape", "banishDefault"],
+      "additionalProperties": false,
+      "properties": {
+        "escape": {
+          "type": "object",
+          "required": ["static"],
+          "additionalProperties": false,
+          "properties": { "static": { "type": "number" } }
+        },
+        "banishDefault": {
+          "type": "object",
+          "required": ["static"],
+          "additionalProperties": false,
+          "properties": { "static": { "type": "number" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "standoffWords": {
+      "type": "object",
+      "required": ["title", "round", "lesser", "wants", "wantUnknown", "hold", "holdHint", "reach", "reachHint", "next", "then", "log", "you", "actions", "perRound", "endRound", "back", "played", "noEffect", "noRule", "cost", "effect", "outcomes", "meters"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "round": { "type": "string" },
+        "lesser": { "type": "string" },
+        "wants": { "type": "string" },
+        "wantUnknown": { "type": "string" },
+        "hold": { "type": "string" },
+        "holdHint": { "type": "string" },
+        "reach": { "type": "string" },
+        "reachHint": { "type": "string" },
+        "next": { "type": "string" },
+        "then": { "type": "string" },
+        "log": { "type": "string" },
+        "you": { "type": "string" },
+        "actions": { "type": "string" },
+        "perRound": { "type": "string" },
+        "endRound": { "type": "string" },
+        "back": { "type": "string" },
+        "played": { "type": "string" },
+        "noEffect": { "type": "string" },
+        "noRule": { "type": "string" },
+        "cost": {
+          "type": "object",
+          "required": ["tapeMinutes", "battery", "nerve", "item", "patience", "free", "oncePerNight"],
+          "additionalProperties": false,
+          "properties": {
+            "tapeMinutes": { "type": "string" },
+            "battery": { "type": "string" },
+            "nerve": { "type": "string" },
+            "item": { "type": "string" },
+            "patience": { "type": "string" },
+            "free": { "type": "string" },
+            "oncePerNight": { "type": "string" }
+          }
+        },
+        "effect": {
+          "type": "object",
+          "required": ["hold", "reach", "exposure", "static", "nerve", "patience", "ifShy", "answer", "right", "caught", "reveal", "twice", "skip", "ends", "follow", "nextStart", "ifUnanswered", "ifFilming"],
+          "additionalProperties": { "type": "string" }
+        },
+        "outcomes": {
+          "type": "object",
+          "required": ["gone", "following", "inside", "got-want"],
+          "additionalProperties": { "type": "string" }
+        },
+        "meters": {
+          "type": "object",
+          "required": ["nerve", "static", "battery", "tape"],
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "time": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+    "nonNegative": { "type": "number", "minimum": 0 },
+    "bars": { "type": "integer", "minimum": 0 },
+    "scope": { "enum": ["night", "pack", "cassette", "run", "area"] },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "paletteKey": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*$" },
+    "pngFile": { "type": "string", "pattern": "^[a-z0-9_-]+\\.png$" },
+    "rect": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "integer", "minimum": 0 }
+    },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } },
+    "figure": {
+      "type": "array",
+      "description": "The visible box of a sprite from its feet, [left, top, width, height] (top is negative).",
+      "prefixItems": [{ "type": "integer" }, { "type": "integer", "maximum": 0 }, { "type": "integer", "minimum": 1 }, { "type": "integer", "minimum": 1 }],
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "outlinedText": {
+      "type": "object",
+      "required": ["font", "scale", "colour", "outline"],
+      "properties": {
+        "font": { "enum": ["label", "text"] },
+        "scale": { "type": "integer", "minimum": 1 },
+        "gap": { "type": "integer", "minimum": 0 },
+        "seconds": { "type": "number" },
+        "colour": { "$ref": "#/$defs/paletteKey" },
+        "outline": { "$ref": "#/$defs/paletteKey" }
+      },
+      "additionalProperties": false
+    },
+    "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1 } },
+    "osdText": {
+      "type": "object",
+      "description": "A text widget: position (left/top, or right/top for right-aligned widgets), font role and whole-number scale.",
+      "required": ["at", "font", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "at": { "$ref": "#/$defs/point" },
+        "font": { "enum": ["label", "text"] },
+        "scale": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "osd": {
+      "type": "object",
+      "required": ["fonts", "colours", "brackets", "rec", "battery", "tapeLeft", "counter", "viewLabel", "nerve", "signal", "stamp", "footer", "tapeTop", "labels"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "fonts": {
+          "type": "object",
+          "required": ["label", "text"],
+          "additionalProperties": false,
+          "properties": { "label": { "$ref": "#/$defs/id" }, "text": { "$ref": "#/$defs/id" } }
+        },
+        "colours": {
+          "type": "object",
+          "required": ["line", "dim", "empty", "danger", "dangerHi", "outline"],
+          "additionalProperties": false,
+          "properties": {
+            "line": { "$ref": "#/$defs/paletteKey" },
+            "dim": { "$ref": "#/$defs/paletteKey" },
+            "empty": { "$ref": "#/$defs/paletteKey" },
+            "danger": { "$ref": "#/$defs/paletteKey" },
+            "dangerHi": { "$ref": "#/$defs/paletteKey" },
+            "outline": { "$ref": "#/$defs/paletteKey" }
+          }
+        },
+        "brackets": {
+          "type": "object",
+          "required": ["inset", "arm", "thickness"],
+          "additionalProperties": false,
+          "properties": {
+            "inset": { "type": "integer", "minimum": 0 },
+            "arm": { "type": "integer", "minimum": 1 },
+            "thickness": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "rec": {
+          "type": "object",
+          "required": ["dot", "dotRadius", "coreRadius", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "dot": { "$ref": "#/$defs/point" },
+            "dotRadius": { "type": "integer", "minimum": 1 },
+            "coreRadius": { "type": "integer", "minimum": 0 },
+            "text": { "$ref": "#/$defs/osdText" }
+          }
+        },
+        "battery": {
+          "type": "object",
+          "required": ["rect", "nub", "inset", "lowFraction", "blinkSeconds"],
+          "additionalProperties": false,
+          "properties": {
+            "rect": { "$ref": "#/$defs/rect" },
+            "nub": { "$ref": "#/$defs/size" },
+            "inset": { "type": "integer", "minimum": 1 },
+            "lowFraction": { "$ref": "#/$defs/unit" },
+            "blinkSeconds": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "tapeLeft": { "$ref": "#/$defs/osdText" },
+        "counter": { "$ref": "#/$defs/osdText" },
+        "viewLabel": { "$ref": "#/$defs/osdText" },
+        "nerve": {
+          "type": "object",
+          "required": ["at", "cell", "gap", "border"],
+          "additionalProperties": false,
+          "properties": {
+            "at": { "$ref": "#/$defs/point" },
+            "cell": { "$ref": "#/$defs/size" },
+            "gap": { "type": "integer", "minimum": 0 },
+            "border": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "signal": {
+          "type": "object",
+          "required": ["at", "bars", "barWidth", "barStep", "gap", "labelGap", "font", "scale"],
+          "additionalProperties": false,
+          "properties": {
+            "at": { "$ref": "#/$defs/point" },
+            "bars": { "type": "integer", "minimum": 1 },
+            "barWidth": { "type": "integer", "minimum": 1 },
+            "barStep": { "type": "integer", "minimum": 1 },
+            "gap": { "type": "integer", "minimum": 0 },
+            "labelGap": { "type": "integer", "minimum": 0 },
+            "font": { "enum": ["label", "text"] },
+            "scale": { "type": "integer", "minimum": 1 },
+            "outline": { "type": "integer", "minimum": 0, "description": "Width of the K outline around the bars and the label (0 = none)." }
+          }
+        },
+        "stamp": {
+          "type": "object",
+          "required": ["at", "font", "scale", "lineGap", "outline", "separator"],
+          "additionalProperties": false,
+          "properties": {
+            "at": { "$ref": "#/$defs/point" },
+            "font": { "enum": ["label", "text"] },
+            "scale": { "type": "integer", "minimum": 1 },
+            "lineGap": { "type": "integer", "minimum": 0 },
+            "outline": { "type": "integer", "minimum": 0 },
+            "separator": { "type": "string", "minLength": 1 }
+          }
+        },
+        "footer": { "$ref": "#/$defs/osdText" },
+        "tapeTop": {
+          "type": "object",
+          "required": ["play", "playSize", "text", "speed", "counter"],
+          "additionalProperties": false,
+          "properties": {
+            "play": { "$ref": "#/$defs/point" },
+            "playSize": { "type": "integer", "minimum": 2 },
+            "text": { "$ref": "#/$defs/osdText" },
+            "speed": { "$ref": "#/$defs/osdText" },
+            "counter": { "$ref": "#/$defs/osdText" }
+          }
+        },
+        "labels": {
+          "type": "object",
+          "required": ["rec", "live", "liveFooter", "play", "speed", "tapeFooter", "min", "bars", "noService"],
+          "additionalProperties": false,
+          "properties": {
+            "rec": { "type": "string" },
+            "live": { "type": "string" },
+            "liveFooter": { "type": "string" },
+            "liveFooterMono": { "type": "string" },
+            "play": { "type": "string" },
+            "speed": { "type": "string" },
+            "tapeFooter": { "type": "string" },
+            "min": { "type": "string" },
+            "bars": { "type": "string" },
+            "noService": { "type": "string" }
+          }
+        }
+      }
+    },
+    "lightPool": {
+      "type": "object",
+      "description": "A hard-edged light pool in pixels of the 1280x720 background: one step of one ramp; strip = dither transition width (art-rules: at most 4 px).",
+      "required": ["ramp"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "ramp": { "enum": ["LIGHT", "DARK", "HEAD", "SODIUM", "RED"] },
+        "strip": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "circle": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer" } },
+        "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "integer" } },
+        "cone": {
+          "type": "object",
+          "required": ["x", "y", "angleDeg", "halfAngleDeg", "length"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "integer" },
+            "y": { "type": "integer" },
+            "angleDeg": { "type": "number" },
+            "halfAngleDeg": { "type": "number", "exclusiveMinimum": 0, "maximum": 180 },
+            "length": { "type": "integer", "minimum": 1 }
+          }
+        }
+      },
+      "oneOf": [{ "required": ["circle"] }, { "required": ["rect"] }, { "required": ["cone"] }]
+    }
+  }
+}

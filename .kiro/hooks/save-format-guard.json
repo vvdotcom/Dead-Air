@@ -1,0 +1,29 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "save-format-guard",
+      "description": "Command hook (free). When save code or the save-state schema changes, run the save round-trip and migration tests so an old save can still be loaded. Runs through tools/scripts/hook-run.ts, which logs every run (and every refusal) to .kiro/hook-runs.jsonl.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])(save[\\\\/].+\\.ts|save-state\\.schema\\.json|save-envelope\\.schema\\.json)$",
+      "action": {
+        "type": "command",
+        "command": "node tools/scripts/hook-run.ts save-format-guard"
+      },
+      "enabled": true,
+      "timeout": 120
+    },
+    {
+      "name": "save-format-guard (new file)",
+      "description": "Command hook (free). When save code or the save-state schema changes, run the save round-trip and migration tests so an old save can still be loaded. Runs through tools/scripts/hook-run.ts, which logs every run (and every refusal) to .kiro/hook-runs.jsonl.",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|[\\\\/])(save[\\\\/].+\\.ts|save-state\\.schema\\.json|save-envelope\\.schema\\.json)$",
+      "action": {
+        "type": "command",
+        "command": "node tools/scripts/hook-run.ts save-format-guard"
+      },
+      "enabled": true,
+      "timeout": 120
+    }
+  ]
+}

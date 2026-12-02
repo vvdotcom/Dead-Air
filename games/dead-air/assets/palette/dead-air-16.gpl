@@ -1,0 +1,32 @@
+GIMP Palette
+Name: DEAD AIR 16
+Columns: 8
+#
+ 18  14  12	K void
+ 27  22  19	D1 night
+ 37  31  27	D2 ground
+ 50  41  34	D3 panel
+ 71  58  48	D4 rule
+104  86  69	D5 dust
+151 129  95	T1 tan
+200 180 143	T2 bone
+233 220 191	C1 cream (line work)
+250 243 225	C2 paper
+ 62  19  15	R0 dried
+134  39  30	R1 rust
+198  59  44	R2 blood (accent)
+242 106  76	R3 ember (accent hi)
+116  80  31	A0 umber
+215 156  66	A1 sodium
+  6  17  46	B0 denim shadow
+  9  45  75	B1 denim
+ 82 106 128	B2 faded denim
+142 161 181	B3 stitching
+ 74  46  36	S0 skin shadow
+110  68  52	S1 skin
+147  96  74	S2 skin lit
+184 132 112	S3 skin highlight
+ 94  95  88	G0 dress shadow
+127 129 122	G1 dress
+160 162 155	G2 dress lit
+194 195 189	G3 dress highlight

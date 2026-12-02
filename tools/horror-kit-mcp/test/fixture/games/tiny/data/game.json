@@ -1,0 +1,7 @@
+{
+  "title": "Tiny Test",
+  "theme": "test-theme",
+  "save": { "stateVersion": 2, "maxBytes": 100000 },
+  "dawn": { "background": "bg_room.png", "ambience": "amb_room" },
+  "menus": { "rows": { "music": "MUSIC {v}" } }
+}

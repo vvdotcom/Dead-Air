@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/scanner.schema.json",
+  "title": "Horror Kit police scanner: code meanings, ambient calls, calls at Static thresholds",
+  "type": "object",
+  "required": ["codes", "ambientCalls", "staticCalls"],
+  "additionalProperties": false,
+  "properties": {
+    "codes": { "type": "object", "additionalProperties": { "type": "string" } },
+    "ambientCalls": { "type": "array", "items": { "type": "string" } },
+    "staticCalls": {
+      "type": "object",
+      "description": "Static level -> scanner line.",
+      "propertyNames": { "type": "string", "pattern": "^[0-9]+$" },
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

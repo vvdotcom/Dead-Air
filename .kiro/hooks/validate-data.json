@@ -1,0 +1,29 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "validate-data",
+      "description": "Command hook (free). When a game data JSON is saved, validate every data file against the Horror Kit schemas. Runs through tools/scripts/hook-run.ts, which logs every run (and every refusal) to .kiro/hook-runs.jsonl.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])games[\\\\/][^\\\\/]+[\\\\/]data[\\\\/][^\\\\/]+\\.json$",
+      "action": {
+        "type": "command",
+        "command": "node tools/scripts/hook-run.ts validate-data"
+      },
+      "enabled": true,
+      "timeout": 60
+    },
+    {
+      "name": "validate-data (new file)",
+      "description": "Command hook (free). When a game data JSON is saved, validate every data file against the Horror Kit schemas. Runs through tools/scripts/hook-run.ts, which logs every run (and every refusal) to .kiro/hook-runs.jsonl.",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|[\\\\/])games[\\\\/][^\\\\/]+[\\\\/]data[\\\\/][^\\\\/]+\\.json$",
+      "action": {
+        "type": "command",
+        "command": "node tools/scripts/hook-run.ts validate-data"
+      },
+      "enabled": true,
+      "timeout": 60
+    }
+  ]
+}

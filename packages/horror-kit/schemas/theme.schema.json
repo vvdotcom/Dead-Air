@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/theme.schema.json",
+  "title": "Horror Kit theme",
+  "type": "object",
+  "required": [
+    "name",
+    "palette",
+    "capture",
+    "live",
+    "tape"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "capture": {
+      "enum": [
+        "camcorder",
+        "super8",
+        "cctv",
+        "polaroid"
+      ]
+    },
+    "live": {
+      "type": "string"
+    },
+    "tape": {
+      "type": "string"
+    },
+    "ramps": {
+      "type": "object",
+      "description": "Camcorder ramps: the live viewfinder colours (mono), the live map onto them, and the light ramps used by light pools. Each map names every palette key.",
+      "required": ["mono", "live", "LIGHT", "DARK", "HEAD", "SODIUM", "RED"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "mono": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/key" } },
+        "live": { "$ref": "#/$defs/map" },
+        "LIGHT": { "$ref": "#/$defs/map" },
+        "DARK": { "$ref": "#/$defs/map" },
+        "HEAD": { "$ref": "#/$defs/map" },
+        "SODIUM": { "$ref": "#/$defs/map" },
+        "RED": { "$ref": "#/$defs/map" }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": [
+        "K",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "T1",
+        "T2",
+        "C1",
+        "C2",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "A0",
+        "A1"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        ".*": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "key": { "enum": ["K", "D1", "D2", "D3", "D4", "D5", "T1", "T2", "C1", "C2", "R0", "R1", "R2", "R3", "A0", "A1", "B0", "B1", "B2", "B3", "S0", "S1", "S2", "S3", "G0", "G1", "G2", "G3"] },
+    "map": {
+      "type": "object",
+      "required": ["K", "D1", "D2", "D3", "D4", "D5", "T1", "T2", "C1", "C2", "R0", "R1", "R2", "R3", "A0", "A1"],
+      "propertyNames": { "$ref": "#/$defs/key" },
+      "additionalProperties": { "$ref": "#/$defs/key" }
+    }
+  }
+}

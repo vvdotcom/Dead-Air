@@ -1,0 +1,109 @@
+{
+  "perNight": 1,
+  "patience": 3,
+  "riders": [
+    {
+      "id": "rosa",
+      "name": "Rosa Ybarra",
+      "role": "Night-shift nurse",
+      "skill": {
+        "standoff": {
+          "nerve": 2
+        },
+        "editBay": "marks-injured"
+      },
+      "leavesIf": "film-the-dying",
+      "line": "Don't. Look. At. Them.",
+      "portrait": {
+        "sheet": "portraits",
+        "neutral": "rosa-neutral",
+        "upset": "rosa-upset"
+      }
+    },
+    {
+      "id": "del",
+      "name": "Del Okafor",
+      "role": "Tow driver",
+      "skill": {
+        "standoff": {
+          "reach": 2
+        },
+        "van": "siphon-gas-1gal"
+      },
+      "leavesIf": "steal-from-a-wreck",
+      "line": "I'll stand here. You do what you came for.",
+      "portrait": {
+        "sheet": "portraits",
+        "neutral": "del-neutral",
+        "upset": "del-upset"
+      }
+    },
+    {
+      "id": "june",
+      "name": "June Pike",
+      "role": "Retired dispatcher",
+      "skill": {
+        "standoff": {
+          "skipIntent": true
+        },
+        "scanner": "decode-call"
+      },
+      "leavesIf": "lie-to-the-police",
+      "line": "That address doesn't exist, hon. I'd know.",
+      "portrait": {
+        "sheet": "portraits",
+        "neutral": "june-neutral",
+        "upset": "june-upset"
+      },
+      "pager": "June pages you scanner tips when you have no signal to call her."
+    },
+    {
+      "id": "della",
+      "name": "Della",
+      "role": "Freed from the Passenger",
+      "skill": {
+        "standoff": {
+          "knowsWant": true
+        },
+        "road": {
+          "foresee": true
+        },
+        "fight": {
+          "pips": 3,
+          "readsLies": true,
+          "acts": {
+            "lure": {
+              "cost": 1,
+              "bands": [
+                0,
+                1
+              ]
+            },
+            "hold": {
+              "cost": 2,
+              "bands": [
+                2,
+                3
+              ]
+            },
+            "pull": {
+              "cost": 1,
+              "bands": [
+                2,
+                3
+              ]
+            }
+          }
+        }
+      },
+      "leavesIf": "sell-her-tape",
+      "line": "I've been walking this road for a year. I don't remember stopping.",
+      "portrait": {
+        "sheet": "portraits",
+        "neutral": "della-neutral",
+        "upset": "della-upset"
+      },
+      "recruitedFrom": "hitchhiker"
+    }
+  ]
+}

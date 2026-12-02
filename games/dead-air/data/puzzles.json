@@ -1,0 +1,144 @@
+{
+  "chains": [
+    {
+      "id": "farmhouse",
+      "steps": [
+        {
+          "id": "farmhouse-1",
+          "title": "Fuse box: the tape shows the burned one",
+          "clue": {
+            "type": "tape-visual",
+            "source": "fuse-box",
+            "tool": "pause"
+          },
+          "solve": "replace-fuse:2",
+          "unlocks": "ground-floor-power"
+        },
+        {
+          "id": "farmhouse-2",
+          "title": "The fifth door",
+          "clue": {
+            "type": "frame-step",
+            "source": "hall-doors",
+            "tool": "frame-step"
+          },
+          "solve": "walk-to-door-3.5-recording-backwards",
+          "unlocks": "closet"
+        },
+        {
+          "id": "farmhouse-3",
+          "title": "The home movie",
+          "clue": {
+            "type": "slow",
+            "source": "reel",
+            "tool": "slow-1/4"
+          },
+          "solve": "watch-in-edit-bay",
+          "unlocks": "rule-known",
+          "transcript": "He can't stand where the light is. Leave him one dark room."
+        },
+        {
+          "id": "farmhouse-4",
+          "title": "Leave him one dark room",
+          "clue": null,
+          "solve": "all-lights-on-except:bathroom",
+          "unlocks": "confrontation:bathroom"
+        }
+      ]
+    },
+    {
+      "id": "maze",
+      "steps": [
+        {
+          "id": "maze-1",
+          "title": "Map board: scarecrows shown on tape",
+          "clue": {
+            "type": "tape-visual",
+            "source": "map-board",
+            "tool": "pause"
+          },
+          "solve": "watch",
+          "unlocks": "scarecrow-markers"
+        },
+        {
+          "id": "maze-2",
+          "title": "The scarecrows point",
+          "clue": {
+            "type": "tape-visual",
+            "source": "scarecrow",
+            "tool": "pause"
+          },
+          "solve": "film-all-4",
+          "unlocks": "route-arrows"
+        },
+        {
+          "id": "maze-3",
+          "title": "The boy on the CB, reversed",
+          "clue": {
+            "type": "reverse",
+            "source": "cb-boy",
+            "tool": "reverse+audio"
+          },
+          "solve": "listen-reversed",
+          "unlocks": "centre-route"
+        },
+        {
+          "id": "maze-4",
+          "title": "The burn barrel",
+          "clue": null,
+          "solve": "reach-centre",
+          "unlocks": "confrontation:centre"
+        }
+      ]
+    },
+    {
+      "id": "forest",
+      "steps": [
+        {
+          "id": "forest-1",
+          "title": "Trail markers: only on tape",
+          "clue": {
+            "type": "tape-visual",
+            "source": "trail-markers",
+            "tool": "pause"
+          },
+          "solve": "follow-markers",
+          "unlocks": "clearing"
+        },
+        {
+          "id": "forest-2",
+          "title": "The bells",
+          "clue": {
+            "type": "audio-only",
+            "source": "trailhead-audio",
+            "tool": "audio"
+          },
+          "solve": "learn-pattern",
+          "unlocks": "bell-pattern",
+          "pattern": [
+            3,
+            3,
+            3,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "forest-3",
+          "title": "Cross the clearing",
+          "clue": null,
+          "solve": "peek-stop-move",
+          "unlocks": "chapel"
+        },
+        {
+          "id": "forest-4",
+          "title": "Ring the bell while recording",
+          "clue": null,
+          "solve": "ring-pattern-recording",
+          "unlocks": "confrontation:chapel"
+        }
+      ]
+    }
+  ]
+}

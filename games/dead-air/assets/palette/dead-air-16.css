@@ -1,0 +1,32 @@
+:root {
+  --k: #120e0c;  /* void */
+  --d1: #1b1613;  /* night */
+  --d2: #251f1b;  /* ground */
+  --d3: #322922;  /* panel */
+  --d4: #473a30;  /* rule */
+  --d5: #685645;  /* dust */
+  --t1: #97815f;  /* tan */
+  --t2: #c8b48f;  /* bone */
+  --c1: #e9dcbf;  /* cream (line work) */
+  --c2: #faf3e1;  /* paper */
+  --r0: #3e130f;  /* dried */
+  --r1: #86271e;  /* rust */
+  --r2: #c63b2c;  /* blood (accent) */
+  --r3: #f26a4c;  /* ember (accent hi) */
+  --a0: #74501f;  /* umber */
+  --a1: #d79c42;  /* sodium */
+  /* 11 Nov 2026: one denim ramp for Della's jacket; the 16 above are unchanged. */
+  --b0: #06112e;  /* denim shadow */
+  --b1: #092d4b;  /* denim */
+  --b2: #526a80;  /* faded denim */
+  --b3: #8ea1b5;  /* stitching */
+  /* 11 Nov 2026: a skin ramp and a dress grey ramp for Della (as in her approved art); the 20 above are unchanged. */
+  --s0: #4a2e24;  /* skin shadow */
+  --s1: #6e4434;  /* skin */
+  --s2: #93604a;  /* skin lit */
+  --s3: #b88470;  /* skin highlight */
+  --g0: #5e5f58;  /* dress shadow */
+  --g1: #7f817a;  /* dress */
+  --g2: #a0a29b;  /* dress lit */
+  --g3: #c2c3bd;  /* dress highlight */
+}

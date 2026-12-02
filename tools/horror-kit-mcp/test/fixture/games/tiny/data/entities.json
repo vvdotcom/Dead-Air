@@ -1,0 +1,27 @@
+{
+  "entities": [
+    {
+      "id": "shade",
+      "name": "The Shade",
+      "kind": "main",
+      "areas": ["house"],
+      "origin": "Invented for the test fixture.",
+      "sprite": "shade",
+      "anims": { "idle": "shade-idle" },
+      "rule": { "type": "moves-when-unobserved" },
+      "fieldGuide": { "rule": "Moves in the dark." },
+      "standoffScene": { "image": "so_shade.png", "sheet": "shade", "sfx": "hiss", "note": "Not a sound: hiss_note." }
+    },
+    {
+      "id": "moth",
+      "name": "Moth",
+      "kind": "lesser",
+      "areas": ["house"],
+      "origin": "Invented for the test fixture.",
+      "sprite": "moth",
+      "anims": { "fly": "moth-fly" },
+      "rule": { "type": "drawn-to-light" },
+      "sfx": { "wings": "buzz" }
+    }
+  ]
+}

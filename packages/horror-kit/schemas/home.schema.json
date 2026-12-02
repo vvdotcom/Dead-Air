@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/home.schema.json",
+  "title": "Horror Kit home: the player's house, its rooms (owned or bought), their upgrades and the knock at the door",
+  "type": "object",
+  "required": ["rooms"],
+  "additionalProperties": false,
+  "properties": {
+    "note": { "type": "string" },
+    "rooms": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/room" } },
+    "knock": {
+      "type": "object",
+      "description": "A horror at the door at dusk once Static reaches staticAtLeast (unless an owned upgrade has the ward effect).",
+      "required": ["staticAtLeast", "entity", "ignoreNerve"],
+      "additionalProperties": false,
+      "properties": {
+        "staticAtLeast": { "type": "number", "minimum": 0 },
+        "entity": { "type": "string" },
+        "ignoreNerve": { "type": "number", "minimum": 0 },
+        "note": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "room": {
+      "type": "object",
+      "required": ["id", "name", "price", "upgrades"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "price": { "type": "number", "minimum": 0, "description": "Dollars; 0 = owned from the start." },
+        "text": { "type": "string" },
+        "upgrades": { "type": "array", "items": { "$ref": "#/$defs/upgrade" } }
+      }
+    },
+    "upgrade": {
+      "type": "object",
+      "required": ["id", "name", "price", "effect"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "price": { "type": "number", "minimum": 0 },
+        "text": { "type": "string", "description": "What it does, as the prompt says it." },
+        "effect": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "staticAtDusk": { "type": "number", "minimum": 0, "description": "Static falls by this much at every dusk (summed)." },
+            "giveAtDusk": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 }, "description": "Items into the inventory at every dusk." },
+            "cassetteAtDusk": { "type": "integer", "minimum": 0, "description": "New blank cassettes at every dusk (summed)." },
+            "chargePacks": { "type": "boolean", "description": "Every battery pack full at dusk." },
+            "upgradeDiscount": { "type": "number", "minimum": 0, "maximum": 100, "description": "Percent off van upgrades (summed, at most 100)." },
+            "ward": { "type": "boolean", "description": "Nothing knocks at the door." }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+// The Vance Farmhouse has a fifth door.
+export const doors = 5;

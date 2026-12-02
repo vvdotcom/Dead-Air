@@ -1,0 +1,709 @@
+{
+  "items": [
+    {
+      "id": "flare",
+      "name": "Flare",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "flare",
+      "standoff": {
+        "holdAll": -1
+      },
+      "price": 4,
+      "image": "flare.png",
+      "weight": 0.3,
+      "weapon": {
+        "hit": 60,
+        "damage": 2,
+        "reach": [
+          0,
+          1
+        ],
+        "thrown": true,
+        "lightShy": 2
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Salt line",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "aid",
+      "standoff": {
+        "reach": 2
+      },
+      "price": 1,
+      "image": "salt.png",
+      "weight": 0.5,
+      "weapon": {
+        "hit": 80,
+        "damage": 1,
+        "reach": [
+          0,
+          1
+        ],
+        "thrown": true,
+        "salt": 3
+      }
+    },
+    {
+      "id": "cassette-bait",
+      "name": "Cassette (bait)",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "tape",
+      "standoff": {
+        "lure": true
+      },
+      "maze": {
+        "noiseDecoy": 6
+      },
+      "image": "cassette-bait.png",
+      "weight": 0.2
+    },
+    {
+      "id": "atlas",
+      "name": "County road atlas",
+      "slots": [
+        2,
+        1
+      ],
+      "icon": "map",
+      "standoff": {
+        "answers": "hitchhiker",
+        "holdIfRightAnswer": -2
+      },
+      "note": "DRAFT (standoff D8, accepted in review 2026-11-10): holdIfRightAnswer is GDD 7's Hold -2 for answering the want.",
+      "image": "atlas.png",
+      "weight": 0.6
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "coffee",
+      "use": {
+        "nerve": 2
+      },
+      "price": 1,
+      "image": "coffee.png",
+      "weight": 0.4
+    },
+    {
+      "id": "battery-pack",
+      "name": "Battery pack",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "batt",
+      "use": {
+        "battery": 100
+      },
+      "price": 35,
+      "image": "battery-pack.png",
+      "weight": 0.6
+    },
+    {
+      "id": "cassette",
+      "name": "Blank VHS-C cassette (30 min SP)",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "tape",
+      "price": 5,
+      "image": "cassette.png",
+      "weight": 0.2
+    },
+    {
+      "id": "first-aid",
+      "name": "First aid kit",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "aid",
+      "use": {
+        "helpInjured": true,
+        "conscience": 1
+      },
+      "image": "first-aid.png",
+      "weight": 0.8
+    },
+    {
+      "id": "keys",
+      "name": "Van keys",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "key",
+      "fixed": true,
+      "image": "keys.png"
+    },
+    {
+      "id": "cellphone",
+      "name": "Cellphone (brick)",
+      "slots": [
+        1,
+        2
+      ],
+      "icon": "cell",
+      "fixed": true,
+      "use": "sell / call 911 / page June; needs signal",
+      "image": "cellphone.png"
+    },
+    {
+      "id": "pager",
+      "name": "Pager",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "pager",
+      "fixed": true,
+      "use": "receives buyer pages and scanner tips anywhere",
+      "image": "pager.png"
+    },
+    {
+      "id": "fuse",
+      "name": "Spare fuse",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "fuse",
+      "note": "DRAFT (exploration, review answer Q6): the spare fuse in the farmhouse kitchen. No price: not sold at dusk.",
+      "weight": 0.1,
+      "image": "fuse.png"
+    },
+    {
+      "id": "house-key",
+      "name": "House key",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "key",
+      "note": "DRAFT (spec farmhouse-v2 Req 8.3): on the body in the cellar; opens hall door 4 (the closet). No price: not sold at dusk.",
+      "weight": 0.1,
+      "image": "keys.png"
+    },
+    {
+      "id": "crowbar",
+      "name": "Crowbar",
+      "slots": [
+        1,
+        3
+      ],
+      "icon": "crowbar",
+      "image": "crowbar.png",
+      "note": "DRAFT (inventory-loot): on the cellar shelves. Two hands unless the camera is down (combat).",
+      "weight": 2.5,
+      "weapon": {
+        "hit": 65,
+        "damage": 3,
+        "damageTwoHanded": 4,
+        "reach": [
+          1,
+          2
+        ],
+        "twoHanded": true
+      }
+    },
+    {
+      "id": "knife",
+      "name": "Kitchen knife",
+      "slots": [
+        1,
+        2
+      ],
+      "icon": "knife",
+      "image": "knife.png",
+      "note": "DRAFT (inventory-loot): in the kitchen drawers.",
+      "weight": 0.3,
+      "weapon": {
+        "hit": 75,
+        "damage": 2,
+        "bleed": 1,
+        "reach": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "bandage",
+      "name": "Bandage",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "aid",
+      "image": "bandage.png",
+      "note": "DRAFT (inventory-loot): stops bleeding (combat).",
+      "weight": 0.1
+    },
+    {
+      "id": "painkillers",
+      "name": "Painkillers",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "pill",
+      "image": "painkillers.png",
+      "use": {
+        "nerve": 1
+      },
+      "note": "DRAFT (inventory-loot): +1 Nerve out of a fight; in a fight they ignore a broken arm or lamed legs for 3 turns (combat).",
+      "weight": 0.1
+    },
+    {
+      "id": "lighter",
+      "name": "Lighter",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "flare",
+      "image": "lighter.png",
+      "note": "DRAFT (inventory-loot): fire for an exorcism (finishers).",
+      "weight": 0.1
+    },
+    {
+      "id": "reel",
+      "name": "8 mm reel",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "reel",
+      "image": "reel.png",
+      "note": "DRAFT (inventory-loot): the home movie (1979). Can turn up in the toilet tank.",
+      "weight": 0.4
+    },
+    {
+      "id": "cellar-note",
+      "name": "Note: \"DON'T OPEN THE CELLAR\"",
+      "slots": [
+        1,
+        1
+      ],
+      "icon": "map",
+      "image": "cellar-note.png",
+      "note": "DRAFT (inventory-loot task 12, design A.3): a note in the fridge. The bag image is drawn by Kiro in the palette (11 Nov 2026) until the human draws one; the carried-strip icon reuses map (paper). No price, no use: it only warns.",
+      "weight": 0.01
+    },
+    {
+      "id": "cursed-tape-dark-gnome",
+      "name": "Cursed tape: the Gnome",
+      "slots": [
+        1,
+        2
+      ],
+      "icon": "tape",
+      "image": "cursed-tape-dark-gnome.png",
+      "note": "DRAFT (finishers): a captured horror. Heavy.",
+      "weight": 1.5
+    },
+    {
+      "id": "cursed-tape-hitchhiker",
+      "name": "Cursed tape: Bathin",
+      "slots": [
+        1,
+        2
+      ],
+      "icon": "tape",
+      "image": "cursed-tape-hitchhiker.png",
+      "note": "DRAFT (finishers): Bathin, captured out of Della. Selling it loses her for good.",
+      "weight": 1.5
+    },
+    {
+      "id": "cursed-tape-hat-man",
+      "name": "Cursed tape: the Hat Man",
+      "slots": [
+        1,
+        2
+      ],
+      "icon": "tape",
+      "image": "cursed-tape-hat-man.png",
+      "note": "DRAFT (finishers): a captured horror. Heavy.",
+      "weight": 1.5
+    },
+    {
+      "id": "cursed-tape-night-guard",
+      "name": "Cursed tape: the Night Guard",
+      "slots": [
+        1,
+        2
+      ],
+      "icon": "tape",
+      "image": "cursed-tape-night-guard.png",
+      "note": "DRAFT (spec tower): a captured horror. The picture is the Hat Man's tape's until its own is drawn.",
+      "weight": 1.5
+    },
+    {
+      "id": "cursed-tape-the-temp",
+      "name": "Cursed tape: the Temp",
+      "slots": [
+        1,
+        2
+      ],
+      "icon": "tape",
+      "image": "cursed-tape-the-temp.png",
+      "note": "DRAFT (spec tower): a captured horror. The picture is the Hat Man's tape's until its own is drawn.",
+      "weight": 1.5
+    },
+    {
+      "id": "cursed-tape-dial-tone",
+      "name": "Cursed tape: the Dial Tone",
+      "slots": [
+        1,
+        2
+      ],
+      "icon": "tape",
+      "image": "cursed-tape-dial-tone.png",
+      "note": "DRAFT (spec tower): a captured horror. The picture is the Hat Man's tape's until its own is drawn.",
+      "weight": 1.5
+    }
+  ],
+  "grid": {
+    "columns": 6,
+    "rows": 4,
+    "cell": 72,
+    "origin": [
+      360,
+      190
+    ],
+    "background": "bg_van_back.png"
+  },
+  "bag": {
+    "note": "DRAFT (inventory-loot, docs/COMBAT_AND_LOOT_DESIGN.md A.1): the containers on the player, in the order items are placed when they arrive (hands are only filled by moving). kg per item is items[].weight. Over carry.limit you walk slower and can't run; nothing arrives past carry.max. In a fight only the hands and the quick containers (belt, pockets) are in reach, not the backpack; the camera holds the cassette in the camcorder.",
+    "containers": [
+      {
+        "id": "left-hand",
+        "label": "L HAND",
+        "cols": 1,
+        "rows": 3,
+        "hand": true
+      },
+      {
+        "id": "right-hand",
+        "label": "R HAND",
+        "cols": 1,
+        "rows": 3,
+        "hand": true
+      },
+      {
+        "id": "belt",
+        "label": "BELT",
+        "cols": 4,
+        "rows": 1,
+        "quick": true
+      },
+      {
+        "id": "pocket-1",
+        "label": "POCKET",
+        "cols": 2,
+        "rows": 1,
+        "small": true,
+        "quick": true
+      },
+      {
+        "id": "pocket-2",
+        "label": "POCKET",
+        "cols": 2,
+        "rows": 1,
+        "small": true,
+        "quick": true
+      },
+      {
+        "id": "backpack",
+        "label": "BACKPACK",
+        "cols": 5,
+        "rows": 4
+      },
+      {
+        "id": "camera",
+        "label": "CAMERA",
+        "cols": 1,
+        "rows": 1,
+        "camera": true
+      }
+    ],
+    "fill": [
+      "pocket-1",
+      "pocket-2",
+      "belt",
+      "backpack"
+    ],
+    "carry": {
+      "limit": 10,
+      "max": 14,
+      "slowFactor": 0.75
+    },
+    "van": {
+      "label": "VAN STASH",
+      "cols": 6,
+      "rows": 4
+    }
+  },
+  "loot": {
+    "note": "DRAFT (inventory-loot, docs/COMBAT_AND_LOOT_DESIGN.md A.3): fixed always drops; rolls picks that many entries by weight (null: nothing). Seeded by the run; the log prints the odds.",
+    "tables": {
+      "kitchen-drawers": {
+        "fixed": [
+          "knife"
+        ],
+        "rolls": 1,
+        "entries": [
+          {
+            "item": "lighter",
+            "weight": 3
+          },
+          {
+            "item": "bandage",
+            "weight": 2
+          },
+          {
+            "item": "battery-pack",
+            "weight": 1
+          },
+          {
+            "item": null,
+            "weight": 3
+          }
+        ]
+      },
+      "fridge": {
+        "rolls": 1,
+        "entries": [
+          {
+            "item": "coffee",
+            "weight": 2
+          },
+          {
+            "item": null,
+            "weight": 5
+          },
+          {
+            "item": "cellar-note",
+            "weight": 1
+          }
+        ]
+      },
+      "medicine": {
+        "fixed": [
+          "painkillers"
+        ],
+        "rolls": 1,
+        "entries": [
+          {
+            "item": "bandage",
+            "weight": 3
+          },
+          {
+            "item": "first-aid",
+            "weight": 1
+          },
+          {
+            "item": null,
+            "weight": 2
+          }
+        ]
+      },
+      "toilet-tank": {
+        "rolls": 1,
+        "entries": [
+          {
+            "item": "cassette",
+            "weight": 2
+          },
+          {
+            "item": "fuse",
+            "weight": 1
+          },
+          {
+            "item": "reel",
+            "weight": 1
+          },
+          {
+            "item": null,
+            "weight": 2
+          }
+        ]
+      },
+      "dresser": {
+        "rolls": 2,
+        "entries": [
+          {
+            "item": "battery-pack",
+            "weight": 2
+          },
+          {
+            "item": "lighter",
+            "weight": 1
+          },
+          {
+            "item": "salt",
+            "weight": 2
+          },
+          {
+            "item": null,
+            "weight": 3
+          }
+        ]
+      },
+      "tv-cabinet": {
+        "fixed": [
+          "cassette"
+        ],
+        "rolls": 1,
+        "entries": [
+          {
+            "item": "battery-pack",
+            "weight": 1
+          },
+          {
+            "item": null,
+            "weight": 3
+          }
+        ]
+      },
+      "cellar-shelves": {
+        "fixed": [
+          "crowbar",
+          "fuse"
+        ],
+        "rolls": 1,
+        "entries": [
+          {
+            "item": "flare",
+            "weight": 2
+          },
+          {
+            "item": "salt",
+            "weight": 2
+          },
+          {
+            "item": null,
+            "weight": 1
+          }
+        ]
+      },
+      "the-body": {
+        "fixed": [
+          "house-key"
+        ],
+        "rolls": 1,
+        "entries": [
+          {
+            "item": "painkillers",
+            "weight": 1
+          },
+          {
+            "item": "lighter",
+            "weight": 1
+          },
+          {
+            "item": null,
+            "weight": 2
+          }
+        ]
+      },
+      "reception": {
+        "fixed": [
+          "knife",
+          "cassette"
+        ],
+        "rolls": 1,
+        "entries": [
+          {
+            "item": "battery-pack",
+            "weight": 2
+          },
+          {
+            "item": "bandage",
+            "weight": 2
+          },
+          {
+            "item": null,
+            "weight": 1
+          }
+        ]
+      },
+      "security-locker": {
+        "fixed": [
+          "crowbar"
+        ],
+        "rolls": 1,
+        "entries": [
+          {
+            "item": "flare",
+            "weight": 2
+          },
+          {
+            "item": "battery-pack",
+            "weight": 1
+          },
+          {
+            "item": null,
+            "weight": 1
+          }
+        ]
+      },
+      "filing-cabinet": {
+        "rolls": 2,
+        "entries": [
+          {
+            "item": "salt",
+            "weight": 2
+          },
+          {
+            "item": "bandage",
+            "weight": 2
+          },
+          {
+            "item": "painkillers",
+            "weight": 1
+          },
+          {
+            "item": null,
+            "weight": 2
+          }
+        ]
+      },
+      "briefcase": {
+        "fixed": [
+          "battery-pack"
+        ],
+        "rolls": 1,
+        "entries": [
+          {
+            "item": "lighter",
+            "weight": 1
+          },
+          {
+            "item": "flare",
+            "weight": 1
+          },
+          {
+            "item": null,
+            "weight": 1
+          }
+        ]
+      }
+    }
+  }
+}

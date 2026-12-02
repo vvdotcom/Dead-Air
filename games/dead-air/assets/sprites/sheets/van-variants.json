@@ -1,0 +1,12 @@
+{
+ "image": "van-variants.png",
+ "frameWidth": 320,
+ "frameHeight": 200,
+ "frames": 8,
+ "columns": 4,
+ "origin": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "palette": "dead-air-16"
+}

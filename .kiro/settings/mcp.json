@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "disabled": false,
+      "autoApprove": ["resolve-library-id", "get-library-docs"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--viewport-size", "1280,720"],
+      "disabled": false,
+      "autoApprove": []
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "disabled": false,
+      "autoApprove": []
+    },
+    "horror-kit": {
+      "command": "node",
+      "args": ["tools/horror-kit-mcp/dist/index.js", "--root", ".", "--game", "dead-air"],
+      "disabled": true,
+      "autoApprove": ["list_entities", "get_entity", "get_area", "find_asset", "list_anims", "get_palette", "get_gdd_section", "validate_data", "asset_gaps", "load_plan", "list_saves", "read_save"]
+    }
+  }
+}

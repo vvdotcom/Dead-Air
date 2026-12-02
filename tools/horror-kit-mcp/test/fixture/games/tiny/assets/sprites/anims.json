@@ -1,0 +1,6 @@
+{
+  "sheets": {
+    "shade": { "image": "shade.png", "frameWidth": 8, "frameHeight": 8, "frames": 2, "columns": 2, "origin": { "x": 0.5, "y": 1 } }
+  },
+  "anims": [{ "key": "shade-idle", "sheet": "shade", "frames": [0, 1], "frameRate": 4, "repeat": -1 }]
+}

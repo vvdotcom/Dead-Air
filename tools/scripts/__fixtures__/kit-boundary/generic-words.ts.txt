@@ -1,0 +1,5 @@
+// Generic words from action and item ids must pass.
+export const light = 1;
+export const film = true;
+export const salt = 2;
+export const parking = ['near', 'mid', 'far'];

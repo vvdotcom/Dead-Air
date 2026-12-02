@@ -1,0 +1,43 @@
+{
+ "name": "cctv-1987",
+ "description": "Security camera, 1987. Green phosphor, timestamp burn-in, red only for the REC light.",
+ "capture": "cctv",
+ "live": "monochrome-green",
+ "tape": "monochrome-green+dropouts",
+ "palette": {
+  "K": "#050a06",
+  "D1": "#08120a",
+  "D2": "#0d1c10",
+  "D3": "#132a17",
+  "D4": "#1d3d22",
+  "D5": "#2c5a31",
+  "T1": "#3f8045",
+  "T2": "#5ea862",
+  "C1": "#8fd18a",
+  "C2": "#c9f2bf",
+  "R0": "#3a0d0d",
+  "R1": "#7a1a1a",
+  "R2": "#d0312d",
+  "R3": "#ff5a4a",
+  "A0": "#3b5a1d",
+  "A1": "#9ccc4a"
+ },
+ "roles": {
+  "K": "void",
+  "D1": "night",
+  "D2": "ground",
+  "D3": "panel",
+  "D4": "rule",
+  "D5": "dust",
+  "T1": "tan",
+  "T2": "bone",
+  "C1": "cream (line work)",
+  "C2": "paper",
+  "R0": "dried",
+  "R1": "rust",
+  "R2": "blood (accent)",
+  "R3": "ember (accent hi)",
+  "A0": "umber",
+  "A1": "sodium"
+ }
+}

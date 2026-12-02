@@ -1,0 +1,144 @@
+{
+ "entity": "dark-gnome",
+ "canvas": [
+  256,
+  416
+ ],
+ "scale": 2,
+ "origin": [
+  0.5,
+  1.0
+ ],
+ "order": [
+  "legs",
+  "torso",
+  "arm_left",
+  "arm_right",
+  "head"
+ ],
+ "note": "per part: image (intact), wound (overlay at half HP or less), stump (replaces the part when destroyed), severed (drawn on the ground BEHIND the body layers at severed.at, relative to the origin, bottom-centre of the severed image)",
+ "parts": [
+  {
+   "id": "legs",
+   "image": "legs.png",
+   "rect": [
+    52,
+    320,
+    154,
+    70
+   ],
+   "wound": "wound_legs.png",
+   "stump": "stump_legs.png",
+   "joint": [
+    126,
+    352
+   ],
+   "severed": {
+    "image": "severed_legs.png",
+    "size": [
+     88,
+     134
+    ],
+    "at": [
+     -256,
+     0
+    ]
+   },
+   "dropWhenGone": 32
+  },
+  {
+   "id": "torso",
+   "image": "torso.png",
+   "rect": [
+    48,
+    202,
+    160,
+    182
+   ],
+   "wound": "wound_torso.png"
+  },
+  {
+   "id": "arm_left",
+   "image": "arm_left.png",
+   "rect": [
+    34,
+    204,
+    58,
+    136
+   ],
+   "wound": "wound_arm_left.png",
+   "stump": "stump_arm_left.png",
+   "joint": [
+    70,
+    232
+   ],
+   "severed": {
+    "image": "severed_arm_left.png",
+    "size": [
+     150,
+     72
+    ],
+    "at": [
+     -168,
+     0
+    ]
+   }
+  },
+  {
+   "id": "arm_right",
+   "image": "arm_right.png",
+   "rect": [
+    166,
+    204,
+    56,
+    136
+   ],
+   "wound": "wound_arm_right.png",
+   "stump": "stump_arm_right.png",
+   "joint": [
+    184,
+    234
+   ],
+   "severed": {
+    "image": "severed_arm_right.png",
+    "size": [
+     150,
+     70
+    ],
+    "at": [
+     168,
+     0
+    ]
+   }
+  },
+  {
+   "id": "head",
+   "image": "head.png",
+   "rect": [
+    60,
+    22,
+    136,
+    200
+   ],
+   "wound": "wound_head.png",
+   "stump": "stump_head.png",
+   "joint": [
+    124,
+    204
+   ],
+   "severed": {
+    "image": "severed_head.png",
+    "size": [
+     232,
+     152
+    ],
+    "at": [
+     240,
+     0
+    ]
+   }
+  }
+ ],
+ "size": 0.62,
+ "sizeNote": "How tall it stands in the fight picture against a person (1 = about 1.8 m; the picture's back wall is at 134 px a metre). Never more than fits."
+}

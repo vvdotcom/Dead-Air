@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/events.schema.json",
+  "title": "Horror Kit road events: cards with options, exact odds and outcomes",
+  "type": "object",
+  "required": ["roadEvents"],
+  "additionalProperties": false,
+  "properties": {
+    "roadEvents": { "type": "array", "items": { "$ref": "#/$defs/event" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "event": {
+      "type": "object",
+      "description": "Art and audio keys (card, sfx, sprite, anims ...) are allowed and not read by the kit.",
+      "required": ["id", "title", "text", "options"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "omen": { "$ref": "#/$defs/id" },
+        "options": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/option" } }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": ["label", "odds", "success"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string" },
+        "odds": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Shown to the player exactly as written." },
+        "requires": { "type": "string", "pattern": "^(rider:[a-z0-9-]+|item:[a-z0-9-]+|signal>=[0-9]+)$" },
+        "success": { "$ref": "#/$defs/outcome" },
+        "fail": { "$ref": "#/$defs/outcome" },
+        "riderReaction": {
+          "type": "object",
+          "propertyNames": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "additionalProperties": { "enum": ["leaves"] }
+        }
+      }
+    },
+    "outcome": {
+      "oneOf": [
+        { "$ref": "#/$defs/effects" },
+        { "type": "string", "pattern": "^(standoff:[a-z0-9-]+@[a-z0-9-]+|stranded)$" }
+      ]
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nerve": { "type": "number" },
+        "gas": { "type": "number" },
+        "static": { "type": "number" },
+        "conscience": { "type": "number" },
+        "cash": { "type": "number" },
+        "exposure": { "type": "number" },
+        "timeMinutes": { "type": "number" },
+        "footageMinutes": { "type": "integer", "minimum": 0 },
+        "tapeConfiscated": { "type": "integer", "minimum": 0 },
+        "priceMultiplierTonight": { "type": "number", "minimum": 0 },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "endings": [
+    {
+      "id": "prime-time",
+      "when": {
+        "rentPaid": true,
+        "staticAtLeast": 70
+      },
+      "title": "PRIME TIME",
+      "text": "You're the most famous stringer in the country. The National Eye runs your name. Then the broadcast cuts to footage of you, in your van, from the back seat.",
+      "card": "ending_prime_time.png"
+    },
+    {
+      "id": "stringer",
+      "when": {
+        "rentPaid": true,
+        "staticBelow": 70
+      },
+      "title": "STRINGER",
+      "text": "You made it. The last tape in your rack is labelled in handwriting that isn't yours.",
+      "card": "ending_stringer.png"
+    },
+    {
+      "id": "dead-air",
+      "when": {
+        "rentPaid": false,
+        "banishesAtLeast": 2
+      },
+      "title": "DEAD AIR",
+      "text": "You lost the van. The tapes are burned. It's quiet.",
+      "best": true,
+      "card": "ending_dead_air.png"
+    },
+    {
+      "id": "static",
+      "when": {
+        "staticAtLeast": 100
+      },
+      "title": "STATIC",
+      "text": "You play back a tape you never shot. It shows the inside of the van. You are not in it.",
+      "card": "ending_static.png"
+    },
+    {
+      "id": "ride-along",
+      "modifier": true,
+      "when": {
+        "riderStayedAllNights": true
+      },
+      "text": "Whoever stayed gets the last word.",
+      "card": "ending_ride_along.png"
+    },
+    {
+      "id": "evicted",
+      "fallback": true,
+      "when": {},
+      "title": "EVICTED",
+      "text": "The bank takes the van with the tapes still in the rack. The impound lot has one TV. At 2:14 every night it turns itself on."
+    }
+  ]
+}

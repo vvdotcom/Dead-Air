@@ -1,0 +1,138 @@
+{
+  "note": "Spec home-base (the human, 11 Nov 2026: a real house, two bedrooms, kitchen, living room, basement, backyard; expanded with money; kept across runs). DRAFT prices and effects. Prices in dollars. Where each room and upgrade is drawn: game.json homeView. The knock at the door (spec Req 7) is on hold (the human, 11 Nov 2026: \"hold off the static fight for now\"): no knock block, so nothing knocks.",
+  "rooms": [
+    {
+      "id": "living",
+      "name": "Living room",
+      "price": 0,
+      "text": "The TV, the tape shelf, the couch",
+      "upgrades": [
+        {
+          "id": "candles",
+          "name": "Prayer candles",
+          "price": 120,
+          "text": "-3 STATIC EVERY DUSK",
+          "effect": {
+            "staticAtDusk": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "price": 0,
+      "upgrades": [
+        {
+          "id": "coffee-maker",
+          "name": "Coffee maker",
+          "price": 60,
+          "text": "A COFFEE EVERY DUSK",
+          "effect": {
+            "giveAtDusk": {
+              "coffee": 1
+            }
+          }
+        },
+        {
+          "id": "first-aid-cabinet",
+          "name": "First-aid cabinet",
+          "price": 90,
+          "text": "A BANDAGE EVERY DUSK",
+          "effect": {
+            "giveAtDusk": {
+              "bandage": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bedroom",
+      "name": "Bedroom",
+      "price": 0,
+      "upgrades": [
+        {
+          "id": "blackout-curtains",
+          "name": "Blackout curtains",
+          "price": 80,
+          "text": "-2 STATIC EVERY DUSK",
+          "effect": {
+            "staticAtDusk": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "spare",
+      "name": "Spare bedroom",
+      "price": 300,
+      "text": "Full of the last tenant's boxes. A room for someone who stays",
+      "upgrades": [
+        {
+          "id": "tape-library",
+          "name": "Tape library",
+          "price": 150,
+          "text": "A BLANK CASSETTE EVERY DUSK",
+          "effect": {
+            "cassetteAtDusk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "basement",
+      "name": "Basement",
+      "price": 450,
+      "text": "Flooded. Pump it out",
+      "upgrades": [
+        {
+          "id": "battery-charger",
+          "name": "Battery charger",
+          "price": 120,
+          "text": "EVERY PACK FULL AT DUSK",
+          "effect": {
+            "chargePacks": true
+          }
+        },
+        {
+          "id": "workbench",
+          "name": "Workbench",
+          "price": 200,
+          "text": "VAN UPGRADES 25% OFF",
+          "effect": {
+            "upgradeDiscount": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "backyard",
+      "name": "Backyard",
+      "price": 250,
+      "text": "Overgrown, the gate padlocked",
+      "upgrades": [
+        {
+          "id": "floodlight",
+          "name": "Floodlight",
+          "price": 100,
+          "text": "NOTHING KNOCKS AT THE DOOR",
+          "effect": {
+            "ward": true
+          }
+        },
+        {
+          "id": "shed",
+          "name": "Garden shed",
+          "price": 150,
+          "text": "2 SALT EVERY DUSK",
+          "effect": {
+            "giveAtDusk": {
+              "salt": 2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

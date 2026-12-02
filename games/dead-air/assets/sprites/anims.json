@@ -1,0 +1,1128 @@
+{
+ "sheets": {
+  "player": {
+   "image": "player.png",
+   "frameWidth": 120,
+   "frameHeight": 160,
+   "frames": 35,
+   "columns": 8,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "hat-man": {
+   "image": "hat-man.png",
+   "frameWidth": 140,
+   "frameHeight": 240,
+   "frames": 12,
+   "columns": 8,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "hunger": {
+   "image": "hunger.png",
+   "frameWidth": 200,
+   "frameHeight": 300,
+   "frames": 6,
+   "columns": 6,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "pale-walker": {
+   "image": "pale-walker.png",
+   "frameWidth": 120,
+   "frameHeight": 300,
+   "frames": 8,
+   "columns": 8,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "dark-gnome": {
+   "image": "dark-gnome.png",
+   "frameWidth": 90,
+   "frameHeight": 160,
+   "frames": 8,
+   "columns": 8,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "hitchhiker": {
+   "image": "hitchhiker.png",
+   "frameWidth": 110,
+   "frameHeight": 150,
+   "frames": 6,
+   "columns": 6,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "scarecrow": {
+   "image": "scarecrow.png",
+   "frameWidth": 280,
+   "frameHeight": 240,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "crow": {
+   "image": "crow.png",
+   "frameWidth": 48,
+   "frameHeight": 40,
+   "frames": 5,
+   "columns": 5,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "congregation": {
+   "image": "congregation.png",
+   "frameWidth": 70,
+   "frameHeight": 110,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "mothman": {
+   "image": "mothman.png",
+   "frameWidth": 80,
+   "frameHeight": 90,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "van": {
+   "image": "van.png",
+   "frameWidth": 320,
+   "frameHeight": 170,
+   "frames": 6,
+   "columns": 6,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "fx-static": {
+   "image": "fx-static.png",
+   "frameWidth": 320,
+   "frameHeight": 180,
+   "frames": 8,
+   "columns": 8,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "fx-tracking": {
+   "image": "fx-tracking.png",
+   "frameWidth": 640,
+   "frameHeight": 24,
+   "frames": 6,
+   "columns": 6,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "hud-radar": {
+   "image": "hud-radar.png",
+   "frameWidth": 200,
+   "frameHeight": 200,
+   "frames": 12,
+   "columns": 8,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "hud-rec": {
+   "image": "hud-rec.png",
+   "frameWidth": 16,
+   "frameHeight": 16,
+   "frames": 2,
+   "columns": 2,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "props": {
+   "image": "props.png",
+   "frameWidth": 120,
+   "frameHeight": 160,
+   "frames": 11,
+   "columns": 8,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "portraits": {
+   "image": "portraits.png",
+   "frameWidth": 96,
+   "frameHeight": 112,
+   "frames": 12,
+   "columns": 2,
+   "origin": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "palette": "dead-air-16",
+   "index": {
+    "rosa-neutral": 0,
+    "rosa-upset": 1,
+    "del-neutral": 2,
+    "del-upset": 3,
+    "june-neutral": 4,
+    "june-upset": 5,
+    "vic-neutral": 6,
+    "vic-upset": 7,
+    "you-neutral": 8,
+    "you-upset": 9,
+    "della-neutral": 10,
+    "della-upset": 11
+   }
+  },
+  "van-variants": {
+   "image": "van-variants.png",
+   "frameWidth": 320,
+   "frameHeight": 200,
+   "frames": 8,
+   "columns": 4,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "deputy": {
+   "image": "deputy.png",
+   "frameWidth": 160,
+   "frameHeight": 220,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "standoff-crows": {
+   "image": "standoff-crows.png",
+   "frameWidth": 800,
+   "frameHeight": 500,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0,
+    "y": 0
+   },
+   "palette": "dead-air-16"
+  },
+  "standoff-stuffed": {
+   "image": "standoff-stuffed.png",
+   "frameWidth": 800,
+   "frameHeight": 500,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0,
+    "y": 0
+   },
+   "palette": "dead-air-16"
+  },
+  "standoff-congregation": {
+   "image": "standoff-congregation.png",
+   "frameWidth": 800,
+   "frameHeight": 500,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0,
+    "y": 0
+   },
+   "palette": "dead-air-16"
+  },
+  "cruiser": {
+   "image": "cruiser.png",
+   "frameWidth": 240,
+   "frameHeight": 110,
+   "frames": 2,
+   "columns": 2,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "standoff-dark-gnome": {
+   "image": "standoff-dark-gnome.png",
+   "frameWidth": 800,
+   "frameHeight": 500,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0,
+    "y": 0
+   },
+   "palette": "dead-air-16"
+  },
+  "standoff-dark-gnome-van": {
+   "image": "standoff-dark-gnome-van.png",
+   "frameWidth": 800,
+   "frameHeight": 500,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0,
+    "y": 0
+   },
+   "palette": "dead-air-16"
+  },
+  "standoff-hitchhiker": {
+   "image": "standoff-hitchhiker.png",
+   "frameWidth": 800,
+   "frameHeight": 500,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0,
+    "y": 0
+   },
+   "palette": "dead-air-16"
+  },
+  "della": {
+   "image": "della.png",
+   "frameWidth": 192,
+   "frameHeight": 320,
+   "frames": 6,
+   "columns": 6,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "della-small": {
+   "image": "della-small.png",
+   "frameWidth": 74,
+   "frameHeight": 124,
+   "frames": 6,
+   "columns": 6,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "night-guard": {
+   "image": "night-guard.png",
+   "frameWidth": 64,
+   "frameHeight": 132,
+   "frames": 12,
+   "columns": 12,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "the-temp": {
+   "image": "the-temp.png",
+   "frameWidth": 108,
+   "frameHeight": 112,
+   "frames": 10,
+   "columns": 10,
+   "origin": {
+    "x": 0.5,
+    "y": 0.9554
+   },
+   "palette": "dead-air-16"
+  },
+  "dial-tone": {
+   "image": "dial-tone.png",
+   "frameWidth": 64,
+   "frameHeight": 96,
+   "frames": 4,
+   "columns": 4,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  },
+  "hartman-seated": {
+   "image": "hartman-seated.png",
+   "frameWidth": 81,
+   "frameHeight": 111,
+   "frames": 10,
+   "columns": 10,
+   "origin": {
+    "x": 0.5,
+    "y": 1.0
+   },
+   "palette": "dead-air-16"
+  }
+ },
+ "anims": [
+  {
+   "key": "player-idle",
+   "sheet": "player",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "player-walk",
+   "sheet": "player",
+   "frames": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "frameRate": 10,
+   "repeat": -1
+  },
+  {
+   "key": "player-record",
+   "sheet": "player",
+   "frames": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "player-walk-record",
+   "sheet": "player",
+   "frames": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "player-turn",
+   "sheet": "player",
+   "frames": [
+    24,
+    25,
+    26
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "player-walk-record-back",
+   "sheet": "player",
+   "frames": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "hatman-idle",
+   "sheet": "hat-man",
+   "frames": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3
+   ],
+   "frameRate": 3,
+   "repeat": -1
+  },
+  {
+   "key": "hatman-vanish",
+   "sheet": "hat-man",
+   "frames": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "hatman-appear",
+   "sheet": "hat-man",
+   "frames": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "hunger-breathe",
+   "sheet": "hunger",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "frameRate": 6,
+   "repeat": -1
+  },
+  {
+   "key": "palewalker-walk",
+   "sheet": "pale-walker",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "frameRate": 6,
+   "repeat": -1
+  },
+  {
+   "key": "gnome-idle",
+   "sheet": "dark-gnome",
+   "frames": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameRate": 3,
+   "repeat": -1
+  },
+  {
+   "key": "gnome-knock",
+   "sheet": "dark-gnome",
+   "frames": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "hitchhiker-idle",
+   "sheet": "hitchhiker",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "frameRate": 6,
+   "repeat": -1
+  },
+  {
+   "key": "scarecrow-live",
+   "sheet": "scarecrow",
+   "frames": [
+    0,
+    1
+   ],
+   "frameRate": 2,
+   "repeat": -1
+  },
+  {
+   "key": "scarecrow-tape",
+   "sheet": "scarecrow",
+   "frames": [
+    2,
+    3
+   ],
+   "frameRate": 2,
+   "repeat": -1
+  },
+  {
+   "key": "crow-perch",
+   "sheet": "crow",
+   "frames": [
+    0,
+    1
+   ],
+   "frameRate": 2,
+   "repeat": -1
+  },
+  {
+   "key": "crow-fly",
+   "sheet": "crow",
+   "frames": [
+    2,
+    3,
+    4,
+    3
+   ],
+   "frameRate": 10,
+   "repeat": -1
+  },
+  {
+   "key": "kneeler-turn",
+   "sheet": "congregation",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 4,
+   "repeat": 0
+  },
+  {
+   "key": "kneeler-still",
+   "sheet": "congregation",
+   "frames": [
+    0
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "mothman-perch",
+   "sheet": "mothman",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 3,
+   "repeat": -1
+  },
+  {
+   "key": "van-drive",
+   "sheet": "van",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 10,
+   "repeat": -1
+  },
+  {
+   "key": "van-parked",
+   "sheet": "van",
+   "frames": [
+    4
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "rival-van",
+   "sheet": "van",
+   "frames": [
+    5
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "fx-static",
+   "sheet": "fx-static",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "frameRate": 24,
+   "repeat": -1
+  },
+  {
+   "key": "fx-tracking",
+   "sheet": "fx-tracking",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "frameRate": 18,
+   "repeat": -1
+  },
+  {
+   "key": "hud-radar-sweep",
+   "sheet": "hud-radar",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "hud-rec-blink",
+   "sheet": "hud-rec",
+   "frames": [
+    0,
+    1
+   ],
+   "frameRate": 2,
+   "repeat": -1
+  },
+  {
+   "key": "doorway-stairs-up",
+   "sheet": "props",
+   "frames": [
+    0
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "doorway-stairs-down",
+   "sheet": "props",
+   "frames": [
+    1
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "burn-barrel-fire",
+   "sheet": "props",
+   "frames": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "frameRate": 10,
+   "repeat": -1
+  },
+  {
+   "key": "bell-swing",
+   "sheet": "props",
+   "frames": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "item-reel",
+   "sheet": "props",
+   "frames": [
+    10
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "van-night-a",
+   "sheet": "van-variants",
+   "frames": [
+    0
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "van-night-b-frost",
+   "sheet": "van-variants",
+   "frames": [
+    1
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "van-night-c-dust",
+   "sheet": "van-variants",
+   "frames": [
+    2
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "van-roof-antenna",
+   "sheet": "van-variants",
+   "frames": [
+    3
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "van-mast",
+   "sheet": "van-variants",
+   "frames": [
+    4
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "van-inside",
+   "sheet": "van-variants",
+   "frames": [
+    5
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "van-night-b-antenna-lit",
+   "sheet": "van-variants",
+   "frames": [
+    6
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "van-night-c-antenna-lit",
+   "sheet": "van-variants",
+   "frames": [
+    7
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "standoff-dark-gnome",
+   "sheet": "standoff-dark-gnome",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 3,
+   "repeat": 0
+  },
+  {
+   "key": "standoff-dark-gnome-van",
+   "sheet": "standoff-dark-gnome-van",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 3,
+   "repeat": 0
+  },
+  {
+   "key": "standoff-hitchhiker",
+   "sheet": "standoff-hitchhiker",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 3,
+   "repeat": 0
+  },
+  {
+   "key": "standoff-stuffed",
+   "sheet": "standoff-stuffed",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 2,
+   "repeat": 0
+  },
+  {
+   "key": "standoff-crows",
+   "sheet": "standoff-crows",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 4,
+   "repeat": 0
+  },
+  {
+   "key": "standoff-congregation",
+   "sheet": "standoff-congregation",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 2,
+   "repeat": 0
+  },
+  {
+   "key": "deputy-sweep",
+   "sheet": "deputy",
+   "frames": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "deputy-talk",
+   "sheet": "deputy",
+   "frames": [
+    3,
+    1
+   ],
+   "frameRate": 3,
+   "repeat": -1
+  },
+  {
+   "key": "cruiser-lights",
+   "sheet": "cruiser",
+   "frames": [
+    0,
+    1
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "della-idle",
+   "sheet": "della",
+   "frames": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0,
+    1,
+    2,
+    1,
+    4,
+    0
+   ],
+   "frameRate": 3,
+   "repeat": -1
+  },
+  {
+   "key": "della-small-idle",
+   "sheet": "della-small",
+   "frames": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0,
+    1,
+    2,
+    1,
+    4,
+    0
+   ],
+   "frameRate": 3,
+   "repeat": -1
+  },
+  {
+   "key": "night-guard-idle",
+   "sheet": "night-guard",
+   "frames": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    3
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "night-guard-walk",
+   "sheet": "night-guard",
+   "frames": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "frameRate": 9,
+   "repeat": -1
+  },
+  {
+   "key": "the-temp-idle",
+   "sheet": "the-temp",
+   "frames": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "frameRate": 1,
+   "repeat": -1
+  },
+  {
+   "key": "dial-tone-idle",
+   "sheet": "dial-tone",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "frameRate": 10,
+   "repeat": -1
+  },
+  {
+   "key": "the-temp-wake",
+   "sheet": "the-temp",
+   "frames": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "frameRate": 7,
+   "repeat": 0
+  },
+  {
+   "key": "hartman-seated-idle",
+   "sheet": "hartman-seated",
+   "frames": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "frameRate": 3,
+   "repeat": -1
+  },
+  {
+   "key": "hartman-seated-wake",
+   "sheet": "hartman-seated",
+   "frames": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  }
+ ]
+}

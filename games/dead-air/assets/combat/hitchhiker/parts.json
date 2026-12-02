@@ -1,0 +1,83 @@
+{
+ "entity": "hitchhiker",
+ "canvas": [
+  256,
+  400
+ ],
+ "scale": 1,
+ "origin": [
+  0.5,
+  1.0
+ ],
+ "order": [
+  "legs",
+  "torso",
+  "arm_left",
+  "arm_right",
+  "head"
+ ],
+ "note": "Della possessed by Bathin (the human, 11 Nov 2026), PixelLab art at 1x snapped to the 20 colours. A destroyed part does not fall off: Bathin takes it (stump = the part turned to shadow); no severed pieces. wound = black veins at half HP.",
+ "parts": [
+  {
+   "id": "legs",
+   "image": "legs.png",
+   "rect": [
+    98,
+    318,
+    61,
+    60
+   ],
+   "wound": "wound_legs.png",
+   "stump": "stump_legs.png"
+  },
+  {
+   "id": "torso",
+   "image": "torso.png",
+   "rect": [
+    68,
+    115,
+    121,
+    206
+   ],
+   "wound": "wound_torso.png"
+  },
+  {
+   "id": "arm_left",
+   "image": "arm_left.png",
+   "rect": [
+    87,
+    146,
+    22,
+    109
+   ],
+   "wound": "wound_arm_left.png",
+   "stump": "stump_arm_left.png"
+  },
+  {
+   "id": "arm_right",
+   "image": "arm_right.png",
+   "rect": [
+    148,
+    146,
+    22,
+    109
+   ],
+   "wound": "wound_arm_right.png",
+   "stump": "stump_arm_right.png"
+  },
+  {
+   "id": "head",
+   "image": "head.png",
+   "rect": [
+    73,
+    58,
+    95,
+    85
+   ],
+   "wound": "wound_head.png",
+   "stump": "stump_head.png"
+  }
+ ],
+ "size": 0.93,
+ "sizeNote": "How tall it stands in the fight picture against a person (1 = about 1.8 m; the picture's back wall is at 134 px a metre). Never more than fits."
+}

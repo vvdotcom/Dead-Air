@@ -1,0 +1,12 @@
+{
+ "image": "dark-gnome.png",
+ "frameWidth": 90,
+ "frameHeight": 160,
+ "frames": 8,
+ "columns": 8,
+ "origin": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "palette": "dead-air-16"
+}

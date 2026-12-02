@@ -1,0 +1,91 @@
+{
+ "crt_monitor": {
+  "size": [
+   640,
+   450
+  ],
+  "screen": [
+   36,
+   32,
+   568,
+   349
+  ],
+  "labelPlate": [
+   498,
+   402,
+   100,
+   18
+  ]
+ },
+ "motel_tv": {
+  "size": [
+   700,
+   540
+  ],
+  "screen": [
+   46,
+   40,
+   608,
+   422
+  ]
+ },
+ "cassette_vhs": {
+  "size": [
+   180,
+   104
+  ],
+  "label": [
+   30,
+   6,
+   120,
+   39
+  ]
+ },
+ "cassette_vhsc": {
+  "size": [
+   120,
+   76
+  ],
+  "label": [
+   12,
+   6,
+   96,
+   28
+  ]
+ },
+ "vcr_player": {
+  "size": [
+   220,
+   72
+  ],
+  "counter": [
+   150,
+   14,
+   50,
+   16
+  ]
+ },
+ "vcr_recorder": {
+  "size": [
+   220,
+   72
+  ],
+  "counter": [
+   150,
+   14,
+   50,
+   16
+  ]
+ },
+ "jog_wheel": {
+  "size": [
+   150,
+   150
+  ],
+  "center": [
+   75,
+   75
+  ],
+  "note": "rotate the whole image; the dot shows the angle"
+ }
+}

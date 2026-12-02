@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "agent-writes",
+      "trigger": "PostToolUse",
+      "description": "Command hook (free). After Kiro writes a file with fs_write, fs_append or str_replace, run every check whose path rule matches that file (validate-data, palette-check, kit-boundary, test-related, save-format-guard). Logs each run to .kiro/hook-runs.jsonl; exits 1 with the problems on stderr when a check refuses.",
+      "matcher": "^(fs_write|fs_append|str_replace)$",
+      "action": {
+        "type": "command",
+        "command": "node tools/scripts/hook-run.ts agent-write",
+        "timeout": 120
+      }
+    }
+  ]
+}

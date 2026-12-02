@@ -1,0 +1,4 @@
+// A generic meter helper: no game content here.
+export function drain(meter: number, rate: number): number {
+  return Math.max(0, meter - rate);
+}

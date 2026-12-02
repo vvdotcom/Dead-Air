@@ -1,0 +1,426 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/entity.schema.json",
+  "title": "Horror Kit entity",
+  "type": "object",
+  "required": [
+    "entities"
+  ],
+  "properties": {
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "origin",
+          "sprite"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "main",
+              "lesser",
+              "omen"
+            ]
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 3,
+            "description": "Folklore credit. Required: no owned characters."
+          },
+          "sprite": {
+            "type": "string"
+          },
+          "figure": {
+            "description": "The visible box of the sprite from its feet, [left, top, width, height] in pixels (top is negative). Measured from the PNG, not the frame size.",
+            "type": "array",
+            "prefixItems": [
+              { "type": "integer" },
+              { "type": "integer", "maximum": 0 },
+              { "type": "integer", "minimum": 1 },
+              { "type": "integer", "minimum": 1 }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "anims": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "rule": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "moves-when-unobserved",
+                  "hunts-sound",
+                  "exist-only-in-frame",
+                  "moves-when-looked-back",
+                  "one-more-turns-per-look-away",
+                  "noise-multiplier",
+                  "omen",
+                  "fights-on-sight"
+                ]
+              }
+            }
+          },
+          "shot": {
+            "type": "object",
+            "required": [
+              "durationSeconds",
+              "qualityPerSecondFramed",
+              "atLens"
+            ],
+            "properties": {
+              "durationSeconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "qualityPerSecondFramed": {
+                "type": "number",
+                "minimum": 0
+              },
+              "atLens": {
+                "type": "string"
+              },
+              "banish": {
+                "type": "object",
+                "required": [
+                  "requiresChain",
+                  "action"
+                ],
+                "properties": {
+                  "requiresChain": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string"
+                  },
+                  "clip": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "static": {
+                    "type": "number"
+                  },
+                  "conscience": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "standoff": {
+            "type": "object",
+            "required": [
+              "hold",
+              "reach",
+              "short",
+              "want",
+              "intents"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "hold": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "reach": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "startReach": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Index into reach (0 = the farthest label) where the standoff starts."
+              },
+              "short": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The name in the standoff's round lines."
+              },
+              "shy": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "film": { "type": "boolean" },
+                  "light": { "type": "boolean" }
+                }
+              },
+              "lines": {
+                "type": "object",
+                "description": "Flavour text keyed by an intent id (shown with the intent) or an action id (shown when the action has no effect).",
+                "additionalProperties": { "type": "string" }
+              },
+              "lieWorksOnce": { "type": "boolean" },
+              "tapeTruth": { "type": "string" },
+              "note": { "type": "string" },
+              "want": {
+                "type": "object",
+                "required": [
+                  "text",
+                  "rightAnswer",
+                  "onGet"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "rightAnswer": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+(:[a-z0-9-]+)?$",
+                    "description": "<action id>:<line id>, item:<item id>, or an action id."
+                  },
+                  "onGet": {
+                    "enum": ["inside", "battery-zero", "names-a-call", "camera-dropped"]
+                  }
+                }
+              },
+              "intents": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "APPROACH",
+                    "ASK",
+                    "STARE",
+                    "MIMIC",
+                    "WAIT"
+                  ]
+                },
+                "minItems": 1
+              }
+            }
+          },
+          "standoffScene": { "$ref": "#/$defs/standoffScene" },
+          "standoffScenes": {
+            "type": "object",
+            "description": "Standoff pictures by where the standoff opens (e.g. van); the others use standoffScene.",
+            "propertyNames": { "pattern": "^[a-z0-9-]+$" },
+            "additionalProperties": { "$ref": "#/$defs/standoffScene" }
+          },
+          "combat": {
+            "description": "Spec combat B.6, B.7: how the horror fights (portrait, parts, deck, traits, start bands, backgrounds, cursed tape, possession).",
+            "type": "object",
+            "required": [
+              "portrait",
+              "parts",
+              "deck",
+              "saltWeak",
+              "start",
+              "backgrounds",
+              "cursedTape",
+              "possession"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "note": {
+                "type": "string"
+              },
+              "portrait": {
+                "type": "string"
+              },
+              "parts": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "deck": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "aimOnlyFilmed": {
+                "type": "boolean"
+              },
+              "advancesUnfilmed": {
+                "type": "boolean"
+              },
+              "saltWeak": {
+                "type": "boolean"
+              },
+              "lightHurts": {
+                "type": "boolean"
+              },
+              "litRoomMinus": {
+                "type": "number"
+              },
+              "start": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "backgrounds": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "cursedTape": {
+                "type": "string"
+              },
+              "host": {
+                "description": "A person the horror is inside: destroy any part and she is lost (ENRAGED: no capture, strikes x enrage.strike); CAPTURE at BROKEN with every part left frees her and `rider` joins.",
+                "type": "object",
+                "required": ["name", "rider", "enrage"],
+                "additionalProperties": false,
+                "properties": {
+                  "note": { "type": "string" },
+                  "name": { "type": "string" },
+                  "rider": { "type": "string" },
+                  "enrage": {
+                    "type": "object",
+                    "required": ["strike"],
+                    "additionalProperties": false,
+                    "properties": { "strike": { "type": "number", "minimum": 1 } }
+                  }
+                }
+              },
+              "tapeRule": {
+                "description": "What its tape lends you when you play it instead of selling it (the tape is used up): its rule, on the horrors you meet next, for `fights` fights; `eyes` is the theme colour of its eyes on the OSD.",
+                "type": "object",
+                "required": ["name", "text", "fights", "eyes"],
+                "additionalProperties": false,
+                "properties": {
+                  "note": { "type": "string" },
+                  "name": { "type": "string" },
+                  "text": { "type": "string" },
+                  "fights": { "type": "integer", "minimum": 1 },
+                  "eyes": { "type": "string" },
+                  "openBand": { "type": "integer", "minimum": 0, "maximum": 3 },
+                  "skipFirst": { "type": "integer", "minimum": 0 },
+                  "unseenDown": { "type": "boolean" },
+                  "freeLight": { "type": "boolean" }
+                }
+              },
+              "possession": {
+                "type": "object",
+                "required": [
+                  "powers",
+                  "weakness"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  },
+                  "powers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "weakness": {
+                    "type": "string"
+                  }
+                }
+              },
+              "lightShy": {
+                "type": "boolean"
+              }
+            }
+          },
+          "fieldGuide": {
+            "type": "object",
+            "required": [
+              "rule",
+              "answer",
+              "threat"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "main"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "shot",
+                "rule"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "lesser"
+                }
+              }
+            },
+            "then": {
+              "anyOf": [
+                {
+                  "required": [
+                    "standoff"
+                  ]
+                },
+                {
+                  "required": [
+                    "rule"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "standoffScene": {
+      "type": "object",
+      "description": "The standoff picture: a sheet of full-scene frames that advance one per round (origin 0,0), its first frame as a still, and the sound per round.",
+      "required": ["sheet", "image", "size", "sfx"],
+      "additionalProperties": false,
+      "properties": {
+        "sheet": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "image": { "type": "string", "pattern": "^[a-z0-9_-]+\\.png$" },
+        "size": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "advance": { "type": "string" },
+        "sfx": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

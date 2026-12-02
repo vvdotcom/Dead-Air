@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/night-stringer/save-state.schema.json",
+  "title": "NIGHT STRINGER save state (stateVersion 2)",
+  "description": "Spec save-load (home only): a tape is the kit's run state at the motel, at Dusk, plus the play time. Version 1 (save-state.v1.schema.json, the planning shape) is migrated by src/save/migrations.ts. The run is the kit's RunState (packages/horror-kit/src/run/state.ts); its top-level keys are closed so a changed shape needs a new state version.",
+  "type": "object",
+  "required": ["format", "run", "playSeconds"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "night-stringer-run" },
+    "playSeconds": { "type": "number", "minimum": 0 },
+    "run": {
+      "type": "object",
+      "required": ["format", "seed", "rngState", "night", "phase", "clockSec", "meters", "packs", "activePack", "cassettes", "activeCassette", "inventory", "bag", "stash", "upgrades", "upgradesBoughtTonight", "rider", "riderHistory", "ridersLeft", "areas", "call", "parking", "location", "chainComplete", "drive", "pendingStandoff", "lesser", "fight", "possessions", "exorcised", "body", "lastFight", "flags", "priceMultiplierTonight", "clips", "tape", "nextClipNo", "nextCassetteNo", "tonight", "history", "banishes", "rentPaid", "ending", "halt", "recRefused", "explore"],
+      "additionalProperties": false,
+      "properties": {
+        "format": { "const": 1 },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "rngState": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "night": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "phase": { "const": "dusk" },
+        "clockSec": { "type": "null" },
+        "meters": {
+          "type": "object",
+          "required": ["nerve", "gas", "static", "conscience", "cash", "noise", "power"],
+          "additionalProperties": false,
+          "properties": {
+            "nerve": { "type": "number" },
+            "gas": { "type": "number", "minimum": 0 },
+            "static": { "type": "number" },
+            "conscience": { "type": "number" },
+            "cash": { "type": "integer" },
+            "noise": { "type": "number" },
+            "power": { "type": "number" }
+          }
+        },
+        "packs": { "type": "array", "items": { "type": "number", "minimum": 0 } },
+        "activePack": { "type": ["integer", "null"] },
+        "cassettes": {
+          "type": "array",
+          "items": { "type": "object", "required": ["id", "minutesLeft"], "additionalProperties": false, "properties": { "id": { "type": "string" }, "minutesLeft": { "type": "number", "minimum": 0 } } }
+        },
+        "activeCassette": { "type": ["string", "null"] },
+        "inventory": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "bag": { "type": "array", "items": { "$ref": "#/$defs/stowed" } },
+        "stash": { "type": "array", "items": { "$ref": "#/$defs/stowed" } },
+        "upgrades": { "type": "array", "items": { "type": "string" } },
+        "upgradesBoughtTonight": { "type": "integer", "minimum": 0 },
+        "rider": { "type": ["object", "null"] },
+        "riderHistory": { "type": "array", "items": { "type": ["string", "null"] } },
+        "ridersLeft": { "type": "array", "items": { "type": "string" } },
+        "recruited": { "type": "array", "items": { "type": "string" } },
+        "home": { "type": "object", "description": "The house or the lab (kit home): kept across runs." },
+        "tapesSold": { "type": "array", "items": { "type": "string" }, "description": "Horrors whose cursed tape was sold: their floors go quiet." },
+        "tapesPlayed": { "type": "array", "items": { "type": "string" }, "description": "Horrors whose cursed tape was played (used up)." },
+        "borrowed": { "type": ["object", "null"], "description": "A played tape's rule on the next fights." },
+        "areas": { "type": "object", "additionalProperties": { "enum": ["open", "done", "lost"] } },
+        "call": { "type": "null" },
+        "parking": { "type": "null" },
+        "location": { "type": "object", "required": ["kind", "spot"], "additionalProperties": false, "properties": { "kind": { "const": "motel" }, "spot": { "type": "null" } } },
+        "chainComplete": { "type": "boolean" },
+        "drive": { "type": "null" },
+        "pendingStandoff": { "type": "null" },
+        "lesser": { "type": "object" },
+        "fight": { "type": "null" },
+        "possessions": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "exorcised": { "type": "array", "items": { "type": "string" } },
+        "body": { "type": ["object", "null"] },
+        "lastFight": { "type": ["object", "null"] },
+        "flags": { "type": "object", "required": ["omen", "stronger", "following", "inside"], "properties": { "omen": { "type": ["string", "null"] }, "stronger": { "type": "array" }, "following": { "type": "array" }, "inside": { "type": "array" } } },
+        "priceMultiplierTonight": { "type": "number", "minimum": 0 },
+        "clips": { "type": "array" },
+        "tape": { "type": "object" },
+        "nextClipNo": { "type": "integer", "minimum": 1 },
+        "nextCassetteNo": { "type": "integer", "minimum": 1 },
+        "tonight": { "type": "object", "required": ["sold", "lost"], "properties": { "sold": { "type": "array" }, "lost": { "type": "array" } } },
+        "history": { "type": "array" },
+        "banishes": { "type": "integer", "minimum": 0 },
+        "rentPaid": { "type": ["boolean", "null"] },
+        "ending": { "type": "null" },
+        "halt": { "type": "null" },
+        "recRefused": {},
+        "explore": { "type": "object" }
+      }
+    }
+  },
+  "$defs": {
+    "stowed": {
+      "type": "object",
+      "required": ["item", "c", "x", "y", "rot"],
+      "additionalProperties": false,
+      "properties": { "item": { "type": "string" }, "c": { "type": "string" }, "x": { "type": "integer", "minimum": 0 }, "y": { "type": "integer", "minimum": 0 }, "rot": { "type": "boolean" } }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/items.schema.json",
+  "title": "Horror Kit items and the inventory grid",
+  "type": "object",
+  "required": ["items", "grid"],
+  "additionalProperties": false,
+  "properties": {
+    "items": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+    "bag": {
+      "type": "object",
+      "description": "Spec inventory-loot: the containers on the player (grids; a hand holds any one item; a small container takes 1x1 items only), the order arriving items are placed in, the carry limits and the van stash.",
+      "required": ["containers", "fill", "carry", "van"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "containers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "cols", "rows"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "label": { "type": "string" },
+              "cols": { "type": "integer", "minimum": 1 },
+              "rows": { "type": "integer", "minimum": 1 },
+              "hand": { "type": "boolean" },
+              "small": { "type": "boolean" },
+              "camera": { "type": "boolean", "description": "The camera slot: the cassette in the camcorder (the run's active cassette); a blank moved in is loaded." },
+              "quick": { "type": "boolean", "description": "Reachable in a fight without opening the bag (the belt); the hands always are." }
+            }
+          }
+        },
+        "fill": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+        "carry": {
+          "type": "object",
+          "required": ["limit", "max", "slowFactor"],
+          "additionalProperties": false,
+          "properties": { "limit": { "type": "number", "minimum": 0 }, "max": { "type": "number", "minimum": 0 }, "slowFactor": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 } }
+        },
+        "van": {
+          "type": "object",
+          "required": ["label", "cols", "rows"],
+          "additionalProperties": false,
+          "properties": { "label": { "type": "string" }, "cols": { "type": "integer", "minimum": 1 }, "rows": { "type": "integer", "minimum": 1 } }
+        }
+      }
+    },
+    "loot": {
+      "type": "object",
+      "description": "Spec inventory-loot: loot tables. fixed always drops; rolls picks that many entries by weight (item null: nothing).",
+      "required": ["tables"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "tables": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["rolls", "entries"],
+            "additionalProperties": false,
+            "properties": {
+              "fixed": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+              "rolls": { "type": "integer", "minimum": 0 },
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["item", "weight"],
+                  "additionalProperties": false,
+                  "properties": { "item": { "type": ["string", "null"], "pattern": "^[a-z0-9-]+$" }, "weight": { "type": "integer", "minimum": 1 } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "required": ["columns", "rows", "cell", "origin", "background"],
+      "additionalProperties": false,
+      "properties": {
+        "columns": { "type": "integer", "minimum": 1 },
+        "rows": { "type": "integer", "minimum": 1 },
+        "cell": { "type": "integer", "minimum": 1 },
+        "origin": { "$ref": "#/$defs/pair" },
+        "background": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "pair": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }], "minItems": 2, "maxItems": 2 },
+    "size": {
+      "type": "array",
+      "prefixItems": [{ "type": "integer", "minimum": 1 }, { "type": "integer", "minimum": 1 }],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "item": {
+      "type": "object",
+      "description": "Game-specific keys (for an area-only use) are allowed and not read by the kit.",
+      "required": ["id", "name", "slots", "icon"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "slots": { "$ref": "#/$defs/size" },
+        "icon": { "type": "string" },
+        "price": { "type": "number", "minimum": 0 },
+        "use": {
+          "oneOf": [
+            { "type": "object", "additionalProperties": { "type": ["number", "boolean"] } },
+            { "type": "string" }
+          ]
+        },
+        "standoff": {
+          "type": "object",
+          "description": "What the item does when played in a standoff (spec standoff): holdAll and reach change Hold and Reach; answers names the entity whose want it is, with holdIfRightAnswer; lure has no rule yet.",
+          "additionalProperties": false,
+          "properties": {
+            "holdAll": { "type": "integer" },
+            "reach": { "type": "integer" },
+            "lure": { "type": "boolean" },
+            "answers": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+            "holdIfRightAnswer": { "type": "integer" }
+          }
+        },
+        "fixed": { "type": "boolean" },
+        "weapon": {
+          "description": "Spec combat B.3, B.5: the item as a weapon (hit %, damage, reach bands [from, to], two-handed, thrown, multipliers).",
+          "type": "object",
+          "required": [
+            "hit",
+            "damage",
+            "reach"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "hit": {
+              "type": "number"
+            },
+            "damage": {
+              "type": "number"
+            },
+            "reach": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "thrown": {
+              "type": "boolean"
+            },
+            "lightShy": {
+              "type": "number"
+            },
+            "salt": {
+              "type": "number"
+            },
+            "damageTwoHanded": {
+              "type": "number"
+            },
+            "twoHanded": {
+              "type": "boolean"
+            },
+            "bleed": {
+              "type": "number"
+            }
+          }
+        },
+        "image": { "type": "string" },
+        "weight": { "type": "number", "minimum": 0, "description": "kg (spec inventory-loot): counts toward the carry limit." }
+      }
+    }
+  }
+}

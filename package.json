@@ -1,0 +1,41 @@
+{
+  "name": "dead-air-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "vite --config games/dead-air/vite.config.ts",
+    "test": "vitest --run",
+    "test:related": "node tools/scripts/test-related.ts",
+    "check:kit-boundary": "node tools/scripts/check-kit-boundary.ts",
+    "validate:data": "node tools/scripts/validate-data.ts",
+    "test:ui": "playwright test --config games/dead-air/playtest/playwright.config.ts",
+    "typecheck": "tsc -p packages/horror-kit && tsc -p packages/horror-kit/tsconfig.test.json && tsc -p games/dead-air && tsc -p games/dead-air/tsconfig.test.json && tsc -p games/dead-air/playtest/tsconfig.e2e.json && tsc -p games/dead-air/test/tsconfig.e2e.json && tsc -p tools/scripts && tsc -p tools/horror-kit-mcp && tsc -p apps/desktop",
+    "test:smoke": "playwright test --config games/dead-air/test/playwright.config.ts",
+    "check:palette": "node tools/scripts/check-palette.ts",
+    "check:dither": "node tools/scripts/check-dither.ts",
+    "build:web": "pnpm validate:data && vite build --config games/dead-air/vite.config.ts && node tools/scripts/check-dist.ts",
+    "test:smoke:dist": "pnpm build:web && playwright test --config games/dead-air/test/playwright.dist.config.ts",
+    "test:save": "vitest --run packages/horror-kit/src/save games/dead-air/test/save.test.ts apps/desktop/test",
+    "test:perf": "node tools/scripts/stub.ts test:perf 15b",
+    "test:desktop": "node tools/scripts/stub.ts test:desktop 0c",
+    "build:desktop": "node tools/scripts/stub.ts build:desktop 0c",
+    "dist:win": "node tools/scripts/stub.ts dist:win 0c",
+    "dist:mac": "node tools/scripts/stub.ts dist:mac 18",
+    "dist:linux": "node tools/scripts/stub.ts dist:linux 18",
+    "build:mcp": "tsc -p tools/horror-kit-mcp"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/node": "22.20.5",
+    "@types/pngjs": "6.0.5",
+    "fast-check": "4.10.2",
+    "pngjs": "7.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.7",
+    "vitest": "5.1.0"
+  }
+}

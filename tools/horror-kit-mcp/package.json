@@ -1,0 +1,17 @@
+{
+  "name": "horror-kit-mcp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Read-only MCP server that answers questions about a Horror Kit game's data and assets.",
+  "type": "module",
+  "bin": {
+    "horror-kit-mcp": "src/index.ts"
+  },
+  "scripts": {
+    "start": "node src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}

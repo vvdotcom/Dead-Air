@@ -1,0 +1,23 @@
+{
+  "areas": [
+    {
+      "id": "house",
+      "name": "The House",
+      "background": { "live": "bg_room.png", "tape": "bg_room_tape.png" },
+      "ambience": "amb_room",
+      "main": "shade",
+      "lesser": ["moth"],
+      "chain": "house-chain",
+      "rooms": [
+        { "id": "hall", "rect": [0, 0, 100, 100] },
+        { "id": "cellar", "rect": [100, 0, 100, 100] }
+      ],
+      "interactables": [{ "id": "box", "room": "cellar", "step": "house-1" }],
+      "placements": [{ "entity": "shade", "room": "cellar", "x": 40 }],
+      "signal": [
+        { "where": "porch", "rect": [0, 0, 10, 10], "bars": 1 },
+        { "where": "stairs", "room": "cellar", "rect": [100, 0, 10, 10], "bars": 0 }
+      ]
+    }
+  ]
+}

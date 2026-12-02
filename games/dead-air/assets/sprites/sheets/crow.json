@@ -1,0 +1,12 @@
+{
+ "image": "crow.png",
+ "frameWidth": 48,
+ "frameHeight": 40,
+ "frames": 5,
+ "columns": 5,
+ "origin": {
+  "x": 0.5,
+  "y": 1.0
+ },
+ "palette": "dead-air-16"
+}

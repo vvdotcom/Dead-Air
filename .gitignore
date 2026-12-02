@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+# Playwright MCP screenshots and logs (Kiro's visual checks)
+.playwright-mcp/
+.vitest/
+.DS_Store
+# playtest screenshots are written by `pnpm test:ui`; keep only the README
+games/dead-air/playtest/screenshots/*
+!games/dead-air/playtest/screenshots/README.md
+# smoke test screenshots are written by `pnpm test:smoke`; keep only the README
+games/dead-air/test/screenshots/*
+!games/dead-air/test/screenshots/README.md
+# never ignore .kiro: the judges must see it

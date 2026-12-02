@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "review-new-horror",
+      "description": "Agent action (spends credits; off until the 4,000 credits arrive). When entities.json is saved by the agent, check every entity against ip-guardrails.md and the schema, and make sure the field guide entry and origin credit exist.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])games[\\\\/][^\\\\/]+[\\\\/]data[\\\\/]entities\\.json$",
+      "action": {
+        "type": "agent",
+        "prompt": "entities.json changed. For each entity: check it against .kiro/steering/ip-guardrails.md (no owned characters, origin credit present, the Hunger is never called a wendigo), check it validates against packages/horror-kit/schemas/entity.schema.json, and check its sprite key exists in assets/sprites/anims.json. Report problems in a short table. Fix only missing credits or field guide text; ask before changing anything else."
+      },
+      "enabled": false
+    }
+  ]
+}

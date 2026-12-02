@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/area.schema.json",
+  "title": "Horror Kit area",
+  "type": "object",
+  "required": ["areas"],
+  "properties": {
+    "areas": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/area" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "pngFile": { "type": "string", "pattern": "^[a-z0-9_-]+\\.png$" },
+    "facing": { "enum": ["left", "right"] },
+    "room": {
+      "type": "object",
+      "description": "A room of an area: a rect on its screen and the floor line (feet y). Rooms without a rect name their walk span; rooms with neither are not walkable yet.",
+      "required": ["id", "exits"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "rect": {
+          "type": ["array", "null"],
+          "items": { "type": "integer" },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "floor": { "type": "integer", "minimum": 0 },
+        "walk": { "type": "array", "prefixItems": [{ "type": "integer" }, { "type": "integer" }], "minItems": 2, "maxItems": 2 },
+        "background": {
+          "oneOf": [
+            { "$ref": "#/$defs/pngFile" },
+            {
+              "type": "object",
+              "required": ["live"],
+              "additionalProperties": false,
+              "properties": { "live": { "$ref": "#/$defs/pngFile" }, "tape": { "$ref": "#/$defs/pngFile" } }
+            }
+          ]
+        },
+        "ambience": { "type": "string" },
+        "end": {
+          "type": "object",
+          "description": "A dark end of the room (spec farmhouse-v2, the tunnel): from x to the screen edge, and the eyes in the tape art [x0, x1, y], for combat to place the main horror.",
+          "required": ["from"],
+          "additionalProperties": false,
+          "properties": {
+            "from": { "type": "integer", "minimum": 0 },
+            "eyes": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0 } },
+            "note": { "type": "string" }
+          }
+        },
+        "exits": { "type": "array", "items": { "$ref": "#/$defs/exit" } }
+      }
+    },
+    "exit": {
+      "type": "object",
+      "description": "No kind: a passage to a room on the same screen, walked through. stairs / ladder / door: taken with a key at x, arriving at landing. van: the way to the van (no target room).",
+      "additionalProperties": false,
+      "properties": {
+        "to": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["stairs", "ladder", "door", "van"] },
+        "x": { "type": "integer", "minimum": 0 },
+        "landing": { "type": "integer", "minimum": 0 },
+        "prop": { "$ref": "#/$defs/id", "description": "Animation key drawn at x on the room's floor." },
+        "requires": { "$ref": "#/$defs/id", "description": "Unlock id the run needs before the exit opens." },
+        "key": { "$ref": "#/$defs/id", "description": "Item (items.json) that unlocks `requires` at the exit (spec farmhouse-v2): the exit shows a locked prompt until then." },
+        "label": { "type": "string", "pattern": "^[a-zA-Z0-9]+$", "description": "explore.labels key of the prompt instead of the kind's (spec farmhouse-v2)." },
+        "note": { "type": "string" }
+      },
+      "if": { "type": "object", "required": ["kind"], "properties": { "kind": { "const": "van" } } },
+      "then": { "required": ["x"], "not": { "required": ["to"] } },
+      "else": { "required": ["to"] }
+    },
+    "lightPool": {
+      "type": "object",
+      "description": "Same shape as game.schema.json lightPool: a hard-edged light pool in background pixels.",
+      "required": ["ramp"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "type": "string" },
+        "ramp": { "enum": ["LIGHT", "DARK", "HEAD", "SODIUM", "RED"] },
+        "strip": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "circle": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer" } },
+        "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "integer" } },
+        "cone": {
+          "type": "object",
+          "required": ["x", "y", "angleDeg", "halfAngleDeg", "length"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "integer" },
+            "y": { "type": "integer" },
+            "angleDeg": { "type": "number" },
+            "halfAngleDeg": { "type": "number", "exclusiveMinimum": 0, "maximum": 180 },
+            "length": { "type": "integer", "minimum": 1 }
+          }
+        }
+      },
+      "oneOf": [{ "required": ["circle"] }, { "required": ["rect"] }, { "required": ["cone"] }]
+    },
+    "area": {
+      "type": "object",
+      "description": "An area you are called to (has `call`), or a road entry (has `eventsPerDrive`). Art keys are allowed.",
+      "required": ["id", "name", "background"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "background": {
+          "type": "object",
+          "required": ["live"],
+          "properties": {
+            "live": {},
+            "tape": { "type": "string" }
+          }
+        },
+        "call": {
+          "type": "object",
+          "required": ["code", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "code": { "type": "string" },
+            "text": { "type": "string" }
+          }
+        },
+        "main": { "$ref": "#/$defs/id" },
+        "lesser": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "omen": { "$ref": "#/$defs/id" },
+        "chain": { "type": "string" },
+        "parking": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "walkSeconds", "vanVisits", "spotlight"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "walkSeconds": { "type": "integer", "minimum": 0, "description": "Real seconds of walking (one time step each)." },
+              "vanVisits": { "type": ["string", "null"] },
+              "spotlight": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "drive": {
+          "type": "object",
+          "description": "One way from the motel: game minutes and miles.",
+          "required": ["minutes", "miles"],
+          "additionalProperties": false,
+          "properties": {
+            "minutes": { "type": "number", "minimum": 0 },
+            "miles": { "type": "number", "minimum": 0 }
+          }
+        },
+        "signal": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["where", "bars"],
+            "properties": {
+              "where": { "type": "string" },
+              "bars": { "type": "integer", "minimum": 0 },
+              "walkSeconds": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "eventsPerDrive": { "type": "integer", "minimum": 0 },
+        "interactables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "room": { "$ref": "#/$defs/id" },
+              "live": {},
+              "tape": {},
+              "step": { "type": "string" },
+              "rect": {
+                "type": ["array", "null"],
+                "items": { "type": "number" },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "circle": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "pickup": { "$ref": "#/$defs/id", "description": "Item id (items.json) added to the inventory when taken." },
+              "standoff": { "$ref": "#/$defs/id", "description": "A lesser horror (entities.json) met at this interactable." },
+              "light": { "$ref": "#/$defs/id", "description": "A switch: the room whose light it toggles (spec farmhouse-v2)." },
+              "inspectText": {
+                "type": "object",
+                "description": "A text close-up per view instead of an image (spec farmhouse-v2 D9, the body).",
+                "additionalProperties": false,
+                "properties": { "live": { "type": "string" }, "tape": { "type": "string" } }
+              },
+              "hide": { "const": true, "description": "A hide spot: hold E to hide (spec farmhouse-v2 Req 9)." },
+              "search": {
+                "type": "object",
+                "description": "A container to search (spec inventory-loot): game minutes, Noise, its loot table (items.json loot.tables), its grid [cols, rows], Nerve lost the first time.",
+                "required": ["minutes", "noise", "table", "grid"],
+                "additionalProperties": false,
+                "properties": {
+                  "minutes": { "type": "number", "minimum": 0 },
+                  "noise": { "type": "integer", "minimum": 0 },
+                  "table": { "$ref": "#/$defs/id" },
+                  "grid": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 },
+                  "nerve": { "type": "integer", "minimum": 0 },
+                  "note": { "type": "string" }
+                }
+              },
+              "sfx": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Played when the hotspot is used (audio.json key)." },
+              "knock": {
+                "type": "object",
+                "description": "The standoff's cue (spec standoff): entering the interactable's room from any room but `outside` plays `sfx` and shows `caption`, and arms the interactable.",
+                "required": ["outside", "sfx", "caption"],
+                "additionalProperties": false,
+                "properties": {
+                  "outside": { "$ref": "#/$defs/id" },
+                  "sfx": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+                  "caption": { "type": "string" },
+                  "note": { "type": "string" }
+                }
+              },
+              "inspect": {
+                "type": "object",
+                "description": "Close-up images (assets/inspect) for each view.",
+                "additionalProperties": false,
+                "properties": {
+                  "live": { "$ref": "#/$defs/pngFile" },
+                  "tape": { "$ref": "#/$defs/pngFile" }
+                }
+              }
+            }
+          }
+        },
+        "rooms": { "type": "array", "items": { "$ref": "#/$defs/room" } },
+        "entry": {
+          "type": "object",
+          "description": "Where the player stands when the area starts (exploration).",
+          "required": ["room", "x", "facing"],
+          "additionalProperties": false,
+          "properties": {
+            "room": { "$ref": "#/$defs/id" },
+            "x": { "type": "integer", "minimum": 0 },
+            "facing": { "$ref": "#/$defs/facing" },
+            "note": { "type": "string" }
+          }
+        },
+        "placements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "An entity standing in a room. live: its live state (null = not seen live); on tape it is present and faces the lens.",
+            "required": ["entity", "room", "x", "facing", "live"],
+            "additionalProperties": false,
+            "properties": {
+              "entity": { "$ref": "#/$defs/id" },
+              "room": { "$ref": "#/$defs/id" },
+              "x": { "type": "integer", "minimum": 0 },
+              "facing": { "$ref": "#/$defs/facing" },
+              "live": { "type": ["object", "null"] },
+              "look": {
+                "type": "object",
+                "description": "How it looks in this room when that is not the entity's own sprite: a sheet and its idle animation.",
+                "required": ["sprite", "idle"],
+                "additionalProperties": false,
+                "properties": { "sprite": { "type": "string" }, "idle": { "type": "string" }, "wake": { "type": "string", "description": "Played once before its fight opens." } }
+              },
+              "fight": {
+                "type": "object",
+                "description": "Spec tower: a horror that fights when the player comes within reach px: walking into reach opens a fight with it in this room (where = the room id), once per approach, until it is gone.",
+                "required": ["reach"],
+                "additionalProperties": false,
+                "properties": {
+                  "reach": { "type": "integer", "minimum": 1 },
+                  "where": { "$ref": "#/$defs/id", "description": "The fight's place (the horror's combat.start key) when it is not the room id." },
+                  "on": { "enum": ["reach", "interact", "wake"], "description": "What opens the fight inside reach: reach (default) = walking in; interact = the player's interact key (prompt names it); wake = it plays its wake animation first, then the fight." },
+                  "prompt": { "type": "string", "description": "The prompt shown inside reach when on = interact." },
+                  "note": { "type": "string" }
+                }
+              },
+              "patrol": {
+                "type": "object",
+                "description": "Spec tower: it walks its room between span[0] and span[1] at speed px a second (0 = it never walks), turns toward the player when it notices them, and when the lights cut out it is lunge px nearer when they come back.",
+                "required": ["span", "speed"],
+                "additionalProperties": false,
+                "properties": {
+                  "span": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+                  "speed": { "type": "number", "minimum": 0 },
+                  "lunge": { "type": "integer", "minimum": 0 }
+                }
+              },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "lights": { "type": "array", "items": { "$ref": "#/$defs/lightPool" } },
+        "litOnly": {
+          "type": "array",
+          "description": "Lit-only patches (spec farmhouse-v2): inside rect (background pixels of the room's screen), the palette colours listed are drawn only where light falls; elsewhere as hidden. Live view only.",
+          "items": {
+            "type": "object",
+            "required": ["room", "rect", "colours", "hidden"],
+            "additionalProperties": false,
+            "properties": {
+              "room": { "$ref": "#/$defs/id" },
+              "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "integer", "minimum": 0 } },
+              "colours": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*$" } },
+              "hidden": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*$" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "sfx": {
+          "type": "object",
+          "description": "The area's sound keys by role (audio.json keys), loaded with the area.",
+          "additionalProperties": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        },
+        "power": {
+          "type": "object",
+          "description": "House power (spec farmhouse-v2): the panel interactable with its fuse slots and breaker, the house power at park, the drain per lit room per step, and the look of a lit room's pool (its room rect).",
+          "required": ["panel", "fuse", "start", "drainPerLitRoomPerSecond", "roomLight"],
+          "additionalProperties": false,
+          "properties": {
+            "panel": { "$ref": "#/$defs/id" },
+            "fuse": {
+              "type": "object",
+              "required": ["item", "slots", "blown"],
+              "additionalProperties": false,
+              "properties": {
+                "item": { "$ref": "#/$defs/id" },
+                "slots": { "type": "integer", "minimum": 1 },
+                "blown": { "type": "integer", "minimum": 1 }
+              }
+            },
+            "start": { "type": "number", "minimum": 0 },
+            "drainPerLitRoomPerSecond": { "type": "number", "minimum": 0 },
+            "roomLight": {
+              "type": "object",
+              "required": ["ramp", "strip"],
+              "additionalProperties": false,
+              "properties": {
+                "ramp": { "enum": ["LIGHT", "DARK", "HEAD", "SODIUM", "RED"] },
+                "strip": { "type": "integer", "minimum": 0, "maximum": 4 }
+              }
+            },
+            "note": { "type": "string" }
+          }
+        }
+      },
+      "if": { "type": "object", "required": ["call"] },
+      "then": { "type": "object", "required": ["main", "parking", "drive", "signal"] }
+    }
+  }
+}

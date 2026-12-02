@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/upgrades.schema.json",
+  "title": "Horror Kit upgrades: one bought per dusk, kept for the run",
+  "type": "object",
+  "required": ["perDusk", "upgrades"],
+  "additionalProperties": false,
+  "properties": {
+    "perDusk": { "type": "integer", "minimum": 0 },
+    "upgrades": { "type": "array", "items": { "$ref": "#/$defs/upgrade" } }
+  },
+  "$defs": {
+    "upgrade": {
+      "type": "object",
+      "description": "Art keys (image, vanAnim, hangsAt ...) are allowed and not read by the kit.",
+      "required": ["id", "name", "slot", "price", "effect"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "slot": { "enum": ["back", "roof", "dash"] },
+        "size": {
+          "type": "array",
+          "prefixItems": [{ "type": "integer", "minimum": 1 }, { "type": "integer", "minimum": 1 }],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "price": { "type": "number", "minimum": 0 },
+        "effect": {
+          "type": "object",
+          "description": "Keys the kit reads are typed here; other keys are game-specific and only shown.",
+          "properties": {
+            "signalAtVan": { "type": "integer", "minimum": 0 },
+            "disablesTrimAndBurn": { "type": "boolean" },
+            "sellLiveFullPrice": { "type": "boolean" },
+            "batteryDrainMultiplier": { "type": "number", "minimum": 0 },
+            "carryPacks": { "type": "integer", "minimum": 0 },
+            "carryCassettes": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": { "type": ["boolean", "number", "string"] }
+        },
+        "warning": { "type": "string" },
+        "image": { "type": "string" }
+      }
+    }
+  }
+}

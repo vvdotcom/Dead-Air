@@ -1,0 +1,8 @@
+{
+  "sampleRate": 22050,
+  "format": "wav 16-bit mono",
+  "sounds": [
+    { "key": "amb_room", "file": "ambience/amb_room.wav", "loop": true, "seconds": 10 },
+    { "key": "hiss", "file": "sfx/hiss.wav", "loop": false, "seconds": 0.5 }
+  ]
+}

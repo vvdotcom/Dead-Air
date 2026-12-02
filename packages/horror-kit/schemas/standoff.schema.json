@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/standoff.schema.json",
+  "title": "Horror Kit standoff rules",
+  "description": "Turn-based lesser-horror encounters (spec standoff). Reach deltas are steps toward the want: -1 is one step closer. The cost, effect and intent keys are a closed vocabulary read by the kit's standoff resolver.",
+  "type": "object",
+  "required": ["actionsPerRound", "roundMinutes", "actions", "intents", "outcomes"],
+  "additionalProperties": false,
+  "properties": {
+    "note": { "type": "string" },
+    "actionsPerRound": { "type": "integer", "minimum": 1 },
+    "roundMinutes": { "type": "number", "exclusiveMinimum": 0, "description": "Game minutes each round takes, charged once when it resolves or the standoff ends." },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "key", "label", "cost", "effect"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "key": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "cost": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tapeMinutes": { "type": "number", "exclusiveMinimum": 0 },
+              "battery": { "type": "number", "exclusiveMinimum": 0 },
+              "nerve": { "type": "number", "exclusiveMinimum": 0 },
+              "item": { "type": "integer", "minimum": 1 },
+              "patience": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "effect": {
+            "oneOf": [{ "$ref": "#/$defs/effect" }, { "enum": ["per-item", "per-rider"] }]
+          },
+          "limit": { "enum": ["once-per-night-per-entity"] }
+        }
+      }
+    },
+    "intents": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Z][A-Z0-9-]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reach": { "type": "integer" },
+          "hold": { "type": "integer" },
+          "ifUnanswered": { "$ref": "#/$defs/meterDelta" },
+          "ifFilming": { "$ref": "#/$defs/meterDelta" },
+          "riderPatience": { "type": "integer" }
+        }
+      }
+    },
+    "outcomes": {
+      "type": "object",
+      "description": "Outcome id -> description. The four kit outcomes are required.",
+      "required": ["gone", "following", "inside", "got-want"],
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "meterDelta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "nerve": { "type": "integer" }, "exposure": { "type": "integer" } }
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "holdIfShy": { "type": "integer" },
+        "reachIfShy": { "type": "integer" },
+        "exposure": { "type": "integer", "minimum": 0 },
+        "footage": { "type": "boolean" },
+        "revealWant": { "type": "boolean" },
+        "holdIfRightAnswer": { "type": "integer" },
+        "answersAsk": { "type": "boolean" },
+        "hold": { "type": "integer" },
+        "reach": { "type": "integer" },
+        "nerve": { "type": "integer" },
+        "ifKnown": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "hold": { "type": "integer" }, "reach": { "type": "integer" }, "nerve": { "type": "integer" } }
+        },
+        "entityActsTwice": { "type": "boolean" },
+        "end": { "enum": ["following"] },
+        "nextStartReach": { "type": "integer" }
+      }
+    }
+  }
+}

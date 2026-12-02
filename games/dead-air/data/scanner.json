@@ -1,0 +1,17 @@
+{
+  "codes": {
+    "10-50": "Traffic collision",
+    "10-57": "Missing person",
+    "10-91": "Unusual activity / prowler",
+    "10-??": "Unknown code"
+  },
+  "ambientCalls": [
+    "10-50 MAJOR INJURY, CALLE MUERTA & 9TH",
+    "ANY UNIT, NO SUCH ADDRESS ON FILE",
+    "10-91 LIGHT UPSTAIRS, ROUTE 2",
+    "UNIT 4, WHO IS ON THIS CHANNEL"
+  ],
+  "staticCalls": {
+    "80": "CALLING THE VAN ON HIGHWAY 9. WE CAN SEE YOU."
+  }
+}

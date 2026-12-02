@@ -1,0 +1,847 @@
+{
+  "entities": [
+    {
+      "id": "hat-man",
+      "name": "Hartman - The Hat Man",
+      "kind": "main",
+      "areas": [
+        "sorrel-kane-tower",
+        "vance-farmhouse"
+      ],
+      "origin": "Shadow-people folklore, USA; in the tower he is R. Hartman, the manager (the human, 11 Nov 2026)",
+      "sprite": "hat-man",
+      "figure": [
+        -28,
+        -150,
+        55,
+        150
+      ],
+      "figureNote": "Visible box from the feet [left, top, width, height], measured on frame 0 of hatman-idle on the redrawn sheet (x 42-96, y 90-239 of 140x240; farmhouse-v2).",
+      "anims": {
+        "idle": "hatman-idle",
+        "vanish": "hatman-vanish",
+        "appear": "hatman-appear"
+      },
+      "rule": {
+        "type": "moves-when-unobserved",
+        "stepEverySecondsUnobserved": 6,
+        "blockedByLight": true,
+        "tapeOnly": false,
+        "liveVisibility": "partial"
+      },
+      "shot": {
+        "durationSeconds": 45,
+        "qualityPerSecondFramed": 2.5,
+        "batteryDrainMultiplier": 2.0,
+        "stepTriggers": [
+          "battery-flicker",
+          "refocus",
+          "look-away"
+        ],
+        "distanceSteps": [
+          "DOOR",
+          "CRIB",
+          "ROCKER",
+          "RUG",
+          "ARM",
+          "LENS"
+        ],
+        "atLens": "film-it",
+        "banish": {
+          "requiresChain": "farmhouse",
+          "action": "pull-cord",
+          "key": "E",
+          "clip": "The Empty Hat"
+        }
+      },
+      "fieldGuide": {
+        "rule": "Moves only when not filmed. Can't stand in light.",
+        "answer": "Banish: pull the bathroom cord",
+        "threat": 5
+      },
+      "combat": {
+        "portrait": "hat-man",
+        "parts": {
+          "head": 4,
+          "torso": 10,
+          "arm_left": 3,
+          "arm_right": 3,
+          "legs": 4
+        },
+        "deck": [
+          "STARE",
+          "APPROACH",
+          "VANISH",
+          "GRAB",
+          "STRIKE"
+        ],
+        "aimOnlyFilmed": true,
+        "advancesUnfilmed": true,
+        "saltWeak": true,
+        "lightHurts": true,
+        "litRoomMinus": 1,
+        "start": {
+          "tunnel-end": 0,
+          "5f": 0
+        },
+        "backgrounds": {
+          "tunnel-end": "bg_fight_tunnel.png",
+          "5f": "bg_fight_tower_5f.png"
+        },
+        "note": "DRAFT (spec combat B.6, B.7, B.11): parts only hurt while filmed; he advances only on turns you are not filming; light and salt hurt him; a lit room takes 1 HP off every part.",
+        "cursedTape": "cursed-tape-hat-man",
+        "possession": {
+          "powers": [
+            "unseen",
+            "flicker",
+            "hatShadow"
+          ],
+          "weakness": "litRoom"
+        },
+        "tapeRule": {
+          "name": "HE MOVES ONLY WHEN UNFILMED",
+          "text": "Hartman's rule is yours: with the camera down, nothing on the next floor can find you.",
+          "fights": 1,
+          "eyes": "R2",
+          "unseenDown": true
+        }
+      }
+    },
+    {
+      "id": "dark-gnome",
+      "name": "The Dark Gnome",
+      "kind": "lesser",
+      "areas": [
+        "sorrel-kane-tower",
+        "van",
+        "vance-farmhouse"
+      ],
+      "origin": "European folklore (the household gnome or kobold that must be let in and fed, and turns on a house that refuses it), by way of the garden gnome. Replaces the Black-Eyed Kid (the human, 10 Nov 2026: fighting a child is too controversial).",
+      "sprite": "dark-gnome",
+      "figure": [
+        -20,
+        -77,
+        39,
+        77
+      ],
+      "figureNote": "Measured on frame 0 of gnome-idle (x 25-63, y 83-159 of 90x160, the hat's tip to the feet; 10 Nov 2026): the feet reach the frame bottom.",
+      "anims": {
+        "idle": "gnome-idle",
+        "knock": "gnome-knock",
+        "standoff": "standoff-dark-gnome"
+      },
+      "standoff": {
+        "hold": 5,
+        "reach": [
+          "YARD",
+          "STEPS",
+          "PORCH",
+          "DOOR"
+        ],
+        "startReach": 1,
+        "short": "GNOME",
+        "want": {
+          "text": "To be let in. \"Let me in. It's cold out in the garden.\"",
+          "rightAnswer": "talk:no-phone",
+          "onGet": "inside"
+        },
+        "shy": {
+          "film": true,
+          "light": false
+        },
+        "intents": [
+          "ASK",
+          "APPROACH",
+          "STARE",
+          "ASK",
+          "WAIT",
+          "APPROACH"
+        ],
+        "lieWorksOnce": true,
+        "lines": {
+          "ASK": "CAN I COME IN NOW?",
+          "light": "STANDS IN THE LIGHT"
+        },
+        "note": "DRAFT (standoff Q16, accepted in review 2026-11-10): short and lines from concept/07_standoff.png; one Kid since farmhouse-v2 (accepted in review 2026-11-10); the Kid became the Dark Gnome on 10 Nov 2026 (same rules)."
+      },
+      "fieldGuide": {
+        "rule": "Wants to be let in. Light doesn't bother it.",
+        "answer": "Never unlock the door",
+        "threat": 3
+      },
+      "standoffScene": {
+        "image": "so_dark-gnome.png",
+        "sheet": "standoff-dark-gnome",
+        "size": [
+          800,
+          500
+        ],
+        "advance": "one frame per round (0 = start, 3 = Reach 1 or the last round)",
+        "sfx": "chain_rattle",
+        "note": "The chain goes taut; the eyes never change."
+      },
+      "standoffScenes": {
+        "van": {
+          "image": "so_dark-gnome-van.png",
+          "sheet": "standoff-dark-gnome-van",
+          "size": [
+            800,
+            500
+          ],
+          "advance": "one frame per round (0 = start, 3 = Reach 1 or the last round)",
+          "sfx": "knock_x3",
+          "note": "The van visit (farmhouse-v2, review answer Q11): the gnome at the van window, a hand flat on the glass."
+        }
+      },
+      "combat": {
+        "portrait": "dark-gnome",
+        "parts": {
+          "head": 3,
+          "torso": 6,
+          "arm_left": 2,
+          "arm_right": 2,
+          "legs": 3
+        },
+        "deck": [
+          "ASK",
+          "APPROACH",
+          "STARE",
+          "GRAB",
+          "STRIKE"
+        ],
+        "lightShy": true,
+        "saltWeak": true,
+        "start": {
+          "front-door": 1,
+          "van": 2,
+          "lobby": 1
+        },
+        "backgrounds": {
+          "front-door": "bg_fight_door.png",
+          "van": "bg_fight_van.png",
+          "lobby": "bg_fight_tower_lobby.png"
+        },
+        "note": "DRAFT (spec combat B.6, B.7, B.11).",
+        "cursedTape": "cursed-tape-dark-gnome",
+        "possession": {
+          "powers": [
+            "askIn",
+            "blackEyes",
+            "littleHands"
+          ],
+          "weakness": "light"
+        },
+        "tapeRule": {
+          "name": "IT WAS ALWAYS CLOSER",
+          "text": "The gnome's rule is yours: the next fight opens at CLOSE.",
+          "fights": 1,
+          "eyes": "R2",
+          "openBand": 2
+        }
+      }
+    },
+    {
+      "id": "hitchhiker",
+      "name": "The Passenger",
+      "kind": "lesser",
+      "areas": [
+        "highway-9",
+        "sorrel-kane-tower",
+        "van"
+      ],
+      "origin": "The Vanishing Hitchhiker, U.S. road legend (1930s onward); the spirit in her is Bathin, a duke of the Lesser Key of Solomon (17th century) who carries travellers from place to place. The girl is Della, who vanished on Highway 9 a year ago (the human, 11 Nov 2026).",
+      "sprite": "hitchhiker",
+      "figure": [
+        -14,
+        -112,
+        28,
+        112
+      ],
+      "figureNote": "Measured on frame 0 of hitchhiker-idle on the redrawn sheet (x 41-68, y 38-149 of 110x150; farmhouse-v2).",
+      "anims": {
+        "idle": "hitchhiker-idle",
+        "standoff": "standoff-hitchhiker"
+      },
+      "standoff": {
+        "hold": 4,
+        "reach": [
+          "SHOULDER",
+          "DOOR",
+          "SEAT",
+          "MIRROR"
+        ],
+        "startReach": 0,
+        "short": "PASSENGER",
+        "want": {
+          "text": "A destination.",
+          "rightAnswer": "item:atlas",
+          "onGet": "names-a-call"
+        },
+        "shy": {
+          "film": false,
+          "light": true
+        },
+        "intents": [
+          "ASK",
+          "WAIT",
+          "MIMIC",
+          "APPROACH",
+          "STARE"
+        ],
+        "tapeTruth": "seat-empty"
+      },
+      "fieldGuide": {
+        "rule": "Wants a destination. On tape the seat is empty. A girl is inside it.",
+        "answer": "Wear her down without breaking her, then CAPTURE",
+        "threat": 3
+      },
+      "standoffScene": {
+        "image": "so_hitchhiker.png",
+        "sheet": "standoff-hitchhiker",
+        "size": [
+          800,
+          500
+        ],
+        "advance": "one frame per round (0 = start, 3 = Reach 1 or the last round)",
+        "sfx": "rain_on_glass_loop",
+        "note": "Rain on the glass; her breath writes WHERE TO."
+      },
+      "combat": {
+        "portrait": "hitchhiker",
+        "parts": {
+          "head": 3,
+          "torso": 7,
+          "arm_left": 3,
+          "arm_right": 3,
+          "legs": 3
+        },
+        "deck": [
+          "ASK",
+          "STARE",
+          "APPROACH",
+          "GRAB",
+          "STRIKE"
+        ],
+        "lightShy": true,
+        "saltWeak": true,
+        "start": {
+          "road": 2,
+          "elevator": 2
+        },
+        "backgrounds": {
+          "road": "bg_fight_road.png",
+          "elevator": "bg_fight_tower_elevator.png"
+        },
+        "note": "DRAFT (the human, 11 Nov 2026): the Passenger (the Hitchhiker on the road; renamed for the tower, the human 12 Nov 2026) is Della, possessed by Bathin. Normal targets; destroy any part and she is lost (ENRAGED); wear her to BROKEN with every part left and CAPTURE frees her. Picked up on Highway 9 (road event), the fight is in the van.",
+        "cursedTape": "cursed-tape-hitchhiker",
+        "possession": {
+          "powers": [
+            "flicker",
+            "blackEyes",
+            "askIn"
+          ],
+          "weakness": "light"
+        },
+        "host": {
+          "name": "Della",
+          "rider": "della",
+          "enrage": {
+            "strike": 1.5
+          }
+        },
+        "tapeRule": {
+          "name": "WHICH FLOOR?",
+          "text": "Bathin's rule is yours: the next horror waits for your answer (its first move is lost). Play it and Della is gone.",
+          "fights": 1,
+          "eyes": "C1",
+          "skipFirst": 1
+        }
+      }
+    },
+    {
+      "id": "hunger",
+      "name": "The Hunger",
+      "kind": "main",
+      "areas": [
+        "reyes-maze"
+      ],
+      "origin": "Inspired by the wendigo legend of the Algonquian peoples",
+      "sprite": "hunger",
+      "anims": {
+        "idle": "hunger-breathe"
+      },
+      "creditNote": "Never called a wendigo in game. No Native dress, iconography or sacred sites.",
+      "rule": {
+        "type": "hunts-sound",
+        "hearingRadius": 6,
+        "frostWarningRadius": 3,
+        "noiseThreshold": 6
+      },
+      "shot": {
+        "durationSeconds": 50,
+        "qualityPerSecondFramed": 2.0,
+        "breathCycleSeconds": 4.0,
+        "recordDuringBreath": "heard",
+        "atLens": "film-it",
+        "banish": {
+          "requiresChain": "maze",
+          "action": "burn-tonights-tape",
+          "key": "E",
+          "clip": null,
+          "static": -30,
+          "conscience": 1
+        }
+      },
+      "fieldGuide": {
+        "rule": "Hunts sound. Frost means close.",
+        "answer": "Banish: burn tonight's tape",
+        "threat": 5
+      }
+    },
+    {
+      "id": "stuffed",
+      "name": "The Stuffed",
+      "kind": "lesser",
+      "areas": [
+        "reyes-maze"
+      ],
+      "origin": "Harvest folklore",
+      "sprite": "scarecrow",
+      "anims": {
+        "live": "scarecrow-live",
+        "tape": "scarecrow-tape",
+        "standoff": "standoff-stuffed"
+      },
+      "rule": {
+        "type": "moves-when-looked-back",
+        "tapePointsHome": true
+      },
+      "standoff": {
+        "hold": 3,
+        "reach": [
+          "ROW",
+          "GAP",
+          "PATH",
+          "YOU"
+        ],
+        "startReach": 1,
+        "short": "STUFFED",
+        "want": {
+          "text": "Your light.",
+          "rightAnswer": "item:flare",
+          "onGet": "battery-zero"
+        },
+        "shy": {
+          "film": true,
+          "light": false
+        },
+        "intents": [
+          "STARE",
+          "APPROACH",
+          "WAIT",
+          "APPROACH"
+        ]
+      },
+      "fieldGuide": {
+        "rule": "Move when you look back. On tape they point home.",
+        "answer": "Want your light",
+        "threat": 2
+      },
+      "standoffScene": {
+        "image": "so_stuffed.png",
+        "sheet": "standoff-stuffed",
+        "size": [
+          800,
+          500
+        ],
+        "advance": "one frame per round (0 = start, 3 = Reach 1 or the last round)",
+        "sfx": "corn_rustle_close",
+        "note": "Its head tilts a little more each round; at frame 3 it points the other way."
+      }
+    },
+    {
+      "id": "crows",
+      "name": "The Crows",
+      "kind": "lesser",
+      "areas": [
+        "reyes-maze"
+      ],
+      "origin": "Omen birds",
+      "sprite": "crow",
+      "anims": {
+        "perch": "crow-perch",
+        "fly": "crow-fly",
+        "standoff": "standoff-crows"
+      },
+      "rule": {
+        "type": "noise-multiplier",
+        "trigger": "run",
+        "multiplier": 2,
+        "seconds": 10
+      },
+      "fieldGuide": {
+        "rule": "Scream when you run: Noise x2 for 10 s.",
+        "answer": "Walk. Don't run.",
+        "threat": 1
+      },
+      "standoffScene": {
+        "image": "so_crows.png",
+        "sheet": "standoff-crows",
+        "size": [
+          800,
+          500
+        ],
+        "advance": "one frame per round (0 = start, 3 = Reach 1 or the last round)",
+        "sfx": "crow_caw",
+        "note": "Heads turn toward you; at frame 3 they scream."
+      }
+    },
+    {
+      "id": "pale-walkers",
+      "name": "The Pale Walkers",
+      "kind": "main",
+      "areas": [
+        "pine-hollow"
+      ],
+      "origin": "Modern California \"nightcrawler\" legend",
+      "sprite": "pale-walker",
+      "anims": {
+        "walk": "palewalker-walk"
+      },
+      "rule": {
+        "type": "exist-only-in-frame",
+        "movesOnlyWhileFilmed": true,
+        "stepAfterSecondsFilmed": 1.0,
+        "peekMaxSeconds": 1.0
+      },
+      "shot": {
+        "durationSeconds": 40,
+        "qualityPerSecondFramed": 3.0,
+        "count": 3,
+        "atLens": "film-it",
+        "banish": {
+          "requiresChain": "forest",
+          "action": "ring-bell-all-in-frame",
+          "pattern": [
+            3,
+            3,
+            3,
+            1,
+            3,
+            3
+          ],
+          "clip": "Matins"
+        }
+      },
+      "fieldGuide": {
+        "rule": "Only exist in frame. Move only while filmed.",
+        "answer": "Banish: the bell, all in one wide shot",
+        "threat": 5
+      },
+      "sfx": {
+        "step": "walker_step"
+      }
+    },
+    {
+      "id": "congregation",
+      "name": "The Congregation",
+      "kind": "lesser",
+      "areas": [
+        "pine-hollow"
+      ],
+      "origin": "Mission ghost stories",
+      "sprite": "congregation",
+      "anims": {
+        "turn": "kneeler-turn",
+        "still": "kneeler-still",
+        "standoff": "standoff-congregation"
+      },
+      "rule": {
+        "type": "one-more-turns-per-look-away",
+        "count": 8
+      },
+      "standoff": {
+        "hold": 4,
+        "reach": [
+          "PEWS",
+          "AISLE",
+          "STEP",
+          "ALTAR"
+        ],
+        "startReach": 0,
+        "short": "CONGREGATION",
+        "want": {
+          "text": "For you to kneel and put the camera down.",
+          "rightAnswer": "wait",
+          "onGet": "camera-dropped"
+        },
+        "shy": {
+          "film": false,
+          "light": true
+        },
+        "intents": [
+          "STARE",
+          "STARE",
+          "APPROACH",
+          "ASK"
+        ]
+      },
+      "fieldGuide": {
+        "rule": "One more turns to look each time you look away.",
+        "answer": "Want you to kneel",
+        "threat": 3
+      },
+      "standoffScene": {
+        "image": "so_congregation.png",
+        "sheet": "standoff-congregation",
+        "size": [
+          800,
+          500
+        ],
+        "advance": "one frame per round (0 = start, 3 = Reach 1 or the last round)",
+        "sfx": "pew_creak",
+        "note": "One more turns to look each round."
+      }
+    },
+    {
+      "id": "mothman",
+      "name": "Mothman",
+      "kind": "omen",
+      "areas": [
+        "highway-9",
+        "pine-hollow"
+      ],
+      "origin": "Point Pleasant, West Virginia, 1966-67",
+      "sprite": "mothman",
+      "anims": {
+        "perch": "mothman-perch"
+      },
+      "rule": {
+        "type": "omen",
+        "meaning": "a crash or death happens at the next call",
+        "filmStatic": 10
+      },
+      "fieldGuide": {
+        "rule": "Never attacks. Where it perches, someone dies.",
+        "answer": "Film it: Static +10",
+        "threat": 4
+      },
+      "sfx": {
+        "leave": "wing_flap"
+      }
+    },
+    {
+      "id": "night-guard",
+      "name": "The Night Guard",
+      "kind": "lesser",
+      "areas": [
+        "sorrel-kane-tower"
+      ],
+      "origin": "Original (spec tower): Ray Ortega, the guard who stopped answering, possessed. No saving him.",
+      "sprite": "night-guard",
+      "figure": [
+        -24,
+        -124,
+        50,
+        124
+      ],
+      "figureNote": "Measured on frame 0 of the room sheet (art/tower/sprites.py).",
+      "anims": {
+        "idle": "night-guard-idle",
+        "walk": "night-guard-walk"
+      },
+      "rule": {
+        "type": "fights-on-sight"
+      },
+      "fieldGuide": {
+        "rule": "Walks his rounds. His flashlight blinds.",
+        "answer": "Fight it",
+        "threat": 3
+      },
+      "combat": {
+        "portrait": "night-guard",
+        "parts": {
+          "head": 3,
+          "torso": 7,
+          "arm_left": 3,
+          "arm_right": 3,
+          "legs": 4
+        },
+        "deck": [
+          "STARE",
+          "APPROACH",
+          "STRIKE",
+          "GRAB",
+          "STRIKE"
+        ],
+        "saltWeak": true,
+        "lightShy": false,
+        "start": {
+          "2f": 1
+        },
+        "backgrounds": {
+          "2f": "bg_fight_tower_2f.png"
+        },
+        "note": "DRAFT (spec tower): stats on the farmhouse horrors' scale; its own rules (the Salesmen's close, the Dial Tone and the battery) come later.",
+        "cursedTape": "cursed-tape-night-guard",
+        "possession": {
+          "powers": [
+            "flicker",
+            "blackEyes",
+            "askIn"
+          ],
+          "weakness": "light"
+        },
+        "tapeRule": {
+          "name": "NEARER WHEN THE LIGHTS COME BACK",
+          "text": "Ray's rule is yours: the next fight opens at CLOSE, and its first move is lost.",
+          "fights": 1,
+          "eyes": "C2",
+          "openBand": 2,
+          "skipFirst": 1
+        }
+      }
+    },
+    {
+      "id": "the-temp",
+      "name": "The Temp",
+      "kind": "lesser",
+      "areas": [
+        "sorrel-kane-tower"
+      ],
+      "origin": "Original (spec tower): Linda, who came in for one week in 1979 and never left. She files people. No saving her.",
+      "sprite": "the-temp",
+      "figure": [
+        -52,
+        -91,
+        104,
+        93
+      ],
+      "figureNote": "Measured on frame 0 of the seated room sheet (art/tower/sprites.py): her top 109 px above the floor, 94 px of her (the feet clear of the floor).",
+      "anims": {
+        "idle": "the-temp-idle",
+        "wake": "the-temp-wake"
+      },
+      "rule": {
+        "type": "fights-on-sight"
+      },
+      "fieldGuide": {
+        "rule": "Wants a signature.",
+        "answer": "Fight it",
+        "threat": 3
+      },
+      "combat": {
+        "portrait": "the-temp",
+        "parts": {
+          "head": 3,
+          "torso": 6,
+          "arm_left": 2,
+          "arm_right": 2,
+          "legs": 3
+        },
+        "deck": [
+          "ASK",
+          "STARE",
+          "APPROACH",
+          "GRAB",
+          "STRIKE"
+        ],
+        "saltWeak": true,
+        "lightShy": true,
+        "start": {
+          "3f": 1
+        },
+        "backgrounds": {
+          "3f": "bg_fight_tower_3f.png"
+        },
+        "note": "DRAFT (spec tower): stats on the farmhouse horrors' scale; its own rules (the Salesmen's close, the Dial Tone and the battery) come later.",
+        "cursedTape": "cursed-tape-the-temp",
+        "possession": {
+          "powers": [
+            "askIn",
+            "blackEyes",
+            "littleHands"
+          ],
+          "weakness": "light"
+        },
+        "tapeRule": {
+          "name": "EVERYONE GETS FILED",
+          "text": "Linda's rule is yours: the next horror's first two moves go in a drawer.",
+          "fights": 1,
+          "eyes": "G3",
+          "skipFirst": 2
+        }
+      }
+    },
+    {
+      "id": "dial-tone",
+      "name": "The Dial Tone",
+      "kind": "lesser",
+      "areas": [
+        "sorrel-kane-tower"
+      ],
+      "origin": "Original (spec tower): something that lives in the phone lines and comes out of the monitors.",
+      "sprite": "dial-tone",
+      "figure": [
+        -28,
+        -96,
+        56,
+        95
+      ],
+      "figureNote": "Measured on frame 0 of the room sheet (art/tower/sprites.py).",
+      "anims": {
+        "idle": "dial-tone-idle"
+      },
+      "rule": {
+        "type": "fights-on-sight"
+      },
+      "fieldGuide": {
+        "rule": "Crawls the phone lines. Cut the power.",
+        "answer": "Fight it",
+        "threat": 4
+      },
+      "combat": {
+        "portrait": "dial-tone",
+        "parts": {
+          "head": 4,
+          "torso": 8,
+          "arm_left": 3,
+          "arm_right": 3,
+          "legs": 4
+        },
+        "deck": [
+          "STARE",
+          "GRAB",
+          "APPROACH",
+          "STRIKE",
+          "VANISH"
+        ],
+        "saltWeak": true,
+        "aimOnlyFilmed": true,
+        "start": {
+          "4f": 1
+        },
+        "backgrounds": {
+          "4f": "bg_fight_tower_4f.png"
+        },
+        "note": "DRAFT (spec tower): stats on the farmhouse horrors' scale; its own rules (the Salesmen's close, the Dial Tone and the battery) come later.",
+        "cursedTape": "cursed-tape-dial-tone",
+        "possession": {
+          "powers": [
+            "flicker",
+            "unseen",
+            "hatShadow"
+          ],
+          "weakness": "litRoom"
+        },
+        "tapeRule": {
+          "name": "THE LINE IS ALWAYS OPEN",
+          "text": "The Dial Tone's rule is yours: the light costs no battery on the next floor.",
+          "fights": 1,
+          "eyes": "B2",
+          "freeLight": true
+        }
+      }
+    }
+  ]
+}

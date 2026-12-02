@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": ["vite/client"],
+    // Phaser 4.2.1's own phaser.d.ts fails under TS 7 (TS2526 at line 22, TS2416 in SubmitterMeshToQuad).
+    // Game code is still fully checked; only .d.ts files are skipped. The kit keeps skipLibCheck: false (workspace Req 1.7).
+    "skipLibCheck": true
+  },
+  "include": ["src", "playtest"],
+  "exclude": ["**/*.test.ts", "playtest/e2e", "playtest/playwright.config.ts"]
+}

@@ -1,0 +1,43 @@
+{
+ "name": "super8-1978",
+ "description": "Super 8 home movies, 1978. Faded browns and yellow, orange accent, heavy grain, no audio on live.",
+ "capture": "super8",
+ "live": "colour",
+ "tape": "faded+gate-weave",
+ "palette": {
+  "K": "#16100a",
+  "D1": "#21170e",
+  "D2": "#2e2114",
+  "D3": "#3e2d1b",
+  "D4": "#574026",
+  "D5": "#7a5a35",
+  "T1": "#a8834f",
+  "T2": "#cfb27a",
+  "C1": "#ecd9a6",
+  "C2": "#fbf0cf",
+  "R0": "#3d1a08",
+  "R1": "#7f3410",
+  "R2": "#c45a1c",
+  "R3": "#ef8a3c",
+  "A0": "#6b5a1c",
+  "A1": "#d6b23f"
+ },
+ "roles": {
+  "K": "void",
+  "D1": "night",
+  "D2": "ground",
+  "D3": "panel",
+  "D4": "rule",
+  "D5": "dust",
+  "T1": "tan",
+  "T2": "bone",
+  "C1": "cream (line work)",
+  "C2": "paper",
+  "R0": "dried",
+  "R1": "rust",
+  "R2": "blood (accent)",
+  "R3": "ember (accent hi)",
+  "A0": "umber",
+  "A1": "sodium"
+ }
+}

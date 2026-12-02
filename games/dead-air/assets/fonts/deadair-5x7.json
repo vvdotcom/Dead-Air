@@ -1,0 +1,7 @@
+{
+ "glyphWidth": 5,
+ "glyphHeight": 7,
+ "advance": 6,
+ "tint": "white glyphs, tint at runtime",
+ "chars": " !#$%&'()*+,-./0123456789:<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ^~"
+}

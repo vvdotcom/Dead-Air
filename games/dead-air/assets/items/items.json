@@ -1,0 +1,192 @@
+{
+ "cell": 72,
+ "items": {
+  "flare": {
+   "file": "flare.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  },
+  "salt": {
+   "file": "salt.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  },
+  "cassette-bait": {
+   "file": "cassette-bait.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  },
+  "atlas": {
+   "file": "atlas.png",
+   "slots": [
+    2,
+    1
+   ],
+   "size": [
+    144,
+    72
+   ]
+  },
+  "coffee": {
+   "file": "coffee.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  },
+  "battery-pack": {
+   "file": "battery-pack.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  },
+  "cassette": {
+   "file": "cassette.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  },
+  "first-aid": {
+   "file": "first-aid.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  },
+  "keys": {
+   "file": "keys.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  },
+  "cellphone": {
+   "file": "cellphone.png",
+   "slots": [
+    1,
+    2
+   ],
+   "size": [
+    72,
+    144
+   ]
+  },
+  "pager": {
+   "file": "pager.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  },
+  "upgrade-battery-belt": {
+   "file": "upgrade-battery-belt.png",
+   "slots": [
+    2,
+    1
+   ],
+   "size": [
+    144,
+    72
+   ]
+  },
+  "upgrade-tape-rack": {
+   "file": "upgrade-tape-rack.png",
+   "slots": [
+    2,
+    2
+   ],
+   "size": [
+    144,
+    144
+   ]
+  },
+  "upgrade-tripod": {
+   "file": "upgrade-tripod.png",
+   "slots": [
+    1,
+    3
+   ],
+   "size": [
+    72,
+    216
+   ]
+  },
+  "upgrade-ir-lens": {
+   "file": "upgrade-ir-lens.png",
+   "slots": [
+    3,
+    1
+   ],
+   "size": [
+    216,
+    72
+   ]
+  },
+  "upgrade-salt-bags": {
+   "file": "upgrade-salt-bags.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  },
+  "upgrade-curtain": {
+   "file": "upgrade-curtain.png",
+   "slots": [
+    1,
+    1
+   ],
+   "size": [
+    72,
+    72
+   ]
+  }
+ }
+}

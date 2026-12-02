@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": ["vite/client", "node"],
+    // Phaser 4.2.1's phaser.d.ts fails under TS 7; see tsconfig.json (workspace Req 1.7).
+    "skipLibCheck": true
+  },
+  "include": ["src", "playtest", "test", "vite.config.ts"],
+  "exclude": ["playtest/e2e", "playtest/playwright.config.ts", "test/e2e", "test/perf", "test/playwright.config.ts", "test/playwright.*.config.ts"]
+}

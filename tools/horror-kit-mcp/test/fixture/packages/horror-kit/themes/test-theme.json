@@ -1,0 +1,6 @@
+{
+  "name": "Test theme",
+  "palette": { "K": "#000000", "G": "#808080", "W": "#ffffff" },
+  "roles": { "K": "void", "G": "grey", "W": "light" },
+  "ramps": { "LIGHT": { "K": "G", "G": "W" }, "DARK": { "W": "G", "G": "K" } }
+}

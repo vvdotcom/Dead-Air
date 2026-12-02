@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/horror-kit/save-envelope.schema.json",
+  "title": "Horror Kit save envelope",
+  "description": "Generic wrapper around a game's save state. Local saves only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "envelopeVersion",
+    "game",
+    "gameVersion",
+    "stateVersion",
+    "slot",
+    "savedAt",
+    "label",
+    "checksum",
+    "state"
+  ],
+  "properties": {
+    "format": {
+      "const": "horror-kit-save"
+    },
+    "envelopeVersion": {
+      "const": 1
+    },
+    "game": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "gameVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+"
+    },
+    "stateVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "slot": {
+      "enum": [
+        "auto",
+        "slot-1",
+        "slot-2",
+        "slot-3"
+      ]
+    },
+    "savedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "night",
+        "place",
+        "playSeconds",
+        "finished"
+      ],
+      "properties": {
+        "night": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "place": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "cash": {
+          "type": "integer"
+        },
+        "dateStamp": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "rider": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 24
+        },
+        "playSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "finished": {
+          "type": "boolean"
+        }
+      }
+    },
+    "thumbnail": {
+      "type": "string",
+      "pattern": "^data:image/png;base64,",
+      "maxLength": 40000
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "state": {
+      "type": "object"
+    }
+  }
+}

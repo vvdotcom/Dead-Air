@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="18" viewBox="0 0 110 18" shape-rendering="crispEdges" font-family="DeadAir5x7, monospace">
+<title>signal-none</title>
+<desc>No signal.</desc>
+<rect x="0" y="12" width="5" height="4" fill="#473a30"/><rect x="7" y="8" width="5" height="8" fill="#473a30"/><rect x="14" y="4" width="5" height="12" fill="#473a30"/><rect x="21" y="0" width="5" height="16" fill="#473a30"/><text x="34" y="14" font-size="10" fill="#f26a4c">NO SVC</text>
+</svg>

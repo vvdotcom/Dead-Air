@@ -1,0 +1,26 @@
+{
+ "image": "portraits.png",
+ "frameWidth": 96,
+ "frameHeight": 112,
+ "frames": 12,
+ "columns": 2,
+ "origin": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "palette": "dead-air-16",
+ "index": {
+  "rosa-neutral": 0,
+  "rosa-upset": 1,
+  "del-neutral": 2,
+  "del-upset": 3,
+  "june-neutral": 4,
+  "june-upset": 5,
+  "vic-neutral": 6,
+  "vic-upset": 7,
+  "you-neutral": 8,
+  "you-upset": 9,
+  "della-neutral": 10,
+  "della-upset": 11
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "entity": "the-temp",
+ "canvas": [
+  320,
+  704
+ ],
+ "scale": 2,
+ "origin": [
+  0.5,
+  1.0
+ ],
+ "order": [
+  "legs",
+  "torso",
+  "arm_left",
+  "arm_right",
+  "head"
+ ],
+ "note": "per part: image (intact), wound (overlay at half HP or less), stump (replaces the part when destroyed), severed (drawn on the ground BEHIND the body layers at severed.at, relative to the origin, bottom-centre of the severed image)",
+ "parts": [
+  {
+   "id": "legs",
+   "image": "legs.png",
+   "rect": [
+    82,
+    372,
+    156,
+    330
+   ],
+   "wound": "wound_legs.png",
+   "stump": "stump_legs.png",
+   "joint": [
+    156,
+    402
+   ],
+   "severed": {
+    "image": "severed_legs.png",
+    "size": [
+     348,
+     172
+    ],
+    "at": [
+     -256,
+     0
+    ]
+   },
+   "dropWhenGone": 270
+  },
+  {
+   "id": "torso",
+   "image": "torso.png",
+   "rect": [
+    82,
+    182,
+    150,
+    294
+   ],
+   "wound": "wound_torso.png"
+  },
+  {
+   "id": "arm_left",
+   "image": "arm_left.png",
+   "rect": [
+    50,
+    192,
+    46,
+    202
+   ],
+   "wound": "wound_arm_left.png",
+   "stump": "stump_arm_left.png",
+   "joint": [
+    76,
+    220
+   ],
+   "severed": {
+    "image": "severed_arm_left.png",
+    "size": [
+     216,
+     60
+    ],
+    "at": [
+     -192,
+     0
+    ]
+   }
+  },
+  {
+   "id": "arm_right",
+   "image": "arm_right.png",
+   "rect": [
+    226,
+    192,
+    46,
+    202
+   ],
+   "wound": "wound_arm_right.png",
+   "stump": "stump_arm_right.png",
+   "joint": [
+    242,
+    222
+   ],
+   "severed": {
+    "image": "severed_arm_right.png",
+    "size": [
+     216,
+     60
+    ],
+    "at": [
+     192,
+     0
+    ]
+   }
+  },
+  {
+   "id": "head",
+   "image": "head.png",
+   "rect": [
+    76,
+    28,
+    164,
+    158
+   ],
+   "wound": "wound_head.png",
+   "stump": "stump_head.png",
+   "joint": [
+    156,
+    172
+   ],
+   "severed": {
+    "image": "severed_head.png",
+    "size": [
+     192,
+     180
+    ],
+    "at": [
+     240,
+     0
+    ]
+   }
+  }
+ ]
+}

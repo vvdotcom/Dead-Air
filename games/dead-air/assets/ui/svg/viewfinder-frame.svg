@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" shape-rendering="crispEdges" font-family="DeadAir5x7, monospace">
+<title>viewfinder-frame</title>
+<desc>Safe-frame brackets and centre cross.</desc>
+<path d="M2,30 L2,2 L30,2" fill="none" stroke="#e9dcbf" stroke-width="2"/><path d="M638,30 L638,2 L610,2" fill="none" stroke="#e9dcbf" stroke-width="2"/><path d="M2,330 L2,358 L30,358" fill="none" stroke="#e9dcbf" stroke-width="2"/><path d="M638,330 L638,358 L610,358" fill="none" stroke="#e9dcbf" stroke-width="2"/><line x1="306" y1="180" x2="334" y2="180" stroke="#e9dcbf"/><line x1="320" y1="166" x2="320" y2="194" stroke="#e9dcbf"/>
+</svg>

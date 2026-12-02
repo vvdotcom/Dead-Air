@@ -1,0 +1,51 @@
+/* The game page: K from the first frame, no scrollbars, the canvas placed by fit-canvas.ts. Palette variables only. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--k);
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  background: var(--k);
+}
+
+#game {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+#game canvas {
+  display: block;
+}
+
+/* At 1x or more every art pixel is a block of device pixels; below 1x smooth so 1 px lines don't drop out (Req 2.8).
+   !important because Phaser (pixelArt) writes an inline image-rendering on the canvas. */
+#game.pixelated canvas {
+  image-rendering: pixelated !important;
+}
+
+#game.smooth canvas {
+  image-rendering: auto !important;
+}
+
+#boot-error {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 24px;
+  overflow: auto;
+  color: var(--c1);
+  background: var(--k);
+  font-family: ui-monospace, Consolas, 'Courier New', monospace;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+#boot-error[hidden] {
+  display: none;
+}

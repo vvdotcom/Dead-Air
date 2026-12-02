@@ -1,0 +1,12 @@
+{
+ "image": "standoff-hitchhiker.png",
+ "frameWidth": 800,
+ "frameHeight": 500,
+ "frames": 4,
+ "columns": 4,
+ "origin": {
+  "x": 0,
+  "y": 0
+ },
+ "palette": "dead-air-16"
+}

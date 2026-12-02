@@ -1,0 +1,29 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "palette-check",
+      "description": "Command hook (free). When a PNG under games/*/assets is saved, fail if it uses a colour outside the active 16-colour theme palette (concept/ and fonts/ are exempt). Runs through tools/scripts/hook-run.ts, which logs every run (and every refusal) to .kiro/hook-runs.jsonl.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])games[\\\\/][^\\\\/]+[\\\\/]assets[\\\\/](?!concept[\\\\/]).+\\.png$",
+      "action": {
+        "type": "command",
+        "command": "node tools/scripts/hook-run.ts palette-check"
+      },
+      "enabled": true,
+      "timeout": 60
+    },
+    {
+      "name": "palette-check (new file)",
+      "description": "Command hook (free). When a PNG under games/*/assets is saved, fail if it uses a colour outside the active 16-colour theme palette (concept/ and fonts/ are exempt). Runs through tools/scripts/hook-run.ts, which logs every run (and every refusal) to .kiro/hook-runs.jsonl.",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|[\\\\/])games[\\\\/][^\\\\/]+[\\\\/]assets[\\\\/](?!concept[\\\\/]).+\\.png$",
+      "action": {
+        "type": "command",
+        "command": "node tools/scripts/hook-run.ts palette-check"
+      },
+      "enabled": true,
+      "timeout": 60
+    }
+  ]
+}
